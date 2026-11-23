@@ -7,6 +7,7 @@ const MAX_HP := 100.0
 const SAFE_CONTACT_SPEED := 35.0
 const HULL := Vector2(80, 64)
 const DOCK_SPEED := 20.0
+const MINING_RANGE := 24.0
 const Physics = preload("res://scripts/island_physics.gd")
 var game
 var home_cell := Vector2i(999999, 999999)
@@ -248,7 +249,22 @@ func separate_overlap(terrain: Dictionary) -> Vector2:
 	return normal
 
 func can_dock() -> bool:
-	return built and state == "contact" and charge > 0.0 and not deposits(target).is_empty() and absf(clearance(target)) <= 1.5 and (velocity - terrain_velocity(target)).length() < DOCK_SPEED
+	return built and state == "contact" and charge > 0.0 and not deposits(target).is_empty() and absf(clearance(target)) <= MINING_RANGE and (velocity - terrain_velocity(target)).length() < DOCK_SPEED
+
+func approach_mining_range() -> void:
+	if not built or state not in ["manual", "outbound"]: return
+	var candidates: Array = [target] if state == "outbound" else game.hazards
+	for terrain in candidates:
+		if deposits(terrain).is_empty(): continue
+		var gap := clearance(terrain)
+		if gap < -0.01 or gap > MINING_RANGE: continue
+		if (velocity - terrain_velocity(terrain)).length() >= DOCK_SPEED: continue
+		target = terrain
+		state = "contact"
+		dock_offset = position - Vector2(target.pos)
+		velocity = terrain_velocity(target)
+		exhaust.clear()
+		return
 
 func dock_island() -> bool:
 	if not can_dock(): return false
@@ -293,7 +309,7 @@ func move_with_collisions(movement: Vector2) -> void:
 			first = hit
 			first.wall = true
 	var candidates: Array = game.hazards.duplicate()
-	candidates.append({"pos": game.island_pos + Tiles.bounds(game.island_tiles).get_center(), "tiles": game.island_tiles, "active": true, "shop": true, "home": true})
+	candidates.append({"pos": game.island_pos + Tiles.bounds(game.island_tiles).get_center(), "tiles": game.island_tiles, "active": true, "home": true})
 	if not target.is_empty() and not candidates.has(target): candidates.append(target)
 	for terrain in candidates:
 		if not terrain.get("active", false) or terrain.get("tiles", []).is_empty(): continue
@@ -410,7 +426,7 @@ func confirm_overflow() -> bool:
 func deposits(terrain: Dictionary) -> Array:
 	var result: Array = []
 	if int(terrain.get("size_class", 0)) >= int(game.development.tech.exploration): return result
-	if not bool(terrain.get("active", false)) or bool(terrain.get("tethered", false)) or bool(terrain.get("shop", false)): return result
+	if not bool(terrain.get("active", false)) or bool(terrain.get("tethered", false)) or bool(terrain.get("home", false)): return result
 	for tile in terrain.get("tiles", []):
 		if tile.kind in ["rock", "gold", "lava"] and not bool(tile.get("depleted", false)):
 			result.append(tile)
@@ -474,6 +490,7 @@ func manual_move(delta: float, direction: Vector2) -> void:
 					velocity = Vector2.ZERO
 					exhaust.clear()
 					return
+		approach_mining_range()
 		if state == "contact": return
 
 func update(delta: float) -> void:
@@ -485,6 +502,7 @@ func update(delta: float) -> void:
 	if not built: return
 	if game.follow_ship:
 		var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		if game.development.market_ui.local_chat.question.has_focus(): direction = Vector2.ZERO
 		if not towed and (state in ["manual", "outbound", "returning"] or (not direction.is_zero_approx() and charge > 0.0)):
 			manual_move(delta, direction)
 			return
@@ -518,7 +536,7 @@ func update(delta: float) -> void:
 		else:
 			velocity = terrain_velocity(target)
 			position = Vector2(target.pos) + dock_offset
-			if absf(clearance(target)) > 1.5:
+			if absf(clearance(target)) > MINING_RANGE:
 				state = "outbound"
 	if state == "overflow":
 		var batch := next_batch()
@@ -533,7 +551,7 @@ func update(delta: float) -> void:
 		var destination: Vector2 = target.pos if state == "outbound" else dock_position()
 		var distance := position.distance_to(destination)
 		var flight_speed := speed()
-		var remaining := maxf(0.0, clearance(target)) if state == "outbound" else distance
+		var remaining := maxf(0.0, clearance(target) - MINING_RANGE) if state == "outbound" else distance
 		flight_speed = minf(flight_speed, sqrt(2.0 * acceleration() * maxf(0.0, remaining - 8.0) + 100.0))
 		var direction := position.direction_to(destination)
 		var destination_velocity := terrain_velocity(target) if state == "outbound" else Vector2(game.island_velocity)
@@ -543,6 +561,7 @@ func update(delta: float) -> void:
 		var returning := state == "returning"
 		move_with_collisions(velocity.normalized() * travel)
 		if not built: return
+		approach_mining_range()
 		# Keep braking away from the mined island instead of latching onto it again.
 		if returning and state == "contact" and position.direction_to(destination).dot(position - Vector2(target.pos)) > 0.0:
 			state = "returning"
@@ -577,7 +596,7 @@ func update_exhaust(delta: float, direction: Vector2, moving: bool) -> void:
 
 func mine_once(allow_overflow := false) -> bool:
 	if not built or (state != "mining" and not (state == "overflow" and allow_overflow)): return false
-	if absf(clearance(target)) > 1.5: recall(); return false
+	if absf(clearance(target)) > MINING_RANGE: recall(); return false
 	var batch := next_batch()
 	if batch.is_empty() or charge < mining_energy(): state = "returning"; return false
 	if not batch.discarded.is_empty() and not allow_overflow:
@@ -622,7 +641,7 @@ func render(content: VBoxContainer) -> void:
 	status_label.add_theme_color_override("font_color", game.INK)
 	status_label.add_theme_font_size_override("font_size", 18)
 	content.add_child(status_label)
-	dev.text_row("返港只停靠锚标港口；外岛慢速接触后，点击船旁按钮对接采矿。\n高速碰撞损失耐久，归零毁坏；每趟最多%d份，货满或缺电返航。" % capacity(), 15)
+	dev.text_row("返港只停靠锚标港口；靠近外岛边缘24像素内并减速后，点击船旁按钮采矿。\n高速碰撞损失耐久，归零毁坏；每趟最多%d份，货满或缺电返航。" % capacity(), 15)
 	dev.button_row("飞船已建造（唯一）" if built else "建造飞船 · " + Rules.cost_text(Rules.SHIP_BUILD_COST), func() -> void: construct(); dev.render_menu(), built or int(dev.tech.exploration) == 0 or harbor().is_empty() or not dev.can_pay(Rules.SHIP_BUILD_COST))
 	dev.button_row("派遣采矿" if launch_reason() == "" else "派遣采矿 · " + launch_reason(), func() -> void: launch(); dev.close_menu(), launch_reason() != "")
 	dev.button_row("召回飞船", func() -> void: recall(); dev.close_menu(), not built or state == "docked" or stranded())
@@ -664,7 +683,7 @@ func restore(data: Dictionary) -> void:
 	var index := int(data.target_index)
 	if index >= 0 and game.world_sectors.has(data.target_key):
 		var terrain: Array = game.world_sectors[data.target_key].hazards
-		if index < terrain.size(): target = terrain[index]
+		if index < terrain.size() and terrain[index].active: target = terrain[index]
 	if built and state not in ["docked", "manual"] and target.is_empty(): state = "returning"
 	if state in ["mining", "contact", "overflow"] and not data.has("dock_offset"): state = "outbound"
 	if built and state == "outbound" and not target.is_empty() and clearance(target) < 0.0:

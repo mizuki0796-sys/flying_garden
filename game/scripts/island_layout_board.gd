@@ -11,6 +11,10 @@ var start_cell := Vector2i.ZERO
 var start_point := Vector2.ZERO
 var cursor := Vector2.ZERO
 
+func _process(_delta: float) -> void:
+	if is_visible_in_tree():
+		queue_redraw()
+
 func fit() -> void:
 	if editor.draft.is_empty(): return
 	var bounds := Tiles.bounds(editor.draft).grow(120.0)
@@ -82,7 +86,7 @@ func _draw() -> void:
 	for i in range(editor.original.size()):
 		var plot_index: int = game.development.plot_at(editor.original[i].cell)
 		if plot_index >= 0: crop_positions[editor.draft[i].cell] = game.plots[plot_index]
-	ordered.sort_custom(func(a, b): return a.cell.y < b.cell.y)
+	ordered.sort_custom(Tiles.decor_painter_order)
 	for tile in ordered:
 		if crop_positions.has(tile.cell): game._draw_crop_plants(self, crop_positions[tile.cell], Tiles.cell_rect(Vector2.ZERO, tile.cell))
 		Tiles.draw_decor(self, Vector2.ZERO, [tile], Tiles.CELL_SIZE, false, game.tree_texture, true, game.animation_time, game.wind_strength, Vector2.INF)

@@ -50,6 +50,9 @@ const SHIP_CAPACITIES := [240, 400, 640, 1000, 1500, 2200, 3200, 4500, 6000, 800
 # Emergency imports cost considerably more than locally gathered materials.
 const MINERAL_BUY_PRICES := {"stone": 10, "ore": 35, "magma": 90}
 
+static func ore_sale_income(amount: int) -> int:
+	return amount * 35 / 3
+
 # column/row drive the visual tree. Every node also carries a short player-facing summary.
 const TECH_ORDER := [
 	"engine", "efficiency", "storage",
@@ -75,7 +78,7 @@ const TECH := {
 	"mineral_energy": {"name": "矿物能源", "max": 3, "cost": {"coins": 45, "stone": 2, "ore": 2}, "needs": {"automatic": 1}, "effect": "能源工厂可消耗矿物；等级越高转化越多", "column": 2, "row": 2, "icon": 5},
 	"geothermal": {"name": "地热转化", "max": 1, "cost": {"coins": 55, "ore": 2, "magma": 1}, "needs": {"development": 2, "automatic": 1}, "effect": "能源工厂可将 1 岩浆晶转化为 120 E", "column": 2, "row": 3, "icon": 5},
 	"hook": {"name": "抓钩工程", "max": 3, "cost": {"coins": 30, "wood": 4, "ore": 1}, "needs": {"engine": 1}, "effect": "I 解锁唯一抓钩小屋；升级扩大射程并降低绞盘能耗", "column": 0, "row": 3, "icon": 2},
-	"docking": {"name": "岛屿对接", "max": 2, "cost": {"coins": 55, "wood": 6, "ore": 2}, "needs": {"hook": 2}, "effect": "I 对接大型岛与商店；II 对接超级浮岛", "column": 1, "row": 3, "icon": 2},
+	"docking": {"name": "岛屿对接", "max": 2, "cost": {"coins": 55, "wood": 6, "ore": 2}, "needs": {"hook": 2}, "effect": "I 对接大型岛；II 对接超级浮岛", "column": 1, "row": 3, "icon": 2},
 	"development": {"name": "岛屿开拓", "max": 3, "cost": {"coins": 25, "wood": 3}, "needs": {}, "effect": "I 采矿；II 岩浆；III 双倍采集、勘探费减半", "column": 0, "row": 4, "icon": 5},
 	"radar": {"name": "天空雷达", "max": 3, "cost": {"coins": 45, "stone": 2, "ore": 1}, "needs": {"development": 1}, "effect": "逐级扩大地图可见距离并识别岛屿稀有度", "column": 1, "row": 4, "icon": 6},
 	"terraform": {"name": "岛屿剪裁", "max": 1, "cost": {"coins": 40, "stone": 2, "ore": 1}, "needs": {"development": 1}, "effect": "解锁抛弃地块，须保持主岛连通", "column": 1, "row": 5, "icon": 5},

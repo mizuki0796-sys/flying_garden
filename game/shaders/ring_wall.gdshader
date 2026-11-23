@@ -56,30 +56,7 @@ void fragment() {
 	vec2 art = p * vec2(80.0,64.0);
 	vec2 old_uv = vec2(mod(floor(p.x)+floor(floor(p.y)/2.0),3.0)+fract(p.x),mod(floor(p.y),2.0)+fract(p.y))/vec2(3,2);
 	vec4 c = vec4(0.0);
-	if (radius >= 9985.0 && radius < 10015.0) {
-		float opacity = 1.0;
-		if (radius < 10000.0) {
-			float outer_edge = 1.0;
-			float wall_edge = 1.0;
-			// Distance to the neighboring square edges also follows the tread at a corner.
-			if (radius < 9987.0 || radius > 9998.0) {
-				for (int y = -1; y <= 1; y++) {
-					for (int x = -1; x <= 1; x++) {
-						vec2 neighbor = contour + vec2(float(x),float(y));
-						float gap = length(max(abs(p-neighbor)-0.5,vec2(0.0)));
-						float r = length(neighbor);
-						if (r < 9985.0) outer_edge = min(outer_edge,gap);
-						if (r >= 10000.0) wall_edge = min(wall_edge,gap);
-					}
-				}
-			}
-			float body = mix(0.50,0.72,smoothstep(9985.0,10000.0,length(p)));
-			opacity = mix(0.24,body,smoothstep(0.0,0.45,outer_edge));
-			opacity = mix(1.0,opacity,smoothstep(0.0,1.0,wall_edge));
-		}
-		c = vec4(vec3(0.23),opacity);
-	}
-	vec4 background = c;
+	vec4 background = vec4(vec3(0.23),1.0);
 	if (radius >= 10000.0 && radius < 10005.0) c = texture(wood,art/wood_size);
 	else if (radius >= 10005.0 && radius < 10009.0) c = texture(rubble,old_uv);
 	else if (radius >= 10009.0 && radius < 10012.0) c = texture(brick,art/brick_size);

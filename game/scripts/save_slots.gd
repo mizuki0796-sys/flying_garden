@@ -30,6 +30,8 @@ func snapshot() -> Dictionary:
 		var terrain: Dictionary = game.targets[game.hooked_target].get("island", {})
 		if not terrain.is_empty(): hooked = {"key": terrain.world_key, "index": terrain.world_index}
 	return {"version": VERSION, "saved_at": Time.get_datetime_string_from_system(), "state": state,
+		"merchant_guiding": game.merchant_guiding, "merchant_built": game.merchant_built.duplicate(),
+		"merchant_story": game.development.market_ui.story.snapshot(),
 		"tiles": game.island_tiles.duplicate(true), "plots": game.plots.duplicate(true),
 		"tech": game.development.tech.duplicate(), "materials": game.development.materials.duplicate(),
 		"layout_presets": game.development.layout.presets.duplicate(true),
@@ -41,6 +43,11 @@ func snapshot() -> Dictionary:
 
 func validate(data: Variant) -> bool:
 	if not data is Dictionary or data.get("version", -1) not in [1, VERSION]: return false
+	if data.has("merchant_story") and not preload("res://scripts/merchant_story.gd").valid(data.merchant_story): return false
+	if data.has("merchant_guiding") or data.has("merchant_built"):
+		if not data.get("merchant_guiding") is bool or not data.get("merchant_built") is Array: return false
+		for kind in data.merchant_built:
+			if kind not in game.GUIDE_FACILITIES or data.merchant_built.count(kind) != 1: return false
 	if data.has("wall"):
 		if not data.wall is Dictionary: return false
 		if data.wall.has("geometry"):
@@ -92,7 +99,8 @@ func validate(data: Variant) -> bool:
 		var record: Dictionary = data.sectors[key]
 		if not record.get("hazards") is Array: return false
 		for terrain in record.hazards:
-			if not terrain is Dictionary or not terrain.get("tiles") is Array or terrain.tiles.is_empty(): return false
+			if not terrain is Dictionary or not terrain.get("tiles") is Array: return false
+			if terrain.tiles.is_empty() and terrain.get("active", true): return false
 			for field in ["pos", "radius", "biome", "name", "variant", "active", "tethered", "world_key", "world_index"]:
 				if not terrain.has(field): return false
 			if not terrain.pos is Vector2 or not terrain.pos.is_finite() or not terrain.world_key is Vector2i: return false
@@ -195,6 +203,14 @@ func load_slot(slot: int) -> bool:
 	game.hooked_target = -1
 	game.sector_pool.free_records.clear()
 	game.sector_pool.journal = packet.sectors.duplicate(true)
+	for record in game.sector_pool.journal.values():
+		for terrain in record.hazards:
+			if terrain.get("shop", false):
+				terrain.tiles.clear()
+				terrain.active = false
+				terrain.erase("shop")
+			elif terrain.active:
+				game.IslandPhysics.prune_wild_tiles(terrain)
 	for key in FIELDS: game.set(key, packet.state[key])
 	var wall_data: Dictionary = packet.get("wall", {})
 	if game.wall is Ring: game.wall.dispose()
@@ -208,6 +224,18 @@ func load_slot(slot: int) -> bool:
 	game.navigation_view.queue_redraw()
 	game.map_center = game.island_pos
 	game.island_tiles = packet.tiles.duplicate(true)
+	game.merchant_built = packet.get("merchant_built", []).duplicate()
+	if not packet.has("merchant_built"):
+		for kind in game.GUIDE_FACILITIES:
+			if game.development.has_facility(kind): game.merchant_built.append(kind)
+	game.merchant_guiding = packet.get("merchant_guiding", game.merchant_built.size() < game.GUIDE_FACILITIES.size())
+	if game.merchant_guiding and not game.merchant_available:
+		game.merchant_available = true
+		game.merchant_stay_left = game.MERCHANT_VISIT_SECONDS
+		game.merchant_arrival_left = 0.0
+	game.development.market_ui.chat_button.button_pressed = false
+	game.development.market_ui.greeting.set_chat(false)
+	game.development.market_ui.story.restore(packet.get("merchant_story", {}))
 	game.plots = packet.plots.duplicate(true)
 	if packet.version == 1 and game.IslandTiles.core_cell(game.island_tiles) == Vector2i.MAX:
 		var stations: Array = game.island_tiles.filter(func(tile): return tile.facility == "water")
@@ -244,8 +272,12 @@ func load_slot(slot: int) -> bool:
 		var key: Vector2i = packet.hooked.key
 		if not game.world_sectors.has(key): game.world_sectors[key] = game.sector_pool.acquire(key, game.world_origin)
 		var target: Dictionary = game.world_sectors[key].island_targets[packet.hooked.index]
-		game.hooked_target = game.targets.find(target)
-		if game.hooked_target < 0: game.targets.append(target); game.hooked_target = game.targets.size() - 1
+		if target.island.active:
+			game.hooked_target = game.targets.find(target)
+			if game.hooked_target < 0: game.targets.append(target); game.hooked_target = game.targets.size() - 1
+		else:
+			game.hook_state = game.HOOK_READY
+			game.hook_launch_energy_paid = 0.0
 	game.weather_rng.state = packet.weather_rng
 	game.weather_refresh = 0.0
 	game._update_zones(0.0)
@@ -278,6 +310,7 @@ func create_ui(root: Control) -> void:
 	content.add_theme_constant_override("separation", 12)
 	panel.add_child(game._with_margin(content, 20))
 	overlay.hide()
+	overlay.visibility_changed.connect(game.development.market_ui.update)
 
 func is_open() -> bool:
 	return overlay != null and overlay.visible

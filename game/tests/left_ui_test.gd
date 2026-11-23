@@ -27,15 +27,16 @@ func run() -> void:
 	game._update_context_card()
 	check(not game.context_panel.visible, "Observation card does not open automatically")
 	check(game.tool_sidebar.position.x == 8 and game.tool_sidebar.size.x <= 64 and game.navigation_buttons.get_parent().get_parent().get_parent() == game.tool_sidebar, "Navigation lives in narrow left sidebar")
+	game.merchant_guiding = false
 	game.merchant_available = true
 	game.merchant_stay_left = 60.0
 	game.development.update()
 	await process_frame
 	game.development.update()
 	var badge: Button = game.development.market_ui.badge
-	check(badge.visible and badge.position.x == 8 and badge.size.x <= 64 and badge.text.is_empty(), "Merchant prompt stays icon-only on left")
+	check(badge.visible and badge.text == "商店" and badge.get_global_rect().position.x > game.VIEW_SIZE.x / 2, "Shop button shares the visitor's bottom-right corner")
 	check(not badge.get_global_rect().intersects(game.tool_sidebar.get_global_rect()), "Merchant and tools do not overlap")
-	check(badge.get_global_rect().end.y < 588, "Merchant stays clear of notices")
+	check(not badge.get_global_rect().intersects(game.notice_label.get_global_rect()), "Merchant stays clear of notices")
 	await capture(game, "normal")
 	var island := {"active": true, "pos": game.island_pos + Vector2(480, 0), "tiles": [{"cell": Vector2i(-1, 0), "kind": "grass", "facility": ""}, {"cell": Vector2i(1, 0), "kind": "rock", "facility": ""}], "name": "测试浮岛", "rarity": "普通"}
 	game.hazards = [island]

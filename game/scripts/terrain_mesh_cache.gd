@@ -64,14 +64,14 @@ class MeshCanvas extends RefCounted:
 var signature: Array = []
 var footprint: Array = []
 var texture_ids: Array = []
-var ground: Array = []
+var ground: Dictionary = {}
 var shadow: Array = []
 var ground_origin := Vector2.ZERO
 var shadow_origin := Vector2.ZERO
 var ground_builds := 0
 var shadow_builds := 0
 
-func draw(canvas: Node2D, origin: Vector2, tiles: Array, textures: Dictionary, tile_drawer: GDScript) -> void:
+func prepare(origin: Vector2, tiles: Array, textures: Dictionary, tile_drawer: GDScript) -> void:
 	var next_signature: Array = []
 	var next_footprint: Array = []
 	for tile in tiles:
@@ -82,15 +82,16 @@ func draw(canvas: Node2D, origin: Vector2, tiles: Array, textures: Dictionary, t
 	# Snapshots deliberately include in-place changes (harvest, tree death, load).
 	# Position, HP, wind and camera do not invalidate immutable ground geometry.
 	if signature != next_signature or texture_ids != next_textures:
-		var recorder := MeshCanvas.new()
 		# Preserve Godot's native region clipping/interpolation at terrain seams.
-		# Converting these rects to meshes changes a few nearest-neighbor samples.
-		recorder.retain_rectangles = true
-		# Evaluate clipping at the original world coordinates: calculating it at
-		# zero changes float rounding in UVs, visible as seams at fractional zoom.
-		tile_drawer._draw_textured_ground(recorder, origin, tiles, tile_drawer.CELL_SIZE, textures)
-		recorder.flush()
-		ground = recorder.rectangles
+		var rows: Dictionary = tile_drawer.ground_rows(tiles)
+		var occupied := {}
+		for tile in tiles: occupied[tile.cell] = tile
+		ground.clear()
+		for y in rows:
+			var recorder := MeshCanvas.new()
+			recorder.retain_rectangles = true
+			tile_drawer.draw_ground_row(recorder, origin, rows[y], occupied, tile_drawer.CELL_SIZE, textures)
+			ground[y] = recorder.rectangles
 		ground_origin = origin
 		signature = next_signature
 		texture_ids = next_textures
@@ -103,9 +104,13 @@ func draw(canvas: Node2D, origin: Vector2, tiles: Array, textures: Dictionary, t
 		shadow_origin = origin
 		footprint = next_footprint
 		shadow_builds += 1
+
+func draw_shadow(canvas: Node2D, origin: Vector2) -> void:
 	var transform := Transform2D(0.0, origin - shadow_origin)
 	for batch in shadow: canvas.draw_mesh(batch.mesh, batch.texture, transform, batch.color)
-	for command in ground:
+
+func draw_row(canvas: Node2D, origin: Vector2, y: int) -> void:
+	for command in ground[y]:
 		var rect := Rect2(command.rect.position + (origin - ground_origin), command.rect.size)
 		if command.texture != null:
 			canvas.draw_texture_rect_region(command.texture, rect, command.region)

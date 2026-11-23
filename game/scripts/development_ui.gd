@@ -16,10 +16,10 @@ const ACTIONS := [
 	["upgrade", "升级", "growth", "", "提升设施等级；费用与上限由设施及科技决定。\n右键目标设施可查看当前费用。"],
 	["repair", "修缮", "build", "", "修复地块、设施或林木。农田修复便宜，地基修复昂贵。\n右键目标地块查看实际费用。"],
 	["move", "搬迁", "focus", "", "先点设施，再点空闲草地或沙地；消耗 5 金币。"],
-	["restore", "整平", "land", "", "将已收获的空农田整平为土地；消耗 2 金币。"],
+	["restore", "整平", "land", "", "将农田整平为土地，清除现有作物；消耗 2 金币。"],
 	["survey", "勘探", "map", "", "点击附近野外浮岛，查看资源与估值。\n消耗 8 金币、1 粮食；开拓 III 后降至 4 金币、1 粮食。"],
 	["trim", "剪裁", "land", "terraform", "再次点击同一格确认抛弃；地形与作物不返还。"],
-	["recycle", "回收", "stone", "recycling", "再次点击确认回收，按科技返还部分加固投入。"],
+	["recycle", "回收", "stone", "recycling", "再次点击确认。建筑回收为平地；回收空地按科技返还部分加固投入。"],
 ]
 
 static func button(dev, parent: Control, key: String, title: String, icon: String, hint: String, callback: Callable) -> Button:
@@ -97,5 +97,5 @@ static func render(dev) -> void:
 	button(dev, links, "ship", "飞船", "map", "探索飞船与港口管理", dev.game.explorer.open_menu)
 	button(dev, links, "layout", "布局", "land", "整岛剪裁与布局预设；需整岛规划科技，应用消耗资源。", dev.layout.open)
 	button(dev, links, "fuel", "能源", "energy", dev.fuel_status() + "\n点击选择能源来源", dev.toggle_energy)
-	if dev.game.merchant_available:
+	if dev.game.merchant_available and not dev.game.merchant_guiding:
 		button(dev, links, "trade", "商人", "coins", "流浪商人已到访，点击交易", dev.open_trade.bind("流浪商人"))

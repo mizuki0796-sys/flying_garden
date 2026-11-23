@@ -18,6 +18,9 @@ func ring_center() -> Vector2:
 var hp_left: Dictionary = {}
 var viewport: SubViewport
 var shader: ShaderMaterial
+var shadow_viewport: SubViewport
+var shadow_shader: ShaderMaterial
+var last_shadow_view := Rect2()
 var mask_rect := Rect2i()
 var last_view := Rect2()
 var mask_dirty := true
@@ -171,14 +174,19 @@ func collide_island() -> void:
 	var kind := layer(last_cell)
 	game._show_notice("撞开 %d 格墙体" % destroyed if destroyed else "%s墙剩余耐久 %d / %d，退开修缮后再撞" % [MATERIALS[kind],ceili(hp_left.get(last_cell,max_hp(kind))),max_hp(kind)],4.0)
 
-func _prepare_surface() -> void:
-	viewport = SubViewport.new()
-	viewport.size = Vector2i(game.VIEW_SIZE)
-	viewport.transparent_bg = true
-	viewport.disable_3d = true
-	game.add_child(viewport)
+func _make_surface(material: ShaderMaterial) -> SubViewport:
+	var target := SubViewport.new()
+	target.size = Vector2i(game.VIEW_SIZE)
+	target.transparent_bg = true
+	target.disable_3d = true
+	game.add_child(target)
 	var surface := ColorRect.new()
 	surface.size = game.VIEW_SIZE
+	surface.material = material
+	target.add_child(surface)
+	return target
+
+func _prepare_surface() -> void:
 	shader = ShaderMaterial.new()
 	shader.shader = preload("res://shaders/ring_wall.gdshader")
 	shader.set_shader_parameter("exposed",load(ART+"exposed.png"))
@@ -187,17 +195,36 @@ func _prepare_surface() -> void:
 		shader.set_shader_parameter(key,texture)
 		shader.set_shader_parameter(key+"_size",texture.get_size())
 	for i in range(6): shader.set_shader_parameter("alloy%d"%i,load(ART+"alloy%d.png"%(i+1)))
-	surface.material = shader
-	viewport.add_child(surface)
+	viewport = _make_surface(shader)
 
 func dispose() -> void:
 	if is_instance_valid(viewport): viewport.queue_free()
+	if is_instance_valid(shadow_viewport): shadow_viewport.queue_free()
+
+func draw_shadow(shake: Vector2) -> void:
+	if not enabled: return
+	var area := Rect2(game._screen_to_world(Vector2.ZERO),game.VIEW_SIZE/game.camera_zoom)
+	var region := grid_area(area)
+	if not touches_ring(region,9985): return
+	if shadow_viewport == null:
+		shadow_shader = ShaderMaterial.new()
+		shadow_shader.shader = preload("res://shaders/ring_wall_shadow.gdshader")
+		shadow_viewport = _make_surface(shadow_shader)
+	if region != last_shadow_view:
+		shadow_shader.set_shader_parameter("world_start",region.position)
+		shadow_shader.set_shader_parameter("world_size",region.size)
+		shadow_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		last_shadow_view = region
+	# Match the wall's world transform at fractional zoom and during impacts.
+	game.draw_set_transform(game._world_to_screen(Vector2.ZERO) + shake, 0.0, Vector2.ONE * game.camera_zoom)
+	game.draw_texture_rect(shadow_viewport.get_texture(),area,false)
+	game.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func draw_world() -> void:
 	if not enabled: return
 	var area := Rect2(game._screen_to_world(Vector2.ZERO),game.VIEW_SIZE/game.camera_zoom)
 	var region := grid_area(area)
-	if not touches_ring(region,9985): return
+	if not touches_ring(region,INNER): return
 	if viewport == null: _prepare_surface()
 	var cells := cell_range(region).grow(1) # Include neighbors of partially visible edge cells.
 	if mask_dirty or cells != mask_rect:

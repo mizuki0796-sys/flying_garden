@@ -36,6 +36,8 @@ func _run() -> void:
 		incomes.append(game.coins - before)
 	check(incomes == [2, 4], "Single-field rice and tomato harvests pay the fixed rewards")
 	game.energy_crop_stock += 3
+	game.merchant_guiding = false
+	game.merchant_available = false
 	check(not dev.open_trade("流浪商人"), "Absent merchant cannot open a sale session")
 	game.merchant_available = true
 	check(dev.open_trade("流浪商人"), "Arriving merchant opens crop trade")
@@ -77,10 +79,8 @@ func _run() -> void:
 	var farm_index: int = dev.plot_at(farm)
 	game.plots[farm_index].state = 1
 	before = game.coins
-	check(not dev.restore_farmland(farm) and game.coins == before, "Field restoration protects unharvested crops without charging")
-	game.plots[farm_index].state = 0
 	var count: int = game.plots.size()
-	check(dev.restore_farmland(farm), "Damaged empty farmland can be restored cheaply")
+	check(dev.restore_farmland(farm), "Growing crops can be cleared by restoration")
 	check(game.coins == before - 2 and dev.tile_at(farm).kind == "grass" and dev.tile_at(farm).hp == 100.0, "Restoration charges two coins and restores normal land")
 	check(game.plots.size() == count - 1 and dev.plot_at(farm) == -1 and game.selected_plot == -1, "Restored field removes its crop slot and stale selection")
 	check(dev.build(farm, "farm") and game.plots.size() == count, "Restored land can be tilled again")
@@ -93,6 +93,7 @@ func _run() -> void:
 	game._physics_process(0.3)
 	check(game.day_number == 2 and game.day_minutes < 1.0, "Day counter advances at midnight")
 	if DisplayServer.get_name() != "headless": await _capture(game)
+	_check_collapse(game)
 	game.queue_free()
 	await process_frame
 	for failure in failures: push_error(failure)
@@ -101,6 +102,63 @@ func _run() -> void:
 
 func _tile(cell: Vector2i) -> Dictionary:
 	return {"cell": cell, "kind": "grass", "facility": "", "hp": 100.0}
+
+func _check_collapse(game: Node2D) -> void:
+	var dev = game.development
+	var original := Tiles.core_cell(game.island_tiles)
+	var destination := Vector2i(0, -2)
+	check(dev.relocate(original, destination) and Tiles.core_cell(game.island_tiles) == destination, "Core identity follows original storage when relocated")
+	var core: Dictionary = dev.tile_at(Tiles.core_cell(game.island_tiles))
+	var bridge := _tile(Vector2i.ZERO)
+	bridge.facility = "farm_hut"
+	core.cell = Vector2i.LEFT
+	var field := _tile(Vector2i.RIGHT)
+	field.kind = "farm"
+	var spare := _tile(Vector2i(2, 0))
+	spare.facility = "water"
+	var grapple := _tile(Vector2i(3, 0))
+	grapple.facility = "grapple"
+	game.island_tiles = [core, bridge, field, spare, grapple]
+	game.plots = [{"cell": field.cell, "state": 1, "progress": 0.3, "crop_type": 0}]
+	dev.sync()
+	dev.tech.recycling = 1
+	dev.tech.terraform = 1
+	var menu = dev.tile_menu
+	check(menu.open_at(bridge.cell) and menu.activate("recycle") and menu.activate("confirm_recycle"), "Hut can be recycled using its confirmation menu")
+	check(bridge.facility == "" and bridge.kind == "grass" and game.island_tiles.size() == 5, "Building recycling preserves the bridge")
+	check(not game.land.recycle(core.cell), "Core cannot be recycled")
+	bridge.facility = "farm_hut"
+	var attached := {"island": {"tethered": true}}
+	game.targets = [attached]
+	game.hooked_target = 0
+	game.hook_state = game.HOOK_FIXING
+	check(dev.damage_cell(bridge.cell, bridge.hp), "Lethal damage removes the cottage on the old origin")
+	check(game.island_tiles == [core] and game.plots.is_empty(), "Bridge loss removes the field and secondary storage beyond it")
+	check(game.tile_index.size() == 1 and game.ordered_tiles == [core], "Detached tiles leave picking and drawing together")
+	check(game.hook_state == game.HOOK_READY and game.hooked_target == -1 and not attached.island.tethered, "Detached grapple releases its target")
+	var wild := {"pos": Vector2.ZERO, "tiles": [_tile(Vector2i.ZERO), _tile(Vector2i.RIGHT)], "active": true}
+	wild.tiles[0].hp = 1.0
+	game.IslandPhysics.damage(wild, Vector2(-40, 0), 100, 30)
+	check(wild.tiles.size() == 1 and wild.pos == Vector2(40, 0), "Wild tile disappears without shifting the survivor")
+	wild.tiles[0].hp = 1.0
+	game.IslandPhysics.damage(wild, wild.pos, 100, 30)
+	check(wild.tiles.is_empty() and not wild.active, "Last wild tile retires its island")
+	var line := {"pos": Vector2.ZERO, "active": true, "tiles": []}
+	for x in [2, 1, 0, -1, -2]: line.tiles.append(_tile(Vector2i(x, 0)))
+	line.tiles[1].hp = 1.0
+	game.IslandPhysics.damage(line, Vector2(80,0), 100, 30)
+	check(line.tiles.size() == 3 and line.pos == Vector2(-80,0), "Wild bridge loss keeps three connected tiles and drops the isolated end")
+	line.tiles[1].hp = 1.0
+	game.IslandPhysics.damage(line, Vector2(-80,0), 100, 30)
+	check(line.tiles.size() == 1 and line.pos == Vector2(-160,0), "Equal wild fragments keep leftmost even with reversed tile order")
+	for size_class in [0, 1, 2]:
+		for variant in range(4):
+			var shape := Tiles.wild_tiles(1, variant, size_class)
+			var occupied := {}
+			for t in shape: occupied[t.cell] = true
+			check(Tiles.connected_cells(occupied, shape[0].cell).size() == shape.size(), "Generated wild island is four-way connected")
+	dev.damage_cell(core.cell, core.hp)
+	check(game.game_over and not game.demo_started and game.island_tiles.is_empty(), "Core destruction ends the run immediately")
 
 func _check_seed_inventory(game: Node2D) -> void:
 	var dev = game.development

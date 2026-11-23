@@ -1,0 +1,165 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/pixel_v2/characters/wandering_merchant_actions.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("1")
+region = Rect2(0,0,76,66)
+
+[sub_resource type="AtlasTexture" id="puzzled_0"]
+atlas = ExtResource("1")
+region = Rect2(0,66,76,66)
+
+[sub_resource type="AtlasTexture" id="puzzled_1"]
+atlas = ExtResource("1")
+region = Rect2(76,66,76,66)
+
+[sub_resource type="AtlasTexture" id="puzzled_2"]
+atlas = ExtResource("1")
+region = Rect2(152,66,76,66)
+
+[sub_resource type="AtlasTexture" id="puzzled_3"]
+atlas = ExtResource("1")
+region = Rect2(228,66,76,66)
+
+[sub_resource type="AtlasTexture" id="puzzled_4"]
+atlas = ExtResource("1")
+region = Rect2(304,66,76,66)
+
+[sub_resource type="AtlasTexture" id="shy_0"]
+atlas = ExtResource("1")
+region = Rect2(0,132,76,66)
+
+[sub_resource type="AtlasTexture" id="shy_1"]
+atlas = ExtResource("1")
+region = Rect2(76,132,76,66)
+
+[sub_resource type="AtlasTexture" id="shy_2"]
+atlas = ExtResource("1")
+region = Rect2(152,132,76,66)
+
+[sub_resource type="AtlasTexture" id="shy_3"]
+atlas = ExtResource("1")
+region = Rect2(228,132,76,66)
+
+[sub_resource type="AtlasTexture" id="shy_4"]
+atlas = ExtResource("1")
+region = Rect2(304,132,76,66)
+
+[sub_resource type="AtlasTexture" id="laugh_0"]
+atlas = ExtResource("1")
+region = Rect2(0,198,76,66)
+
+[sub_resource type="AtlasTexture" id="laugh_1"]
+atlas = ExtResource("1")
+region = Rect2(76,198,76,66)
+
+[sub_resource type="AtlasTexture" id="laugh_2"]
+atlas = ExtResource("1")
+region = Rect2(152,198,76,66)
+
+[sub_resource type="AtlasTexture" id="laugh_3"]
+atlas = ExtResource("1")
+region = Rect2(228,198,76,66)
+
+[sub_resource type="AtlasTexture" id="laugh_4"]
+atlas = ExtResource("1")
+region = Rect2(304,198,76,66)
+
+[sub_resource type="AtlasTexture" id="refuse_0"]
+atlas = ExtResource("1")
+region = Rect2(0,264,76,66)
+
+[sub_resource type="AtlasTexture" id="refuse_1"]
+atlas = ExtResource("1")
+region = Rect2(76,264,76,66)
+
+[sub_resource type="AtlasTexture" id="refuse_2"]
+atlas = ExtResource("1")
+region = Rect2(152,264,76,66)
+
+[sub_resource type="AtlasTexture" id="refuse_3"]
+atlas = ExtResource("1")
+region = Rect2(228,264,76,66)
+
+[sub_resource type="AtlasTexture" id="refuse_4"]
+atlas = ExtResource("1")
+region = Rect2(304,264,76,66)
+
+[sub_resource type="AtlasTexture" id="refuse_5"]
+atlas = ExtResource("1")
+region = Rect2(380,264,76,66)
+
+[sub_resource type="AtlasTexture" id="refuse_6"]
+atlas = ExtResource("1")
+region = Rect2(456,264,76,66)
+
+[sub_resource type="AtlasTexture" id="greet_0"]
+atlas = ExtResource("1")
+region = Rect2(0,330,76,66)
+
+[sub_resource type="AtlasTexture" id="greet_1"]
+atlas = ExtResource("1")
+region = Rect2(76,330,76,66)
+
+[sub_resource type="AtlasTexture" id="greet_2"]
+atlas = ExtResource("1")
+region = Rect2(152,330,76,66)
+
+[sub_resource type="AtlasTexture" id="greet_3"]
+atlas = ExtResource("1")
+region = Rect2(228,330,76,66)
+
+[sub_resource type="AtlasTexture" id="greet_4"]
+atlas = ExtResource("1")
+region = Rect2(304,330,76,66)
+
+[sub_resource type="AtlasTexture" id="remind_0"]
+atlas = ExtResource("1")
+region = Rect2(0,396,76,66)
+
+[sub_resource type="AtlasTexture" id="remind_1"]
+atlas = ExtResource("1")
+region = Rect2(76,396,76,66)
+
+[sub_resource type="AtlasTexture" id="remind_2"]
+atlas = ExtResource("1")
+region = Rect2(152,396,76,66)
+
+[sub_resource type="AtlasTexture" id="remind_3"]
+atlas = ExtResource("1")
+region = Rect2(228,396,76,66)
+
+[sub_resource type="AtlasTexture" id="remind_4"]
+atlas = ExtResource("1")
+region = Rect2(304,396,76,66)
+
+[sub_resource type="AtlasTexture" id="agree_0"]
+atlas = ExtResource("1")
+region = Rect2(0,462,76,66)
+
+[sub_resource type="AtlasTexture" id="agree_1"]
+atlas = ExtResource("1")
+region = Rect2(76,462,76,66)
+
+[sub_resource type="AtlasTexture" id="agree_2"]
+atlas = ExtResource("1")
+region = Rect2(152,462,76,66)
+
+[sub_resource type="AtlasTexture" id="agree_3"]
+atlas = ExtResource("1")
+region = Rect2(228,462,76,66)
+
+[sub_resource type="AtlasTexture" id="agree_4"]
+atlas = ExtResource("1")
+region = Rect2(304,462,76,66)
+
+[resource]
+animations = [{"name":&"idle","loop":false,"speed":10,"frames":[{"duration":1.0,"texture":SubResource("idle_0")}]},
+{"name":&"puzzled","loop":false,"speed":10,"frames":[{"duration":1.0,"texture":SubResource("puzzled_0")},{"duration":1.0,"texture":SubResource("puzzled_1")},{"duration":1.0,"texture":SubResource("puzzled_2")},{"duration":1.0,"texture":SubResource("puzzled_3")},{"duration":1.0,"texture":SubResource("puzzled_4")},{"duration":1.0,"texture":SubResource("puzzled_4")},{"duration":1.0,"texture":SubResource("puzzled_4")},{"duration":1.0,"texture":SubResource("puzzled_4")},{"duration":1.0,"texture":SubResource("puzzled_3")},{"duration":1.0,"texture":SubResource("puzzled_2")},{"duration":1.0,"texture":SubResource("puzzled_1")},{"duration":1.0,"texture":SubResource("puzzled_0")}]},
+{"name":&"shy","loop":false,"speed":10,"frames":[{"duration":1.0,"texture":SubResource("shy_0")},{"duration":1.0,"texture":SubResource("shy_1")},{"duration":1.0,"texture":SubResource("shy_2")},{"duration":1.0,"texture":SubResource("shy_3")},{"duration":1.0,"texture":SubResource("shy_4")},{"duration":1.0,"texture":SubResource("shy_4")},{"duration":1.0,"texture":SubResource("shy_4")},{"duration":1.0,"texture":SubResource("shy_4")},{"duration":1.0,"texture":SubResource("shy_4")},{"duration":1.0,"texture":SubResource("shy_3")},{"duration":1.0,"texture":SubResource("shy_2")},{"duration":1.0,"texture":SubResource("shy_1")},{"duration":1.0,"texture":SubResource("shy_0")}]},
+{"name":&"laugh","loop":false,"speed":10,"frames":[{"duration":1.0,"texture":SubResource("laugh_0")},{"duration":1.0,"texture":SubResource("laugh_1")},{"duration":1.0,"texture":SubResource("laugh_2")},{"duration":1.0,"texture":SubResource("laugh_3")},{"duration":1.0,"texture":SubResource("laugh_4")},{"duration":1.0,"texture":SubResource("laugh_1")},{"duration":1.0,"texture":SubResource("laugh_4")},{"duration":1.0,"texture":SubResource("laugh_3")},{"duration":1.0,"texture":SubResource("laugh_2")},{"duration":1.0,"texture":SubResource("laugh_1")},{"duration":1.0,"texture":SubResource("laugh_0")}]},
+{"name":&"refuse","loop":false,"speed":10,"frames":[{"duration":1.0,"texture":SubResource("refuse_0")},{"duration":1.0,"texture":SubResource("refuse_1")},{"duration":1.0,"texture":SubResource("refuse_2")},{"duration":1.0,"texture":SubResource("refuse_3")},{"duration":1.0,"texture":SubResource("refuse_0")},{"duration":1.0,"texture":SubResource("refuse_4")},{"duration":1.0,"texture":SubResource("refuse_5")},{"duration":1.0,"texture":SubResource("refuse_6")},{"duration":1.0,"texture":SubResource("refuse_0")}]},
+{"name":&"greet","loop":false,"speed":10,"frames":[{"duration":1.0,"texture":SubResource("greet_0")},{"duration":1.0,"texture":SubResource("greet_1")},{"duration":1.0,"texture":SubResource("greet_2")},{"duration":1.0,"texture":SubResource("greet_3")},{"duration":1.0,"texture":SubResource("greet_4")},{"duration":1.0,"texture":SubResource("greet_3")},{"duration":1.0,"texture":SubResource("greet_2")},{"duration":1.0,"texture":SubResource("greet_3")},{"duration":1.0,"texture":SubResource("greet_4")},{"duration":1.0,"texture":SubResource("greet_3")},{"duration":1.0,"texture":SubResource("greet_2")},{"duration":1.0,"texture":SubResource("greet_1")},{"duration":1.0,"texture":SubResource("greet_0")}]},
+{"name":&"remind","loop":false,"speed":10,"frames":[{"duration":1.0,"texture":SubResource("remind_0")},{"duration":1.0,"texture":SubResource("remind_1")},{"duration":1.0,"texture":SubResource("remind_2")},{"duration":1.0,"texture":SubResource("remind_3")},{"duration":1.0,"texture":SubResource("remind_4")},{"duration":1.0,"texture":SubResource("remind_4")},{"duration":1.0,"texture":SubResource("remind_4")},{"duration":1.0,"texture":SubResource("remind_4")},{"duration":1.0,"texture":SubResource("remind_3")},{"duration":1.0,"texture":SubResource("remind_2")},{"duration":1.0,"texture":SubResource("remind_1")},{"duration":1.0,"texture":SubResource("remind_0")}]},
+{"name":&"agree","loop":false,"speed":10,"frames":[{"duration":1.0,"texture":SubResource("agree_0")},{"duration":1.0,"texture":SubResource("agree_1")},{"duration":1.0,"texture":SubResource("agree_2")},{"duration":1.0,"texture":SubResource("agree_3")},{"duration":1.0,"texture":SubResource("agree_3")},{"duration":1.0,"texture":SubResource("agree_4")},{"duration":1.0,"texture":SubResource("agree_1")},{"duration":1.0,"texture":SubResource("agree_0")}]}]

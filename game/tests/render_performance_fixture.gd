@@ -14,10 +14,14 @@ func _draw() -> void:
 		return
 	material = crop_renderer.material if optimized_rendering else null
 	crop_renderer.begin_frame(animation_time, wind_strength)
-	draw_set_transform(VIEW_CENTER - camera_world * camera_zoom, 0.0, Vector2(camera_zoom, camera_zoom))
-	_draw_island()
+	draw_set_transform(_world_to_screen(Vector2.ZERO), 0.0, Vector2(camera_zoom, camera_zoom))
+	_draw_islands()
 	draw_set_transform(Vector2.ZERO)
 	crop_renderer.end_frame()
+
+func _island_draw_order() -> Array[int]:
+	if isolate_island: return [-1]
+	return super._island_draw_order()
 
 func configure(count: int, mature := true) -> void:
 	island_tiles = []

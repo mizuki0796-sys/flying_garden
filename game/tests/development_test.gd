@@ -119,7 +119,9 @@ func _run() -> void:
 	check(not dev.research("docking") and dev.research("hook") and dev.hook_efficiency() < hook_efficiency_before and dev.research("docking"), "grapple II lowers winch energy and unlocks large-island docking")
 	var locked_target := {"island": {"size_class": 2, "shop": false}}
 	check("II" in game._target_lock_reason(locked_target), "super islands require docking II")
-	check(dev.open_trade("漂流商店岛"), "docking I allows a shop-island trade session")
+	game.merchant_guiding = false
+	game.merchant_available = true
+	check(dev.open_trade("流浪商人"), "Visiting merchant opens trade")
 	before = game.coins
 	var food_before: int = game.rice_stock
 	dev.trade_buy(12, {"food": 4}, "测试补给")
@@ -165,12 +167,12 @@ func _run() -> void:
 	check(dev.collision_at(game.island_pos + Vector2(-2, 2) * game.IslandTiles.CELL_SIZE, 80.0, 60.0) >= 1 and game.island_tiles.size() < tiles_before_collision, "collision destroys impact tiles with mass-sensitive collapse")
 	check(not dev.trim(Vector2i(2, 2)), "island clipping requires research")
 	check(dev.research("terraform"), "island clipping research unlocks")
-	check(not dev.trim(Vector2i.ZERO) and not dev.trim(power_cell), "core and facilities are protected from clipping")
+	check(not dev.trim(game.IslandTiles.core_cell(game.island_tiles)) and not dev.trim(power_cell), "core and facilities are protected from clipping")
 	var count_before: int = game.island_tiles.size()
 	check(dev.trim(Vector2i(2, -2)) and game.island_tiles.size() == count_before - 1, "clipping removes a chosen connected edge tile")
 	check(dev.plot_at(Vector2i(2, -2)) == -1, "clipping removes the associated dynamic farm")
 	# A narrow bridge may not disconnect retained land.
-	game.island_tiles = [{"cell": Vector2i.ZERO, "kind": "grass", "facility": ""}, {"cell": Vector2i(1, 0), "kind": "grass", "facility": ""}, {"cell": Vector2i(2, 0), "kind": "grass", "facility": ""}]
+	game.island_tiles = [{"cell": Vector2i.ZERO, "kind": "grass", "facility": "water", "core": true}, {"cell": Vector2i(1, 0), "kind": "grass", "facility": ""}, {"cell": Vector2i(2, 0), "kind": "grass", "facility": ""}]
 	check(not dev.can_trim(Vector2i(1, 0)) and dev.can_trim(Vector2i(2, 0)), "clipping keeps all remaining tiles connected")
 	# The actual menu can open and build all rows without deferred callback failures.
 	dev.toggle(true)

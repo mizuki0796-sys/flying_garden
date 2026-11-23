@@ -126,6 +126,7 @@ func run() -> void:
 	game.island_pos = game.world_origin + Vector2(0, Wall.NEAR - Wall.THICKNESS - 200)
 	game.wall.collide_island()
 	check(game.wall.crossed, "Entire island can cross completed opening")
+	game.merchant_guiding = false
 	game.merchant_available = true
 	game._update_merchant(1.0)
 	check(not game.merchant_available, "No merchant follows into lifeless exterior")

@@ -19,8 +19,8 @@ func tiles(count: int) -> Array:
 		result.append({"cell": Vector2i(i % 10, i / 10), "kind": "grass", "facility": "", "hp": 100.0, "level": 1, "depleted": false})
 	return result
 
-func target(count: int, shop := false) -> Dictionary:
-	return {"active": true, "type": "容量测试岛", "weight": float(count), "pos": Vector2(2000, 350), "island": {"tiles": tiles(count), "shop": shop, "size_class": 0, "active": true, "tethered": true}}
+func target(count: int) -> Dictionary:
+	return {"active": true, "type": "容量测试岛", "weight": float(count), "pos": Vector2(2000, 350), "island": {"tiles": tiles(count), "size_class": 0, "active": true, "tethered": true}}
 
 func _run() -> void:
 	var game = load("res://main.tscn").instantiate()
@@ -38,6 +38,8 @@ func _run() -> void:
 	check(Rules.player_limit(0, true) == 100, "Debug override cannot reduce normal capacity")
 
 	game.island_tiles = tiles(98)
+	game.island_tiles[0].core = true
+	game.island_tiles[0].facility = "water"
 	game._refresh_island_shape()
 	var incoming := target(2)
 	game.targets = [incoming]
@@ -63,6 +65,8 @@ func _run() -> void:
 	check(game.hooked_target == -1 and game.energy == energy_before, "Rejection clears target without extra energy charge")
 
 	game.island_tiles = tiles(99)
+	game.island_tiles[0].core = true
+	game.island_tiles[0].facility = "water"
 	game._refresh_island_shape()
 	var late := target(1)
 	game.targets = [late]
@@ -73,13 +77,6 @@ func _run() -> void:
 	game._finish_hook()
 	check(game.island_tiles.size() == 100 and late.active and not late.island.tethered, "Final commit rechecks capacity if island changed during fixing")
 
-	var shop := target(30, true)
-	game.targets = [shop]
-	game.hooked_target = 0
-	check(game._target_lock_reason(shop).is_empty(), "Full island can hook a shop")
-	game._begin_island_attachment(shop)
-	check(game.development.trade_open and game.island_tiles.size() == 100, "Shop opens trade without consuming land capacity")
-	game.development.close_menu()
 	game.development.tech.terraform = 1
 	check(game.development.trim(Vector2i(9, 9)), "Full island can trim an edge tile")
 	check(game.island_tiles.size() == 99 and game._target_lock_reason(target(1)).is_empty(), "Trimming restores room to merge")

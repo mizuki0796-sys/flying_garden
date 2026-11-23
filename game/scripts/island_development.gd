@@ -344,6 +344,8 @@ func build(cell: Vector2i, kind: String) -> bool:
 		if kind == "farm_hut":
 			tile.farm_crop = selected_crop
 			tile.farm_enabled = true
+	if game.merchant_guiding and kind in game.GUIDE_FACILITIES and kind not in game.merchant_built:
+		game.merchant_built.append(kind)
 	sync()
 	message("建造完成：" + ("农田" if kind == "farm" else str(Rules.FACILITY_NAMES[kind])))
 	return true
@@ -460,9 +462,6 @@ func restore_farmland(cell: Vector2i) -> bool:
 		message("请选择没有设施的农田")
 		return false
 	var index := plot_at(cell)
-	if index >= 0 and int(game.plots[index].state) != 0:
-		message("请先收获作物，再将农田整平为普通土地")
-		return false
 	if not pay(Rules.RESTORE_FARM_COST): return false
 	if index >= 0: game.plots.remove_at(index)
 	game.selected_plot = -1
@@ -588,12 +587,9 @@ func update(delta := 0.0) -> void:
 			manage_farms()
 
 func open_trade(source: String) -> bool:
-	if source not in ["流浪商人", "漂流商店岛"]: return false
-	if source == "流浪商人" and not game.merchant_available:
+	if source != "流浪商人": return false
+	if not game.merchant_available:
 		message("流浪商人尚未到访")
-		return false
-	if source == "漂流商店岛" and int(tech.docking) == 0:
-		message("需要岛屿对接 I 才能与商店岛交易")
 		return false
 	if tile_menu != null: tile_menu.close()
 	trade_open = true
@@ -605,6 +601,8 @@ func open_trade(source: String) -> bool:
 	render_menu()
 	modal.show()
 	market_ui.update()
+	if not market_ui.chat_button.button_pressed:
+		market_ui.respond("greet", market_ui.HELLO)
 	return true
 
 func merchant_state_changed() -> void:
@@ -622,8 +620,7 @@ func close_menu() -> void:
 
 func can_trade() -> bool:
 	if not trade_open or modal == null or not modal.visible: return false
-	if trade_source == "流浪商人": return game.merchant_available
-	return trade_source == "漂流商店岛" and int(tech.docking) > 0
+	return trade_source == "流浪商人" and game.merchant_available
 
 func _require_trade() -> bool:
 	if can_trade(): return true
@@ -631,7 +628,7 @@ func _require_trade() -> bool:
 	return false
 
 func trade_buy_mineral(key: String, amount: int = 1) -> bool:
-	if not Rules.MINERAL_BUY_PRICES.has(key) or amount not in [1, 5]: return false
+	if not Rules.MINERAL_BUY_PRICES.has(key) or amount < 1 or amount > game.coins / int(Rules.MINERAL_BUY_PRICES[key]): return false
 	return trade_buy(int(Rules.MINERAL_BUY_PRICES[key]) * amount, {key: amount}, "%s ×%d" % [Rules.RESOURCE_NAMES[key], amount])
 
 func trade_buy(cost: int, goods: Dictionary, label: String) -> bool:
@@ -640,22 +637,26 @@ func trade_buy(cost: int, goods: Dictionary, label: String) -> bool:
 		if not Rules.RESOURCE_NAMES.has(key) or int(goods[key]) <= 0: return false
 	if not pay({"coins": cost}):
 		render_menu()
+		market_ui.respond("refuse","还差些钱，下回也来得及。")
 		return false
 	for key in goods:
 		add_stock(key, int(goods[key]))
 	message("交易完成：" + label)
 	render_menu()
+	market_ui.respond("agree","给你装好了，拿稳。")
 	return true
 
-func trade_sell_ore() -> bool:
+func trade_sell_ore(amount := 3) -> bool:
 	if not _require_trade(): return false
-	if materials.ore < 3:
-		message("至少需要 3 矿物")
+	if amount <= 0 or materials.ore < amount:
+		message("矿物库存不足")
 		return false
-	materials.ore -= 3
-	game.coins += 35
-	message("售出 3 矿物，获得 35 金币")
+	var income := Rules.ore_sale_income(amount)
+	materials.ore -= amount
+	game.coins += income
+	message("售出 %d 矿物，获得 %d 金币" % [amount, income])
 	render_menu()
+	market_ui.respond("agree","分量正好，钱收着。")
 	return true
 
 func trade_sell_crop(crop_type: int, amount: int = 1) -> bool:
@@ -664,6 +665,7 @@ func trade_sell_crop(crop_type: int, amount: int = 1) -> bool:
 	var available: int = game.rice_stock if crop_type == game.CROP_RICE else game.energy_crop_stock
 	if available < amount:
 		message("库存不足，无法出售")
+		market_ui.respond("refuse","攒够了再给我也成。")
 		return false
 	if crop_type == game.CROP_RICE: game.rice_stock -= amount
 	else: game.energy_crop_stock -= amount
@@ -671,6 +673,7 @@ func trade_sell_crop(crop_type: int, amount: int = 1) -> bool:
 	game.coins += income
 	message("售出%s ×%d，获得 %d 金币" % [game._crop_name(crop_type), amount, income])
 	render_menu()
+	market_ui.respond("agree","这批成色好，我收下了。")
 	return true
 
 func select_action(value: String) -> void:
@@ -709,7 +712,7 @@ func click(world_position: Vector2) -> void:
 				trim_pending = NONE
 			else:
 				trim_pending = cell
-				message("再次点击确认回收；返还：" + Rules.cost_text(game.land.refund(cell)))
+				message("再次点击确认将建筑回收为平地" if tile_at(cell).facility != "" else "再次点击确认回收；返还：" + Rules.cost_text(game.land.refund(cell)))
 		"upgrade": upgrade(cell)
 		"repair": repair(cell)
 		"restore": restore_farmland(cell)
@@ -733,6 +736,7 @@ func create_ui(root: Control) -> void:
 	market_ui = MerchantMarket.new(game)
 	market_ui.create_badge(root)
 	modal = game._make_panel(Vector2(56, 96), Vector2(1040, 510), Color("#fff1ce"))
+	modal.z_index = 9
 	default_modal_style = modal.get_theme_stylebox("panel")
 	root.add_child(modal)
 	var scroll := ScrollContainer.new()
@@ -947,7 +951,7 @@ func tile_description(cell: Vector2i) -> String:
 	var tile := tile_at(cell)
 	if tile.is_empty(): return ""
 	var facility := str(tile.facility)
-	var text := "%s%s · 耐久 %d/%d · 加固 %d/15\n" % [Rules.TERRAIN_NAMES[tile.kind], " / %s Lv.%d" % [Rules.FACILITY_NAMES[facility], tile.get("level", 1)] if facility != "" else "", tile.get("hp", 100.0), Rules.tile_max_hp(tile), tile.get("reinforcement", 0)]
+	var text := "%s%s · 耐久 %d/%d · 加固 %d/15\n" % [Rules.TERRAIN_NAMES[tile.kind], " / %s Lv.%d" % [Rules.FACILITY_NAMES[facility], tile.get("level", 1)] if facility != "" else "", ceili(tile.get("hp", 100.0)), Rules.tile_max_hp(tile), tile.get("reinforcement", 0)]
 	if not repair_cost(cell).is_empty(): text += "修缮：" + Rules.cost_text(repair_cost(cell)) + "\n"
 	if facility == "power": text += "引擎叠加推力，升级增加单格动力；受损会降低输出。\n"
 	elif facility == "water": text += "每级提供 75 E 储量，再叠加储能科技。\n"
@@ -956,6 +960,6 @@ func tile_description(cell: Vector2i) -> String:
 	elif facility == "farm_hut": text += "管理半径 %d 格 · %s · %s\n仅播种与收获，受损后暂停。" % [farm_radius(tile), game._crop_name(int(tile.get("farm_crop", 0))), "运行" if bool(tile.get("farm_enabled", true)) else "暂停"]
 	elif tile.kind == "farm":
 		text += "林木减灾 %d%% · %s\n" % [roundi(forest_protection(cell) * 100), "小屋管理中" if not farm_manager(cell).is_empty() else "手动管理"]
-		text += "B → 农田整平：2 金恢复普通土地，请先收获作物。\n"
+		text += "B → 农田整平：2 金恢复普通土地，现有作物会被清除。\n"
 	elif tile.kind != "farm": text += "资源已采尽，可开发。\n" if bool(tile.get("depleted", false)) else "可采集：" + Rules.cost_text(Rules.scaled_cost(Rules.YIELDS[tile.kind], gathering_multiplier())) + "\n"
 	return text + "右键地块操作 / T 科技"

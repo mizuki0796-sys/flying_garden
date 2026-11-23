@@ -11,6 +11,9 @@ signal merge_ready(target: Dictionary)
 
 const VIEW_SIZE := Vector2(1152.0, 648.0)
 const VIEW_CENTER := VIEW_SIZE * 0.5
+# Usable world area below the header and beside the left toolbar (1152 x 648).
+const ISLAND_VIEW_FRAME := Rect2(148, 105, 994, 528)
+const ISLAND_VIEW_CENTER := Vector2(613, 369) # 32 pixels left of the play area's midpoint.
 const HOOK_READY := 0
 const HOOK_EXTEND := 1
 const HOOK_DANGLE := 2
@@ -30,6 +33,7 @@ const VIEW_FOCUS := 1
 const MAP_RECT := Rect2(118.0, 96.0, 916.0, 446.0)
 const WorldLayout = preload("res://scripts/world_layout.gd")
 const IslandTiles = preload("res://scripts/island_tiles.gd")
+const RingWall = preload("res://scripts/ring_wall.gd")
 const PixelTerrain = preload("res://scripts/pixel_terrain.gd")
 const Development = preload("res://scripts/island_development.gd")
 const WeatherSystem = preload("res://scripts/weather_system.gd")
@@ -61,9 +65,13 @@ var weather_rng := RandomNumberGenerator.new()
 var weather_hazard_left := 8.0
 var energy_warning_left := 0.0
 var energy_warning_text := ""
-var merchant_arrival_left := 45.0
+var merchant_arrival_left := 0.0
+const MERCHANT_VISIT_SECONDS := 75.0
 var merchant_stay_left := 0.0
 var merchant_available := false
+const GUIDE_FACILITIES := ["power", "energy", "grapple"]
+var merchant_guiding := true
+var merchant_built: Array = []
 
 var movement_settings: Resource = preload("res://data/movement_settings.tres")
 
@@ -77,6 +85,7 @@ const GRASS_LIGHT := Color("#8acb60")
 const SOIL := Color("#8a5438")
 const SOIL_LIGHT := Color("#b7774c")
 const PLOT_FRAME := Color("#5b382b")
+const FARM_DAMAGE_MARKER := preload("res://assets/ui/farm_damage_marker.svg")
 const PLOT_HOVER := Color("#fff0a8")
 const PLOT_SELECTED := Color("#ffd467")
 const PLOT_GROWING := Color("#74ad55")
@@ -175,6 +184,7 @@ var tree_texture: Texture2D
 var power_hut_texture: Texture2D
 var engine_room_animation = preload("res://scripts/engine_room_animation.gd").new()
 var grapple_hut_texture: Texture2D
+var grapple_body_texture: AtlasTexture
 var water_grain_hut_texture: Texture2D
 const EnergyConversionUI = preload("res://scripts/energy_conversion_ui.gd")
 var energy_conversion_source: Texture2D
@@ -221,7 +231,7 @@ func _ready() -> void:
 	icon_atlas = load("res://assets/ui/farm_ui_icons.png")
 	hud_icon_atlas = load("res://assets/ui/hud_icons.svg")
 	_load_pixel_v2_assets()
-	wall = preload("res://scripts/ring_wall.gd").new(self)
+	wall = RingWall.new(self)
 	_initialize_world()
 	development = Development.new(self)
 	land = preload("res://scripts/land_systems.gd").new(self)
@@ -229,6 +239,7 @@ func _ready() -> void:
 	saves = preload("res://scripts/save_slots.gd").new(self)
 	get_tree().auto_accept_quit = false
 	development.sync()
+	camera_world = island_pos + _island_visual_bounds().get_center()
 	weather_rng.seed = 20261022
 	_update_zones(0.0)
 	_build_hud()
@@ -258,9 +269,10 @@ func _load_pixel_v2_assets() -> void:
 	power_hut_texture = _atlas_region(load("res://assets/pixel_v2/facilities/engine_room_v2.png"), Rect2(295, 91, 958, 845))
 	engine_room_animation.load_assets()
 	water_grain_hut_texture = _atlas_region(load("res://assets/pixel_v2/facilities/energy_storage_room_v2.png"), Rect2(320, 59, 912, 902))
-	energy_conversion_source = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path(EnergyConversionUI.SOURCE)))
+	energy_conversion_source = load(EnergyConversionUI.SOURCE)
 	energy_conversion_texture = _atlas_region(energy_conversion_source, EnergyConversionUI.GAME_REGION)
 	grapple_hut_texture = _atlas_region(load("res://assets/pixel_v2/facilities/grapple_workshop_v2.png"), Rect2(299, 142, 1099, 775))
+	grapple_body_texture = _grapple_body(grapple_hut_texture)
 	for crop in ["rice", "tomato"]:
 		var source: Texture2D = load("res://assets/pixel_v2/facilities/farm_management_hut_%s_v1.png" % crop)
 		# Both approved silhouettes occupy the same frame. Ignore isolated near-
@@ -323,7 +335,7 @@ func _refresh_island_shape() -> void:
 	tile_index.clear()
 	for tile in island_tiles: tile_index[tile.cell] = tile
 	ordered_tiles = island_tiles.duplicate()
-	ordered_tiles.sort_custom(IslandTiles._tile_painter_order)
+	ordered_tiles.sort_custom(IslandTiles.decor_painter_order)
 	island_bounds = IslandTiles.bounds(island_tiles)
 	island_mass = IslandTiles.mass(island_tiles)
 	island_mass_changed.emit(island_mass)
@@ -362,9 +374,9 @@ func _default_player_zoom() -> float:
 func _clamp_god_camera() -> void:
 	var visual := _island_visual_bounds()
 	# Reserve space for the HUD, tools and visitor banner.
-	var safe := Rect2(156, 100, 968, 448)
-	var lower := island_pos + visual.end - (safe.end - VIEW_CENTER) / camera_zoom
-	var upper := island_pos + visual.position - (safe.position - VIEW_CENTER) / camera_zoom
+	var safe := ISLAND_VIEW_FRAME.grow_individual(-13, -40, -13, -40)
+	var lower := island_pos + visual.end - (safe.end - ISLAND_VIEW_CENTER) / camera_zoom
+	var upper := island_pos + visual.position - (safe.position - ISLAND_VIEW_CENTER) / camera_zoom
 	# At close range the island exceeds the safe frame; keep both bounds ordered.
 	camera_world = camera_world.clamp(lower.min(upper), lower.max(upper))
 
@@ -394,7 +406,7 @@ func _physics_process(delta: float) -> void:
 	warning_ping_cooldown = maxf(0.0, warning_ping_cooldown - delta)
 
 	var manual_direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if control_stun_time > 0.0:
+	if control_stun_time > 0.0 or development.market_ui.local_chat.question.has_focus():
 		manual_direction = Vector2.ZERO
 
 	_update_world_stream()
@@ -480,6 +492,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if development.modal.visible:
 		if event.is_action_pressed("ui_cancel"): development.close_menu()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("ui_cancel") and development.market_ui.chat_button.button_pressed:
+		development.market_ui.chat_button.button_pressed = false
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
@@ -842,12 +858,16 @@ func _update_focus_pan(delta: float) -> void:
 		_clamp_focus_offset()
 
 
+func _camera_screen_center() -> Vector2:
+	return ISLAND_VIEW_CENTER if view_mode == VIEW_GOD and not follow_ship else VIEW_CENTER
+
+
 func _world_to_screen(world_position: Vector2) -> Vector2:
-	return VIEW_CENTER + (world_position - camera_world) * camera_zoom
+	return _camera_screen_center() + (world_position - camera_world) * camera_zoom
 
 
 func _screen_to_world(screen_position: Vector2) -> Vector2:
-	return camera_world + (screen_position - VIEW_CENTER) / camera_zoom
+	return camera_world + (screen_position - _camera_screen_center()) / camera_zoom
 
 
 func _set_map_destination(screen_position: Vector2) -> void:
@@ -888,7 +908,7 @@ func _update_zones(delta: float) -> void:
 	weather_elapsed += delta
 	weather_refresh -= delta
 	if weather_refresh <= 0.0:
-		zones = WeatherSystem.regions(island_pos, world_origin, weather_elapsed)
+		zones = WeatherSystem.regions(island_pos, world_origin, weather_elapsed, day_number)
 		weather_refresh = 0.25
 	current_weather = -1
 	var priority := -1
@@ -936,7 +956,7 @@ func _update_weather_hazards(delta: float) -> void:
 		_show_notice("积雪覆盖了一块农田；离开雪区后减速效果解除。", 3.0)
 
 func _update_merchant(delta: float) -> void:
-	if wall.enabled and wall.beyond_inner(island_pos):
+	if not merchant_guiding and wall.enabled and wall.beyond_inner(island_pos):
 		if merchant_available:
 			merchant_available = false
 			merchant_stay_left = 0.0
@@ -944,8 +964,24 @@ func _update_merchant(delta: float) -> void:
 			development.merchant_state_changed()
 		return
 	if merchant_available:
+		if merchant_guiding:
+			if merchant_built.size() < GUIDE_FACILITIES.size():
+				# Finish the arrival animation, then wait at its idle pose.
+				merchant_stay_left = maxf(MERCHANT_VISIT_SECONDS - 6.0, merchant_stay_left - delta)
+				return
+			var farewell: float = development.market_ui.greeting.FAREWELL_SECONDS
+			if (development.modal != null and development.modal.visible and not development.trade_open) or development.tile_menu.is_open() or guide_panel.visible or context_panel.visible:
+				return
+			if merchant_stay_left > farewell:
+				merchant_stay_left = farewell
+				development.market_ui.story.clear_turn()
+				development.market_ui.chat_button.button_pressed = false
+				development.market_ui.greeting.set_chat(false)
+				development.merchant_state_changed()
+				return
 		merchant_stay_left -= delta
 		if merchant_stay_left <= 0.0:
+			merchant_guiding = false
 			merchant_available = false
 			merchant_stay_left = 0.0
 			merchant_arrival_left = 210.0
@@ -954,11 +990,11 @@ func _update_merchant(delta: float) -> void:
 		return
 	merchant_arrival_left -= delta
 	if merchant_arrival_left <= 0.0:
+		if development.market_ui.story.finished(): development.market_ui.story.clear_turn()
 		merchant_available = true
 		merchant_arrival_left = 0.0
-		merchant_stay_left = 75.0
+		merchant_stay_left = MERCHANT_VISIT_SECONDS
 		development.merchant_state_changed()
-		_show_notice("流浪商人已到访！点击下方金色商店入口购买或出售，停留 75 秒。", 8.0)
 		_play_tone(660.0, 0.18, -16.0)
 
 
@@ -1011,7 +1047,7 @@ func _update_hook(delta: float) -> void:
 			return
 		for index in range(targets.size()):
 			var target: Dictionary = targets[index]
-			if bool(target.active) and _hook_hits_target(target):
+			if bool(target.active) and (not target.has("island") or target.island.active) and _hook_hits_target(target):
 				var lock_reason := _target_lock_reason(target)
 				if not lock_reason.is_empty():
 					hook_state = HOOK_RETRACT
@@ -1020,6 +1056,7 @@ func _update_hook(delta: float) -> void:
 					break
 				hooked_target = index
 				if target.has("island"):
+					target.weight = IslandTiles.mass(target.island.tiles)
 					target.island.tethered = true
 					target.island.velocity = Vector2.ZERO
 					hook_pos = target.pos
@@ -1076,6 +1113,7 @@ func _update_targets(delta: float) -> void:
 		var target: Dictionary = targets[index]
 		if target.has("island"):
 			target.pos = target.island.pos
+			target.active = target.island.active
 			continue
 		if not bool(target.active):
 			target.respawn = float(target.respawn) - delta
@@ -1141,6 +1179,13 @@ func _check_collisions() -> void:
 		island_pos += push * (float(hit.depth) + 0.1) * hazard_mass / (player_mass + hazard_mass)
 		hazard.pos -= push * (float(hit.depth) + 0.1) * player_mass / (player_mass + hazard_mass)
 
+	# Recheck the whole chain: resolving a later pair may push an earlier pair back together.
+	var player := {"pos": island_pos + island_bounds.get_center(), "tiles": island_tiles, "active": true}
+	var bodies := hazards.duplicate()
+	bodies.append(player)
+	IslandPhysics.separate_islands(bodies)
+	island_pos = player.pos - island_bounds.get_center()
+
 
 func _fire_hook(target_position: Vector2) -> void:
 	if hook_state != HOOK_READY:
@@ -1186,7 +1231,7 @@ func _finish_hook() -> void:
 			target.island.active = false
 			target.island.tethered = false
 			target.active = false
-			_refresh_island_shape()
+			development.prune_disconnected()
 			development.sync()
 			merge_ready.emit(target.island)
 			_show_notice("%s已接入！+%d 地块 · 当前 %d/%d 格 · 质量 %.1f" % [str(target.type), target.island.tiles.size(), island_tiles.size(), player_tile_limit(), island_mass], 5.0)
@@ -1209,7 +1254,7 @@ func _hook_hits_target(target: Dictionary) -> bool:
 		return hook_pos.distance_to(target.pos) < 34.0
 	var center: Vector2 = IslandTiles.bounds(target.island.tiles).get_center()
 	for tile in target.island.tiles:
-		if IslandTiles.cell_rect(target.pos - center, tile.cell).grow(4.0).has_point(hook_pos):
+		if IslandTiles.cell_rect(target.island.pos - center, tile.cell).grow(4.0).has_point(hook_pos):
 			return true
 	return false
 
@@ -1218,7 +1263,7 @@ func player_tile_limit() -> int:
 
 
 func _island_capacity_reason(target: Dictionary) -> String:
-	if not target.has("island") or bool(target.island.get("shop", false)):
+	if not target.has("island"):
 		return ""
 	# Technology previews can carry island metadata before terrain is populated.
 	var incoming: int = target.island.get("tiles", []).size()
@@ -1248,7 +1293,7 @@ func _target_lock_reason(target: Dictionary) -> String:
 		return capacity_reason
 	var terrain: Dictionary = target.island
 	var size_class := int(terrain.get("size_class", 0))
-	var required := 2 if size_class >= 2 else (1 if size_class == 1 or bool(terrain.get("shop", false)) else 0)
+	var required := 2 if size_class >= 2 else (1 if size_class == 1 else 0)
 	if int(development.tech.docking) < required:
 		return "需要岛屿对接 %s" % ("II" if required == 2 else "I")
 	return ""
@@ -1258,14 +1303,6 @@ func _begin_island_attachment(target: Dictionary) -> void:
 	var capacity_reason := _island_capacity_reason(target)
 	if not capacity_reason.is_empty():
 		_release_hook_target(target, capacity_reason)
-		return
-	if bool(target.island.get("shop", false)):
-		target.island.tethered = false
-		hooked_target = -1
-		hook_state = HOOK_READY
-		hook_launch_energy_paid = 0.0
-		hook_pos = _hook_origin()
-		development.open_trade("漂流商店岛")
 		return
 	var occupied: Dictionary = {}
 	for tile in island_tiles:
@@ -1357,7 +1394,7 @@ func _random_outer_position(seed_value: int) -> Vector2:
 func _hook_origin() -> Vector2:
 	for tile in island_tiles:
 		if str(tile.facility) == "grapple":
-			return island_pos + Vector2(tile.cell) * IslandTiles.CELL_SIZE + Vector2(24, -12)
+			return island_pos + Vector2(tile.cell) * IslandTiles.CELL_SIZE + GRAPPLE_LAUNCH_OFFSET
 	return island_pos
 
 
@@ -1400,9 +1437,9 @@ func _build_hud() -> void:
 	# Keep the compact single row above its decorative floating-island canvas.
 	header_row = HBoxContainer.new()
 	header_row.name = "TopRow"
-	header_row.position = Vector2(14, 8)
+	header_row.position = Vector2(14, 13)
 	header_row.size = Vector2(1124, 58)
-	header_row.add_theme_constant_override("separation", 10)
+	header_row.add_theme_constant_override("separation", 24)
 	root.add_child(header_row)
 	var weather_block := HBoxContainer.new()
 	weather_block.custom_minimum_size = Vector2(188, 58)
@@ -1521,6 +1558,17 @@ func _build_hud() -> void:
 
 	tool_sidebar = _make_panel(Vector2(8, 90), Vector2(64, 0), Color("#f9e8c3"))
 	tool_sidebar.name = "QuickToolsSidebar"
+	var tool_frame := StyleBoxTexture.new()
+	tool_frame.texture = preload("res://assets/ui/mosaic_tools.png")
+	tool_frame.expand_margin_left = 5
+	tool_frame.expand_margin_right = 13
+	tool_frame.expand_margin_top = 9
+	tool_frame.expand_margin_bottom = 7
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		tool_frame.set_content_margin(side, 3)
+	tool_sidebar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tool_sidebar.material = preload("res://assets/ui/mosaic_palette.tres")
+	tool_sidebar.add_theme_stylebox_override("panel", tool_frame)
 	root.add_child(tool_sidebar)
 	var tools_row := VBoxContainer.new()
 	tools_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1694,6 +1742,7 @@ func end_game() -> void:
 func _start_demo() -> void:
 	demo_started = true
 	intro_panel.hide()
+	_update_merchant(0.0)
 	_show_notice("浮岛北侧约 6 格就是围墙。先采集和研究动力，再决定从哪里撞开缺口。", 9.0)
 
 
@@ -1979,7 +2028,7 @@ func _update_hud() -> void:
 	for key in resource_labels:
 		var label: Label = resource_labels[key]
 		if key == "land":
-			label.tooltip_text = "岛屿地块：%d/%d；剩余 %d 格。常规发展目标 %d 格；合岛必须整座接入，商店交易不占容量。" % [island_tiles.size(), player_tile_limit(), maxi(0, player_tile_limit() - island_tiles.size()), ScaleRules.PLAYER_TYPICAL_TILES]
+			label.tooltip_text = "岛屿地块：%d/%d；剩余 %d 格。常规发展目标 %d 格；合岛必须整座接入。" % [island_tiles.size(), player_tile_limit(), maxi(0, player_tile_limit() - island_tiles.size()), ScaleRules.PLAYER_TYPICAL_TILES]
 			label.add_theme_color_override("font_color", Color("#b87626") if island_tiles.size() >= player_tile_limit() else INK)
 		elif key != "energy":
 			var exact := float(label.text)
@@ -2061,7 +2110,7 @@ func _update_context_card() -> void:
 			inspected_island = {}
 	if not inspected_island.is_empty():
 		var island: Dictionary = inspected_island
-		context_title_label.text = "商店岛" if bool(island.get("shop", false)) else "未连接岛屿"
+		context_title_label.text = "未连接岛屿"
 		context_label.text = "%s · %s\n%d 格 / 质量 %.1f\n%s" % [str(island.get("name", "野外岛屿")), str(island.get("rarity", "普通")), island.tiles.size(), IslandTiles.mass(island.tiles), str(island.get("report", "尚未勘探；接入后采集"))]
 		for target in targets:
 			if target.has("island") and is_same(target.island, island):
@@ -2149,16 +2198,16 @@ func _draw() -> void:
 		if material != crop_renderer.material: material = crop_renderer.material
 	else:
 		if material != null: material = null
-	_draw_sky()
 	var shake := Vector2.ZERO
 	if screen_shake_time > 0.0:
 		var phase := Time.get_ticks_msec() * 0.09
 		shake = Vector2(sin(phase), cos(phase * 1.37)) * screen_shake_strength * (screen_shake_time / 0.3)
-	draw_set_transform(VIEW_CENTER + shake - camera_world * camera_zoom, 0.0, Vector2(camera_zoom, camera_zoom))
+	_draw_sky(true, shake)
+	draw_set_transform(_world_to_screen(Vector2.ZERO) + shake, 0.0, Vector2(camera_zoom, camera_zoom))
 	wall.draw_world()
 	_draw_targets()
 	_draw_islands()
-	_draw_hook()
+	_draw_hook_progress()
 	if explorer != null: explorer.draw_status()
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_draw_weather_effects()
@@ -2171,7 +2220,7 @@ func _draw() -> void:
 	if optimized_rendering: crop_renderer.end_frame()
 
 
-func _draw_sky() -> void:
+func _draw_sky(with_wall_shadow := false, shake := Vector2.ZERO) -> void:
 	draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), SKY_TOP)
 	for line in range(12):
 		var blend := float(line) / 11.0
@@ -2181,18 +2230,31 @@ func _draw_sky() -> void:
 		for star in range(60):
 			var point := Vector2(posmod(star * 179 + 27, 1152), posmod(star * 83 + 19, 530))
 			draw_circle(point, 1.2, Color(0.85, 0.95, 1.0, _night_strength() * (0.45 + 0.25 * sin(animation_time + star))))
-	var drift := fmod(animation_time * 12.0, VIEW_SIZE.x + 300.0) - 150.0
-	_draw_cloud(Vector2(drift, 118), 0.8)
-	_draw_cloud(Vector2(fmod(drift + 520.0, VIEW_SIZE.x + 260.0) - 100.0, 235), 0.58)
-	_draw_cloud(Vector2(fmod(drift + 930.0, VIEW_SIZE.x + 300.0) - 120.0, 520), 0.72)
+	if with_wall_shadow and wall is RingWall:
+		wall.draw_shadow(shake)
+	var near_tint := Color(1, 1, 1, 0.85).lerp(Color(0.46, 0.55, 0.74, 0.46), _night_strength())
+	var far_tint := Color(near_tint, near_tint.a * 0.64)
+	var camera_travel := camera_world - world_origin
+	var far_offset := -camera_travel * 0.2
+	var near_offset := -camera_travel * 0.5
+	_draw_cloud(CLOUD_TRAIL, Vector2(450, 83) + far_offset, 0.85, 4.5, far_tint)
+	_draw_cloud(CLOUD_PUFF, Vector2(912, 126) + far_offset, 0.78, 5.0, far_tint)
+	_draw_cloud(CLOUD_BANK, Vector2(59, 143) + near_offset, 1.7, 11.0, near_tint)
+	_draw_cloud(CLOUD_SHELF, Vector2(771, 365) + near_offset, 1.48, 9.0, near_tint)
+	_draw_cloud(CLOUD_TRAIL, Vector2(240, 514) + far_offset, 1.32, 7.0, far_tint)
 
 
-func _draw_cloud(position_value: Vector2, scale_value: float) -> void:
-	var cloud_color := Color(1, 1, 1, 0.42).lerp(Color(0.38, 0.49, 0.69, 0.24), _night_strength())
-	draw_circle(position_value, 32.0 * scale_value, cloud_color)
-	draw_circle(position_value + Vector2(31, 3) * scale_value, 24.0 * scale_value, cloud_color)
-	draw_circle(position_value + Vector2(-34, 7) * scale_value, 22.0 * scale_value, cloud_color)
-	draw_rect(Rect2(position_value + Vector2(-42, 2) * scale_value, Vector2(84, 25) * scale_value), cloud_color)
+const CLOUD_ATLAS := preload("res://assets/pixel_v2/sky/clouds.png")
+const CLOUD_BANK := Rect2(9, 34, 178, 77)
+const CLOUD_SHELF := Rect2(199, 53, 175, 48)
+const CLOUD_PUFF := Rect2(27, 152, 141, 73)
+const CLOUD_TRAIL := Rect2(227, 178, 114, 31)
+
+func _draw_cloud(region: Rect2, start: Vector2, magnification: float, speed: float, tint: Color) -> void:
+	var size := region.size * magnification
+	var drifting := start + Vector2(animation_time * speed, 0)
+	var screen_pos := (drifting + size).posmodv(VIEW_SIZE + size) - size
+	draw_texture_rect_region(CLOUD_ATLAS, Rect2(screen_pos.round(), size), region, tint)
 
 
 func _draw_targets() -> void:
@@ -2236,76 +2298,124 @@ func _island_draw_order() -> Array[int]:
 	return ordered
 
 
+# Draw calls sharing a depth keep their insertion order. This also keeps the
+# existing left-to-right and island-index tie breaks at coincident rows.
 func _draw_islands() -> void:
+	var layers := {}
+	var damaged_farm_markers := PackedVector2Array()
 	for index in _island_draw_order():
 		if index == -2:
-			explorer.draw_ship()
-		elif index == -1:
-			_draw_island()
+			_queue_depth(layers, explorer.position.y, explorer.draw_ship)
+			continue
+		var origin := island_pos
+		var tiles := island_tiles
+		var cache = terrain_mesh_cache
+		if index >= 0:
+			var hazard: Dictionary = hazards[index]
+			tiles = hazard.tiles
+			origin = hazard.pos - IslandTiles.bounds(tiles).get_center()
+			if optimized_rendering:
+				var key := "%s:%s" % [hazard.get("world_key", hazard.pos), hazard.get("world_index", 0)]
+				if not nearby_terrain_cache.has(key): nearby_terrain_cache[key] = preload("res://scripts/terrain_mesh_cache.gd").new()
+				cache = nearby_terrain_cache[key]
+		var rows: Dictionary
+		var occupied := {}
+		if optimized_rendering:
+			cache.prepare(origin, tiles, terrain_textures, IslandTiles)
+			cache.draw_shadow(self, origin)
+			rows = cache.ground
 		else:
-			_draw_hazard(hazards[index])
+			IslandTiles.draw_shadow(self, origin, tiles)
+			rows = IslandTiles.ground_rows(tiles)
+			for tile in tiles: occupied[tile.cell] = tile
+		for y in rows:
+			var depth: float = origin.y + y * IslandTiles.CELL_SIZE.y
+			if optimized_rendering:
+				_queue_depth(layers, depth, cache.draw_row.bind(self, origin, y))
+			else:
+				_queue_depth(layers, depth, IslandTiles.draw_ground_row.bind(self, origin, rows[y], occupied, IslandTiles.CELL_SIZE, terrain_textures))
+		if index == -1:
+			_queue_player_decor(layers, damaged_farm_markers)
+		else:
+			for tile in tiles:
+				if tile.kind == "tree" or float(tile.get("hp", 100.0)) < 100.0:
+					_queue_depth(layers, origin.y + tile.cell.y * IslandTiles.CELL_SIZE.y, _draw_wild_tile.bind(origin, tile))
+
+	if hook_state != HOOK_READY:
+		_queue_flying_hook(layers, grapple_hut_texture, _hook_origin())
+	_draw_depth_layers(layers)
+	_draw_island_overlays(damaged_farm_markers)
 
 
-func _draw_hazard(hazard: Dictionary) -> void:
-	var p: Vector2 = hazard.pos
-	var bounds: Rect2 = IslandTiles.bounds(hazard.tiles)
-	if optimized_rendering:
-		var cache_key := "%s:%s" % [hazard.get("world_key", p), hazard.get("world_index", 0)]
-		if not nearby_terrain_cache.has(cache_key): nearby_terrain_cache[cache_key] = preload("res://scripts/terrain_mesh_cache.gd").new()
-		nearby_terrain_cache[cache_key].draw(self, p - bounds.get_center(), hazard.tiles, terrain_textures, IslandTiles)
-	else:
-		IslandTiles.draw_shadow(self, p - bounds.get_center(), hazard.tiles)
-		IslandTiles.draw_ground(self, p - bounds.get_center(), hazard.tiles, IslandTiles.CELL_SIZE, terrain_textures)
-	IslandTiles.draw_decor(self, p - bounds.get_center(), hazard.tiles, IslandTiles.CELL_SIZE, int(hazard.biome) == 1, tree_texture, true, animation_time, wind_strength, _tree_pointer())
-	for tile in hazard.tiles:
-		if float(tile.get("hp", 100.0)) < 100.0:
-			var center := p - bounds.get_center() + Vector2(tile.cell) * IslandTiles.CELL_SIZE
-			draw_rect(Rect2(center + Vector2(-28, 22), Vector2(56, 5)), INK)
-			draw_rect(Rect2(center + Vector2(-28, 22), Vector2(56 * float(tile.hp) / 100.0, 5)), Color("#e69a4b"))
+func _draw_depth_layers(layers: Dictionary) -> void:
+	var depths := layers.keys()
+	depths.sort()
+	for depth in depths:
+		for draw_call: Callable in layers[depth]:
+			draw_call.call()
 
 
-func _draw_island() -> void:
-	var p := island_pos
-	if optimized_rendering:
-		terrain_mesh_cache.draw(self, p, island_tiles, terrain_textures, IslandTiles)
-	else:
-		IslandTiles.draw_shadow(self, p, island_tiles)
-		IslandTiles.draw_ground(self, p, island_tiles, IslandTiles.CELL_SIZE, terrain_textures)
+func _queue_depth(layers: Dictionary, depth: float, draw_call: Callable) -> void:
+	if not layers.has(depth): layers[depth] = []
+	layers[depth].append(draw_call)
 
-	# Low harbor decks sit below tree canopies.
-	for tile in ordered_tiles:
-		if tile.facility == "harbor": _draw_harbor(self, IslandTiles.cell_rect(p, tile.cell).get_center(), tile.cell, island_tiles)
-	var ordered := ordered_tiles
-	var plot_indices: Dictionary = {}
+
+func _draw_wild_tile(origin: Vector2, tile: Dictionary) -> void:
+	IslandTiles.draw_decor(self, origin, [tile], IslandTiles.CELL_SIZE, false, tree_texture, true, animation_time, wind_strength, _tree_pointer())
+	if float(tile.get("hp", 100.0)) < 100.0:
+		var center := origin + Vector2(tile.cell) * IslandTiles.CELL_SIZE
+		draw_rect(Rect2(center + Vector2(-28, 22), Vector2(56, 5)), INK)
+		draw_rect(Rect2(center + Vector2(-28, 22), Vector2(maxf(1.0, 56 * float(tile.hp) / 100.0), 5)), Color("#e69a4b"))
+
+
+func _queue_player_decor(layers: Dictionary, damaged_farm_markers: PackedVector2Array) -> void:
+	var plot_indices := {}
 	for index in range(plots.size()):
 		plot_indices[plots[index].cell] = index
 	var visible_world := Rect2(_screen_to_world(Vector2.ZERO), VIEW_SIZE / camera_zoom).grow(16.0)
-	for tile in ordered:
-		# Include full roofs, tree canopies, crop sway and damage labels, not just
-		# the cell footprint. Simulation and collisions continue outside the view.
-		if optimized_rendering and not visible_world.intersects(IslandTiles.cell_rect(p, tile.cell).grow(160.0)):
-			continue
-		if plot_indices.has(tile.cell):
-			_draw_plot(int(plot_indices[tile.cell]))
-		IslandTiles.draw_decor(self, p, [tile], IslandTiles.CELL_SIZE, false, tree_texture, true, animation_time, wind_strength, _tree_pointer())
-		var center: Vector2 = IslandTiles.cell_rect(p, tile.cell).get_center()
-		var facility := str(tile.facility)
-		if facility == "grapple":
-			_draw_building(grapple_hut_texture, center + Vector2(12, 20), 100.0, facility)
-		elif facility == "water":
-			_draw_building(water_grain_hut_texture, center + Vector2(6, 20), 88.0, facility)
-		elif facility == "energy":
-			_draw_building(energy_conversion_texture, center + Vector2(6, 20), 88.0, facility)
-		elif facility == "power":
-			_draw_building(power_hut_texture, center + Vector2(0, 20), 92.0, facility)
-		elif facility == "farm_hut":
-			_draw_building(farm_hut_texture(tile), center + Vector2(0, 20), 80.0, "farm_hut")
-		if facility != "":
-			draw_string(ThemeDB.fallback_font, center + Vector2(-22, 32), "Lv.%d" % int(tile.get("level", 1)), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, INK)
-		if Development.Rules.tile_health(tile) < 1.0:
-			draw_line(center + Vector2(-25, -10), center + Vector2(16, 15), Color("#683b35"), 3.0)
-			draw_rect(Rect2(center + Vector2(-28, 22), Vector2(56, 5)), INK)
-			draw_rect(Rect2(center + Vector2(-28, 22), Vector2(56 * Development.Rules.tile_health(tile), 5)), Color("#e69a4b"))
+	for tile in ordered_tiles:
+		if tile.facility == "harbor":
+			var center := IslandTiles.cell_rect(island_pos, tile.cell).get_center()
+			_queue_depth(layers, center.y, _draw_harbor.bind(self, center, tile.cell, island_tiles))
+	for tile in ordered_tiles:
+		var rect := IslandTiles.cell_rect(island_pos, tile.cell)
+		if optimized_rendering and not visible_world.intersects(rect.grow(160.0)): continue
+		var center := rect.get_center()
+		var depth := center.y + (20.0 if tile.facility not in ["", "harbor"] else 0.0)
+		_queue_depth(layers, depth, _draw_player_tile.bind(tile, int(plot_indices.get(tile.cell, -1))))
+		if tile.kind == "farm" and tile.facility == "" and Development.Rules.tile_health(tile) < 1.0:
+			damaged_farm_markers.append(center)
+
+
+func _draw_player_tile(tile: Dictionary, plot_index: int) -> void:
+	if plot_index >= 0:
+		_draw_plot(plot_index)
+	IslandTiles.draw_decor(self, island_pos, [tile], IslandTiles.CELL_SIZE, false, tree_texture, true, animation_time, wind_strength, _tree_pointer())
+	var center: Vector2 = IslandTiles.cell_rect(island_pos, tile.cell).get_center()
+	var facility := str(tile.facility)
+	if facility == "grapple":
+		_draw_building(grapple_hut_texture, center + GRAPPLE_BUILDING_OFFSET, GRAPPLE_WIDTH, facility)
+	elif facility == "water":
+		_draw_building(water_grain_hut_texture, center + Vector2(6, 20), 88.0, facility)
+	elif facility == "energy":
+		_draw_building(energy_conversion_texture, center + Vector2(6, 20), 88.0, facility)
+	elif facility == "power":
+		_draw_building(power_hut_texture, center + Vector2(0, 20), 92.0, facility)
+	elif facility == "farm_hut":
+		_draw_building(farm_hut_texture(tile), center + Vector2(0, 20), 80.0, "farm_hut")
+	if facility != "":
+		draw_string(ThemeDB.fallback_font, center + Vector2(-22, 32), "Lv.%d" % int(tile.get("level", 1)), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, INK)
+	if Development.Rules.tile_health(tile) < 1.0:
+		draw_line(center + Vector2(-25, -10), center + Vector2(16, 15), Color("#683b35"), 3.0)
+		draw_rect(Rect2(center + Vector2(-28, 22), Vector2(56, 5)), INK)
+		draw_rect(Rect2(center + Vector2(-28, 22), Vector2(maxf(1.0, 56 * Development.Rules.tile_health(tile)), 5)), Color("#e69a4b"))
+
+
+func _draw_island_overlays(damaged_farm_markers: PackedVector2Array) -> void:
+	var p := island_pos
+	# Draw above neighboring canopies so each damaged plot stays identifiable.
+	for center in damaged_farm_markers:
+		draw_texture(FARM_DAMAGE_MARKER, center - FARM_DAMAGE_MARKER.get_size() * 0.5)
 	if selected_tool == 2:
 		var selected_cell: Vector2i = development.cell_at(_screen_to_world(get_viewport().get_mouse_position()))
 		if not development.tile_at(selected_cell).is_empty():
@@ -2346,6 +2456,11 @@ func _draw_building(texture: Texture2D, bottom_center: Vector2, width: float, ki
 		EnergyConversionUI.draw_element(canvas, energy_conversion_source, destination, animation_time, EnergyConversionUI.GAME_REGION)
 	elif kind == "power":
 		engine_room_animation.draw(canvas, texture, destination, animation_time * 2.8)
+	elif kind == "grapple":
+		if hook_state == HOOK_READY or canvas != self:
+			var scale_factor := destination.size.x / texture.get_width()
+			_draw_hook_sprite(canvas, texture, destination.position + GRAPPLE_PIVOT * scale_factor, _hook_sway_angle(), scale_factor)
+		canvas.draw_texture_rect(grapple_body_texture, destination, false)
 	else:
 		canvas.draw_texture_rect(texture, destination, false)
 	# Farm cottages have no chimney or energy tank in the approved artwork.
@@ -2360,6 +2475,70 @@ func _draw_building(texture: Texture2D, bottom_center: Vector2, width: float, ki
 	elif kind == "grapple":
 		var lamp := destination.position + size * Vector2(0.12, 0.67)
 		canvas.draw_rect(Rect2(lamp, Vector2(4, 5)), Color(1.0, 0.75, 0.32, 0.28 + sin(animation_time * 3.0 + phase) * 0.15))
+
+
+# Coordinates in the cropped atlas frame. The stepped cut follows the clear
+# space between the diagonal boom and the hanging cable.
+const GRAPPLE_HOOK := [
+	Vector2(936, 195), Vector2(1099, 195), Vector2(1099, 540),
+	Vector2(850, 540), Vector2(850, 240), Vector2(936, 240)]
+const GRAPPLE_PIVOT := Vector2(976, 195)
+const GRAPPLE_LAUNCH_OFFSET := Vector2(24, -12)
+const GRAPPLE_BUILDING_OFFSET := Vector2(12, 20)
+const GRAPPLE_WIDTH := 100.0
+
+func _grapple_body(texture: AtlasTexture) -> AtlasTexture:
+	var image := texture.atlas.get_image()
+	var origin := Vector2i(texture.region.position)
+	for area: Rect2i in [Rect2i(936, 195, 163, 45), Rect2i(850, 240, 249, 300)]:
+		image.fill_rect(Rect2i(origin + area.position, area.size), Color.TRANSPARENT)
+	return _atlas_region(ImageTexture.create_from_image(image), texture.region)
+
+func _queue_flying_hook(layers: Dictionary, texture: AtlasTexture, origin: Vector2) -> void:
+	var scale_factor := GRAPPLE_WIDTH / texture.region.size.x
+	var bottom_center := origin - GRAPPLE_LAUNCH_OFFSET + GRAPPLE_BUILDING_OFFSET
+	var pivot := bottom_center + (GRAPPLE_PIVOT - texture.region.size * Vector2(0.5, 1.0)) * scale_factor
+	var direction := pivot.direction_to(hook_pos)
+	# Turn from the hanging pose as the line pays out. Once taut, the hook tip
+	# sits at the gameplay hit position, including when towing a moving target.
+	var deployment := smoothstep(0.0, 65.0, origin.distance_to(hook_pos))
+	var angle := lerp_angle(_hook_sway_angle(), Vector2.DOWN.angle_to(direction), deployment)
+	var hook_length := (524.0 - GRAPPLE_PIVOT.y) * scale_factor
+	var line_length := maxf(0.0, pivot.distance_to(hook_pos) - hook_length) * deployment
+	var eye := pivot + direction * line_length
+	# The cable leaves the pulley at the hut's foot depth and reaches the
+	# target at ground level. Split only where a scene layer crosses its depth.
+	var base_y := bottom_center.y
+	var tip_y := lerpf(base_y, hook_pos.y, deployment)
+	var eye_y := lerpf(base_y, tip_y, line_length / maxf(0.001, pivot.distance_to(hook_pos)))
+	if eye.distance_squared_to(pivot) > 0.01:
+		var cuts: Array[float] = [0.0, 1.0]
+		for depth: float in layers:
+			if depth > minf(base_y, eye_y) and depth < maxf(base_y, eye_y):
+				cuts.append(inverse_lerp(base_y, eye_y, depth))
+		cuts.sort()
+		for i in range(1, cuts.size()):
+			var start := cuts[i - 1]
+			var end := cuts[i]
+			_queue_depth(layers, lerpf(base_y, eye_y, (start + end) * 0.5), _draw_hook_line.bind(pivot.lerp(eye, start), pivot.lerp(eye, end)))
+	_queue_depth(layers, tip_y, _draw_hook_sprite.bind(self, texture, eye, angle, scale_factor))
+
+
+func _draw_hook_line(start: Vector2, end: Vector2) -> void:
+	draw_line(start, end, Color("#e4d6ba"), 4.0)
+	draw_line(start, end, INK, 1.0)
+
+
+func _hook_sway_angle() -> float:
+	return deg_to_rad(14.0) * sin(animation_time * TAU / 2.4)
+
+func _draw_hook_sprite(canvas: Node2D, texture: AtlasTexture, eye: Vector2, angle: float, scale_factor: float) -> void:
+	var vertices := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	for point: Vector2 in GRAPPLE_HOOK:
+		uvs.append((texture.region.position + point) / texture.atlas.get_size())
+		vertices.append(eye + (point - GRAPPLE_PIVOT).rotated(angle) * scale_factor)
+	canvas.draw_polygon(vertices, PackedColorArray([Color.WHITE]), uvs, texture.atlas)
 
 
 func _smoke_puff(age: float, phase: float) -> Dictionary:
@@ -2467,20 +2646,7 @@ func _plot_style(fill: Color = SOIL_LIGHT, border: Color = SOIL, width: int = 3)
 	return style
 
 
-func _draw_hook() -> void:
-	var origin := _hook_origin()
-	if hook_state == HOOK_READY:
-		return
-	draw_line(origin, hook_pos, Color("#e4d6ba"), 4.0)
-	draw_line(origin, hook_pos, INK, 1.0)
-	var angle := hook_dir.angle()
-	var hook_points := PackedVector2Array([
-		hook_pos + Vector2(-9, -7).rotated(angle),
-		hook_pos + Vector2(8, 0).rotated(angle),
-		hook_pos + Vector2(-9, 8).rotated(angle)
-	])
-	draw_polyline(hook_points, Color("#dce2df"), 5.0)
-	draw_polyline(hook_points, INK, 1.5)
+func _draw_hook_progress() -> void:
 	if hook_state == HOOK_FIXING:
 		var progress := 1.0 - hook_fixing_left / 2.0
 		var progress_origin := hook_pos + Vector2(-42, 56)
@@ -2492,7 +2658,7 @@ func _draw_warning_overlay() -> void:
 	var radius: float = movement_settings.warning_radius_tiles * movement_settings.tile_size
 	if warning_distance > radius or warning_direction.length_squared() < 0.01:
 		return
-	var center := VIEW_CENTER
+	var center := _camera_screen_center()
 	var arrow_center := center + warning_direction * Vector2(430.0, 238.0)
 	arrow_center.x = clampf(arrow_center.x, 42.0, VIEW_SIZE.x - 42.0)
 	arrow_center.y = clampf(arrow_center.y, 104.0, VIEW_SIZE.y - 42.0)
@@ -2555,7 +2721,7 @@ func _draw_sky_map() -> void:
 func _draw_destination_bearing() -> void:
 	if not map_destination_set or sky_map_open: return
 	var direction := island_pos.direction_to(map_destination)
-	var point := VIEW_CENTER + direction * Vector2(440, 210)
+	var point := _camera_screen_center() + direction * Vector2(440, 210)
 	var normal := direction.orthogonal()
 	draw_colored_polygon(PackedVector2Array([point + direction * 14, point - direction * 8 + normal * 8, point - direction * 8 - normal * 8]), Color("#ffe47a"))
 	draw_string(ThemeDB.fallback_font, point + Vector2(-32, 30), "%.0f" % island_pos.distance_to(map_destination), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, INK)
@@ -2587,7 +2753,7 @@ func _draw_sky_map_content() -> void:
 			continue
 		var map_position := _world_to_map(hazard.pos)
 		var center: Vector2 = IslandTiles.bounds(hazard.tiles).get_center() * map_scale
-		var color: Color = Color("#c98be8") if bool(hazard.get("shop", false)) else [Color("#72a776"), Color("#a0b1b5"), Color("#d8bd7d"), Color("#a6c583"), Color("#cf6849"), Color("#e6c558")][int(hazard.biome)]
+		var color: Color = [Color("#72a776"), Color("#a0b1b5"), Color("#d8bd7d"), Color("#a6c583"), Color("#cf6849"), Color("#e6c558")][int(hazard.biome)]
 		for tile in hazard.tiles:
 			var rect := IslandTiles.cell_rect(map_position - center, tile.cell, IslandTiles.CELL_SIZE * map_scale)
 			map_ink.draw_rect(rect.grow(-0.4), color)

@@ -4,21 +4,13 @@ const Tiles = preload("res://scripts/island_tiles.gd")
 const OUT := "res://../artifacts/game/island-y-sort/"
 
 class Probe extends "res://scripts/main.gd":
-	var drawn: Array[int] = []
 	var ship_on_top_baseline := false
 	func _draw_islands() -> void:
-		drawn.clear()
 		if ship_on_top_baseline: explorer.built = false
 		super._draw_islands()
 		if ship_on_top_baseline:
 			explorer.built = true
 			explorer.draw_ship()
-	func _draw_island() -> void:
-		drawn.append(-1)
-		super._draw_island()
-	func _draw_hazard(hazard: Dictionary) -> void:
-		drawn.append(int(hazard.world_index))
-		super._draw_hazard(hazard)
 
 var game
 var failures := 0
@@ -34,14 +26,15 @@ func island(offset: Vector2, biome: int, index: int) -> Dictionary:
 	return {"pos": game.island_pos + offset, "active": true, "biome": biome,
 		"tiles": Tiles.wild_tiles(biome, 1), "world_key": "preview", "world_index": index}
 
-func capture(name: String) -> void:
+func capture(name: String) -> Image:
 	game.queue_redraw()
 	await process_frame
 	await process_frame
-	if DisplayServer.get_name() == "headless": return
+	if DisplayServer.get_name() == "headless": return null
 	await RenderingServer.frame_post_draw
-	check(game.drawn == game._island_draw_order().filter(func(index): return index != -2), "Actual rendering follows island Y order")
-	check(root.get_texture().get_image().save_png(ProjectSettings.globalize_path(OUT + name + ".png")) == OK, "Screenshot saved")
+	var frame := root.get_texture().get_image()
+	if name != "": check(frame.save_png(ProjectSettings.globalize_path(OUT + name + ".png")) == OK, "Screenshot saved")
+	return frame
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
@@ -129,5 +122,71 @@ func run() -> void:
 	check(game._island_draw_order() == [-1, -2], "Focus view preserves ship and excludes wild islands")
 	game.explorer.built = false
 	check(game._island_draw_order() == [-1], "Unbuilt ship never enters draw order")
+	game.island_tiles = Tiles.initial_tiles()
+	var cottage: Dictionary = game.island_tiles[0]
+	cottage.kind = "grass"
+	cottage.facility = "farm_hut"
+	var tree: Dictionary = game.island_tiles[1]
+	tree.facility = ""
+	tree.kind = "tree"
+	game._refresh_island_shape()
+	check(game.ordered_tiles.find(tree) < game.ordered_tiles.find(cottage), "Same-row tree is drawn before cottage with lower base")
+	game.hazards = []
+	game.camera_world = game.island_pos + Vector2(-120, -128)
+	game.camera_zoom = 2.2
+	await capture("09-cottage-tree-depth")
+	if DisplayServer.get_name() != "headless":
+		await check_contact_pixels()
 	print("ISLAND Y SORT: %d failures" % failures)
 	quit(1 if failures else 0)
+
+func patch(frame: Image, offset: Vector2, size: Vector2i) -> PackedByteArray:
+	var point := Vector2i(game._world_to_screen(game.island_pos + offset))
+	return frame.get_region(Rect2i(point, size)).get_data()
+
+func patch_delta(a: Image, b: Image, offset: Vector2, size: Vector2i) -> int:
+	var first := patch(a, offset, size)
+	var second := patch(b, offset, size)
+	var delta := 0
+	for i in first.size(): delta = maxi(delta, absi(first[i] - second[i]))
+	return delta
+
+func check_contact_pixels() -> void:
+	game.get_node("HUD").hide()
+	game.view_mode = game.VIEW_GOD
+	game.plots = []
+	game.camera_zoom = 2.0
+	game.camera_world = game.island_pos + Vector2(65, 35)
+	game.island_tiles = []
+	for cell in [Vector2i(0,-2), Vector2i(0,-1), Vector2i.ZERO, Vector2i(0,1), Vector2i(1,1)]:
+		game.island_tiles.append({"cell": cell, "facility": "", "kind": "grass"})
+	game._refresh_island_shape()
+	var stone := island(Vector2(120, 32), 1, 0)
+	stone.tiles = [{"cell": Vector2i.ZERO, "kind": "rock"}, {"cell": Vector2i.RIGHT, "kind": "rock"}, {"cell": Vector2i.ONE, "kind": "rock"}]
+	for cached in [false, true]:
+		game.optimized_rendering = cached
+		game.hazards = []
+		var grass := await capture("")
+		game.hazards = [stone]
+		var touching := await capture("10-touching-grass-rock" if cached else "")
+		check(patch(touching, Vector2(52, 36), Vector2i(100,18)) == patch(grass, Vector2(52, 36), Vector2i(100,18)), "Foreground grass covers rear cliff at the concave contact")
+
+		game.island_tiles[2].facility = "grapple"
+		game._refresh_island_shape()
+		game.hazards = [island(Vector2(160, 0), 1, 0)]
+		game.hazards[0].tiles = [{"cell": Vector2i.ZERO, "kind": "rock"}]
+		game.hook_pos = game.island_pos + Vector2(160, -15)
+		game.hook_state = game.HOOK_READY
+		var idle := await capture("11-hook-idle" if cached else "")
+		game.hook_state = game.HOOK_EXTEND
+		var fired := await capture("11-hook-behind-rock" if cached else "")
+		# Tiny alpha variations in the original terrain allow a one-level RGB difference.
+		check(patch_delta(fired, idle, Vector2(126,-26), Vector2i(74,38)) <= 1, "Front rock hides the hook and cable")
+		check(patch_delta(fired, idle, Vector2(70,-38), Vector2i(86,45)) > 32, "Cable remains visible in the gap")
+		game.hook_pos.y += 35.0
+		game.hook_state = game.HOOK_RETRACT
+		var front := await capture("12-hook-in-front-of-rock" if cached else "")
+		check(patch_delta(front, idle, Vector2(127,-8), Vector2i(78,65)) > 32, "Retracting foreground hook remains visible over rock")
+		game.island_tiles[2].facility = ""
+		game.hook_state = game.HOOK_READY
+		game._refresh_island_shape()
