@@ -103,7 +103,9 @@ func collide_island() -> void:
 		var can_break: bool = normal == Vector2.DOWN and is_equal_approx(solid.end.y, front) and bounds.position.x >= game.world_origin.x - HALF_OPENING and bounds.end.x <= game.world_origin.x + HALF_OPENING
 		game.island_pos += push + normal * 0.1
 		game.island_velocity = Vector2(game.island_velocity).slide(normal)
-		if can_break and speed >= MIN_SPEED and game.collision_cooldown <= 0.0:
+		var damaging: bool = can_break and speed >= MIN_SPEED and game.collision_cooldown <= 0.0
+		game.sound_contact(speed, damaging)
+		if damaging:
 			strike(speed)
 			if game.game_over: return
 		bounds = Rect2(game.island_pos + game.island_bounds.position, game.island_bounds.size)

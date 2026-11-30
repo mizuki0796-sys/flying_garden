@@ -17,7 +17,7 @@ func reinforce_reason(cell: Vector2i) -> String:
 
 func reinforce(cell: Vector2i) -> bool:
 	var reason := reinforce_reason(cell)
-	if reason != "": game.development.message(reason); return false
+	if reason != "": game.development.message(reason, &"denied"); return false
 	var tile: Dictionary = game.development.tile_at(cell)
 	var cost := Rules.reinforcement_cost(int(tile.get("reinforcement", 0)))
 	if not game.development.pay(cost): return false
@@ -26,7 +26,7 @@ func reinforce(cell: Vector2i) -> bool:
 	tile.reinforcement_spent = spent
 	tile.reinforcement = int(tile.get("reinforcement", 0)) + 1
 	tile.hp = Rules.tile_max_hp(tile)
-	game.development.message("地块加固 Lv.%d / 15 · 耐久 %d" % [tile.reinforcement, tile.hp])
+	game.development.message("地块加固 Lv.%d / 15 · 耐久 %d" % [tile.reinforcement, tile.hp], &"reinforce")
 	return true
 
 func refund(cell: Vector2i) -> Dictionary:
@@ -55,7 +55,7 @@ func recycle_reason(cell: Vector2i) -> String:
 func recycle(cell: Vector2i) -> bool:
 	var dev = game.development
 	var reason := recycle_reason(cell)
-	if reason != "": dev.message(reason); return false
+	if reason != "": dev.message(reason, &"denied"); return false
 	var tile: Dictionary = dev.tile_at(cell)
 	if not dev.pay(Rules.TRIM_COST): return false
 	if tile.facility != "":
@@ -66,12 +66,12 @@ func recycle(cell: Vector2i) -> bool:
 		tile.erase("farm_crop")
 		tile.erase("farm_enabled")
 		dev.sync()
-		dev.message("建筑已回收，地块恢复为平地")
+		dev.message("建筑已回收，地块恢复为平地", &"recycle")
 	else:
 		var returns := refund(cell)
 		dev.destroy_tile(cell)
 		for key in returns: dev.add_stock(key, returns[key])
-		dev.message("地块已回收：" + Rules.cost_text(returns))
+		dev.message("地块已回收：" + Rules.cost_text(returns), &"recycle")
 	return true
 
 func tree_health(tile: Dictionary) -> float:

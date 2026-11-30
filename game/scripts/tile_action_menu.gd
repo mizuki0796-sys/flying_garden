@@ -262,7 +262,7 @@ func activate(key: String) -> bool:
 	if not is_open() or not buttons.has(key): return false
 	var dev = game.development
 	var state := quote(cell, key)
-	if state.reason != "": dev.message(state.reason); update(); return false
+	if state.reason != "": dev.message(state.reason, &"denied"); update(); return false
 	if key == "cancel": close(); return true
 	if key == "trim": confirm_trim = true; render(); return true
 	if key == "recycle": confirm_recycle = true; render(); return true
@@ -289,12 +289,12 @@ func activate(key: String) -> bool:
 		"restore": return dev.restore_farmland(target)
 		"confirm_trim": return dev.trim(target)
 		"move":
-			dev.select_action("move")
+			dev.select_action("move", false)
 			dev.move_from = target
 			dev.message("点击空闲草地或沙地搬迁 · 5 金；右键 / Esc 取消")
 			return true
 		"plant_rice", "plant_tomato", "harvest":
-			if key != "harvest": game._select_crop_tool(game.CROP_RICE if key == "plant_rice" else game.CROP_TOMATO)
+			if key != "harvest": game._select_crop_tool(game.CROP_RICE if key == "plant_rice" else game.CROP_TOMATO, false)
 			game._interact_with_plot(game._plot_rect(dev.plot_at(target)).get_center())
 			return true
 	return false

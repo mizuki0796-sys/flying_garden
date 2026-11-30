@@ -142,6 +142,7 @@ func collide_island() -> void:
 	var axis := pushes.find(pushes.min())
 	var normal: Vector2 = [Vector2.RIGHT,Vector2.LEFT,Vector2.DOWN,Vector2.UP][axis]
 	var speed := -Vector2(game.island_velocity).dot(normal)
+	game.sound_contact(speed, speed >= MIN_SPEED and game.collision_cooldown <= 0.0)
 	game.island_pos += normal*(float(pushes[axis])+0.1)
 	if speed <= 0.0: return
 	game.island_velocity = Vector2(game.island_velocity).slide(normal)

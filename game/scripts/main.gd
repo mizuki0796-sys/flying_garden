@@ -48,6 +48,7 @@ const GUIDE_TEXT := "WASD 驾驶　Space 急停　M 地图\n滚轮缩放　R 能
 var harbor_visual = preload("res://scripts/harbor_visual.gd").new()
 const CoreRoom = preload("res://scripts/core_walnut.gd")
 var courier := preload("res://scripts/island_courier.gd").new()
+var sfx := preload("res://scripts/interaction_audio.gd").new()
 var saves
 var sector_pool = preload("res://scripts/sector_pool.gd").new()
 var tile_index: Dictionary = {}
@@ -117,6 +118,7 @@ var demo_started := false
 var selected_tool := TOOL_HOOK
 var current_weather := -1
 var collision_cooldown := 0.0
+var last_contact_msec: Dictionary[StringName, int] = {}
 var worker_slow_time := 0.0
 var control_stun_time := 0.0
 var emergency_braking := false
@@ -222,6 +224,7 @@ var selected_plot := -1
 
 
 func _ready() -> void:
+	add_child(sfx)
 	get_window().title = ProjectSettings.get_setting("application/config/name")
 	island_mass = movement_settings.initial_mass
 	energy_capacity = movement_settings.base_energy_capacity
@@ -386,12 +389,13 @@ func _clamp_god_camera() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if navigation_view != null and navigation_view.paused(): return
-	if not demo_started or (saves != null and saves.is_open()):
+	if (navigation_view != null and navigation_view.paused()) or not demo_started or (saves != null and saves.is_open()):
+		sfx.quiet_loops()
 		return
 	# The visitor's departure clock also runs while browsing the market.
 	_update_merchant(delta)
 	if development.modal != null and (development.modal.visible or development.tile_menu.is_open()):
+		sfx.quiet_loops()
 		_tick_hud(delta)
 		return
 
@@ -432,7 +436,25 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
+func _audio_panel() -> StringName:
+	if saves.is_open(): return &"save"
+	if sky_map_open: return &"map"
+	if development.modal.visible:
+		if development.explorer_open: return &"ship"
+		if development.trade_open: return &"shop"
+		if development.layout_open: return &"layout"
+		if development.energy_open: return &"energy"
+		if development.tech_open: return &"tech"
+		return &"develop"
+	if development.tile_menu.is_open(): return &"tile"
+	if guide_panel.visible: return &"guide"
+	if not inspected_island.is_empty(): return &"details"
+	if development.market_ui.chat_button.button_pressed: return &"chat"
+	return &""
+
+
 func _process(delta: float) -> void:
+	sfx.update_panel(_audio_panel())
 	if explorer != null: explorer.update_ui()
 	if navigation_view != null:
 		navigation_view.update(delta)
@@ -654,6 +676,7 @@ func _apply_movement(delta: float, direction: Vector2, wants_thrust: bool) -> vo
 		var consumed := minf(energy, requested)
 		if consumed > 0.0:
 			_consume_energy(consumed, "浮岛推进")
+	sfx.set_loop(&"engine_loop", thrusting and energy > 0.0)
 
 	# Bound displacement per step so fast islands cannot jump across a tile.
 	var fastest := island_velocity.length()
@@ -735,15 +758,17 @@ func _update_warning() -> void:
 		if warning_ping_cooldown <= 0.0:
 			var closeness := 1.0 - clampf(warning_distance / radius, 0.0, 1.0)
 			warning_ping_cooldown = lerpf(1.2, 0.2, closeness)
-			_play_tone(1000.0, 0.055, -15.0)
+			sfx.play_cue(&"warning")
 
 
 func _emergency_stop() -> void:
 	if island_velocity.length() < 1.0:
+		sfx.play_cue(&"denied")
 		_show_notice("浮岛几乎静止，无需急停。")
 		return
 	var cost: float = movement_settings.emergency_stop_cost * _mass_energy_ratio()
 	if not _consume_energy(cost, "急停"):
+		sfx.play_cue(&"denied")
 		_warn_energy("急停需要 %d E" % int(ceil(cost)))
 		return
 	if autopilot_active:
@@ -767,7 +792,8 @@ func _emergency_stop() -> void:
 		plots[plot_index] = plot
 	emergency_stop_triggered.emit(speed_before)
 	_show_notice("紧急制动！消耗 %d E，损失 %d 份未收获作物。" % [int(ceil(cost)), lost], 4.0)
-	_play_tone(130.0, 0.22, -5.0)
+	sfx.set_loop(&"engine_loop", false)
+	sfx.play_cue(&"brake")
 
 
 func _refuel_from_crops(quiet := false) -> void:
@@ -1042,11 +1068,14 @@ func _update_hook(delta: float) -> void:
 		hook_pos += hook_dir * movement_settings.hook_extend_speed * delta
 		if explorer.stranded() and Rect2(explorer.position - Vector2(40, 32), Vector2(80, 64)).grow(4).has_point(hook_pos):
 			if explorer.port_ready():
+				sfx.play_cue(&"hook_hit")
 				explorer.towed = true
 				explorer.state = "returning"
 				hook_pos = explorer.position
 				_show_notice("抓住小飞船，正在拖回港口……")
-			else: _show_notice("救援需要完好的港口；飞船不能对接普通地块。")
+			else:
+				sfx.play_cue(&"denied")
+				_show_notice("救援需要完好的港口；飞船不能对接普通地块。")
 			hook_state = HOOK_RETRACT
 			grapple_state_changed.emit(hook_state)
 			return
@@ -1055,11 +1084,13 @@ func _update_hook(delta: float) -> void:
 			if bool(target.active) and (not target.has("island") or target.island.active) and _hook_hits_target(target):
 				var lock_reason := _target_lock_reason(target)
 				if not lock_reason.is_empty():
+					sfx.play_cue(&"denied")
 					hook_state = HOOK_RETRACT
 					grapple_state_changed.emit(hook_state)
 					_show_notice(lock_reason + "；当前抓钩无法固定这座岛。", 4.0)
 					break
 				hooked_target = index
+				sfx.play_cue(&"hook_hit")
 				if target.has("island"):
 					target.weight = IslandTiles.mass(target.island.tiles)
 					target.island.tethered = true
@@ -1070,6 +1101,7 @@ func _update_hook(delta: float) -> void:
 				_show_notice("抓到了%s，正在回收……" % str(target.type))
 				break
 		if hook_state == HOOK_EXTEND and hook_pos.distance_to(origin) >= hook_max_distance:
+			sfx.play_cue(&"hook_miss")
 			hook_state = HOOK_DANGLE
 			hook_dangle_left = movement_settings.hook_dangle_time
 			var refund := maxf(0.0, hook_launch_energy_paid - movement_settings.hook_miss_cost * _mass_energy_ratio())
@@ -1096,9 +1128,11 @@ func _update_hook(delta: float) -> void:
 			var hooked: Dictionary = targets[hooked_target]
 			var load_cost: float = (movement_settings.loaded_hook_energy_per_second + movement_settings.loaded_hook_mass_energy_per_second * float(hooked.weight)) * _mass_energy_ratio() * development.hook_efficiency() * delta
 			if not _consume_energy(load_cost, "抓钩拖拽"):
+				sfx.set_loop(&"winch_loop", false)
 				_warn_energy("抓钩负载悬停；R 补能后继续")
 				return
 			retract_speed *= movement_settings.hook_loaded_retract_ratio / float(hooked.weight)
+			sfx.set_loop(&"winch_loop", true)
 		hook_pos = hook_pos.move_toward(origin, retract_speed * delta)
 		if hooked_target >= 0:
 			var attached: Dictionary = targets[hooked_target]
@@ -1151,6 +1185,17 @@ func _hazard_clearance(hazard: Dictionary) -> float:
 	return closest
 
 
+func sound_contact(speed: float, damaging: bool, body: StringName = &"island") -> void:
+	# Separation can re-establish the same contact on successive physics steps.
+	var now := Time.get_ticks_msec()
+	var fresh_contact := now - int(last_contact_msec.get(body, -1000)) > 250
+	last_contact_msec[body] = now
+	if damaging:
+		sfx.play_cue(&"impact")
+	elif fresh_contact and speed > 0.0:
+		sfx.play_cue(&"bump")
+
+
 func _check_collisions() -> void:
 	for index in range(hazards.size()):
 		var hazard: Dictionary = hazards[index]
@@ -1170,7 +1215,9 @@ func _check_collisions() -> void:
 		var impulse := IslandPhysics.impulse(island_velocity, hazard_velocity, player_mass, hazard_mass, push)
 		island_velocity += impulse / player_mass
 		hazard.velocity = hazard_velocity - impulse / hazard_mass
-		if collision_cooldown <= 0.0 and impact_speed >= 35.0:
+		var damaging := collision_cooldown <= 0.0 and impact_speed >= 35.0
+		sound_contact(impact_speed, damaging)
+		if damaging:
 			collision_cooldown = 2.0
 			var collision_cost := minf(energy, 8.0 + impact_speed * 0.25 + hazard_mass * 0.5)
 			_consume_energy(collision_cost, "碰撞")
@@ -1196,10 +1243,12 @@ func _fire_hook(target_position: Vector2) -> void:
 	if hook_state != HOOK_READY:
 		return
 	if development == null or not development.has_facility("grapple"):
+		sfx.play_cue(&"denied")
 		_show_notice("抓钩尚未安装；研究抓钩工程并建造唯一的抓钩小屋。")
 		return
 	var launch_cost: float = movement_settings.hook_launch_cost * _mass_energy_ratio() * development.hook_efficiency()
 	if not _consume_energy(launch_cost, "抓钩发射"):
+		sfx.play_cue(&"denied")
 		_warn_energy("抓钩发射需要 %d E" % int(ceil(launch_cost)))
 		return
 	var origin := _hook_origin()
@@ -1212,7 +1261,7 @@ func _fire_hook(target_position: Vector2) -> void:
 	hook_state = HOOK_EXTEND
 	grapple_state_changed.emit(hook_state)
 	_show_notice("抓钩发射！右键可以提前收回。")
-	_play_tone(720.0, 0.08, -12.0)
+	sfx.play_cue(&"hook_launch")
 
 
 func _cancel_hook() -> void:
@@ -1222,11 +1271,13 @@ func _cancel_hook() -> void:
 
 
 func _finish_hook() -> void:
+	sfx.set_loop(&"winch_loop", false)
 	if hooked_target >= 0:
 		var target: Dictionary = targets[hooked_target]
 		if target.has("island"):
 			var capacity_reason := _island_capacity_reason(target)
 			if not capacity_reason.is_empty():
+				sfx.play_cue(&"denied")
 				_release_hook_target(target, capacity_reason)
 				return
 			for tile in target.island.tiles:
@@ -1239,6 +1290,7 @@ func _finish_hook() -> void:
 			development.prune_disconnected()
 			development.sync()
 			merge_ready.emit(target.island)
+			sfx.play_cue(&"merge")
 			_show_notice("%s已接入！+%d 地块 · 当前 %d/%d 格 · 质量 %.1f" % [str(target.type), target.island.tiles.size(), island_tiles.size(), player_tile_limit(), island_mass], 5.0)
 		else:
 			coins += int(target.value)
@@ -1279,6 +1331,7 @@ func _island_capacity_reason(target: Dictionary) -> String:
 
 
 func _release_hook_target(target: Dictionary, reason: String) -> void:
+	sfx.set_loop(&"winch_loop", false)
 	if target.has("island"): target.island.tethered = false
 	explorer.towed = false
 	hooked_target = -1
@@ -1305,8 +1358,10 @@ func _target_lock_reason(target: Dictionary) -> String:
 
 
 func _begin_island_attachment(target: Dictionary) -> void:
+	sfx.set_loop(&"winch_loop", false)
 	var capacity_reason := _island_capacity_reason(target)
 	if not capacity_reason.is_empty():
+		sfx.play_cue(&"denied")
 		_release_hook_target(target, capacity_reason)
 		return
 	var occupied: Dictionary = {}
@@ -1349,6 +1404,7 @@ func _interact_with_plot(mouse_position: Vector2) -> void:
 			hovered_plot = index
 			_work_plot(index, development.selected_crop)
 			return
+	sfx.play_cue(&"denied")
 	_show_notice("请点击农田格；B → 开垦可以增加农田。")
 
 
@@ -1360,17 +1416,23 @@ func _work_plot(index: int, planting_crop: int, quiet := false) -> bool:
 	if int(plot.state) == 0:
 		var farm_tile: Dictionary = development.tile_at(plot.cell)
 		if farm_tile.is_empty() or farm_tile.kind != "farm" or Development.Rules.tile_health(farm_tile) < 1.0:
-			if not quiet: _show_notice("农田受损，请右键这格农田选择修缮后再播种。")
+			if not quiet:
+				sfx.play_cue(&"denied")
+				_show_notice("农田受损，请右键这格农田选择修缮后再播种。")
 			return false
 		if seed_stock(crop_type) <= 0:
-			if not quiet: _show_notice("%s种子不足：采集草地/林木或向商人购买对应种子。" % crop_name)
+			if not quiet:
+				sfx.play_cue(&"denied")
+				_show_notice("%s种子不足：采集草地/林木或向商人购买对应种子。" % crop_name)
 			return false
 		add_crop_seeds(crop_type, -1)
 		plot.crop_type = crop_type
 		plot.state = 1
 		plot.progress = 0.0
 		plot.weather_penalty = 1.0
-		if not quiet: _show_notice("播种%s成功，雨水区会让作物生长得更快。" % crop_name)
+		if not quiet:
+			sfx.play_cue(&"sow")
+			_show_notice("播种%s成功，雨水区会让作物生长得更快。" % crop_name)
 	elif int(plot.state) == 1:
 		if not quiet: _show_notice("%s生长进度 %d%%" % [crop_name, int(float(plot.progress) * 100.0)])
 		return false
@@ -1386,7 +1448,9 @@ func _work_plot(index: int, planting_crop: int, quiet := false) -> bool:
 		plot.state = 0
 		plot.progress = 0.0
 		plot.weather_penalty = 1.0
-		if not quiet: _show_notice("收获%s ×%d：+%d 金币，返还 1 %s种子" % [crop_name, yield_count, coin_income, crop_name])
+		if not quiet:
+			sfx.play_cue(&"harvest_rice" if crop_type == CROP_RICE else &"harvest_tomato")
+			_show_notice("收获%s ×%d：+%d 金币，返还 1 %s种子" % [crop_name, yield_count, coin_income, crop_name])
 	queue_redraw()
 	return true
 
@@ -1719,6 +1783,7 @@ func _build_intro(root: Control) -> void:
 
 func end_game() -> void:
 	if game_over: return
+	sfx.quiet_loops()
 	game_over = true
 	demo_started = false
 	island_tiles.clear()
@@ -1966,7 +2031,8 @@ func _icon(index: int) -> AtlasTexture:
 	return texture
 
 
-func _select_tool(tool: int) -> void:
+func _select_tool(tool: int, audible := true) -> void:
+	if audible and tool != selected_tool: sfx.play_cue(&"tool")
 	if development.tile_menu != null: development.tile_menu.close()
 	development.move_from = development.NONE
 	development.trim_pending = development.NONE
@@ -1978,9 +2044,11 @@ func _select_tool(tool: int) -> void:
 	_update_tool_styles()
 	_show_notice("已选择%s工具" % ("抓钩" if tool == TOOL_HOOK else "种植"))
 
-func _select_crop_tool(crop_type: int) -> void:
+func _select_crop_tool(crop_type: int, audible := true) -> void:
+	if audible and (selected_tool != TOOL_SEED or development.selected_crop != crop_type):
+		sfx.play_cue(&"tool")
 	development.selected_crop = crop_type
-	_select_tool(TOOL_SEED)
+	_select_tool(TOOL_SEED, false)
 	_show_notice("已选择%s；点击空闲农田播种。" % _crop_name(crop_type), 2.0)
 
 

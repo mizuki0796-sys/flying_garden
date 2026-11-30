@@ -195,6 +195,7 @@ func save_slot(slot: int) -> bool:
 func load_slot(slot: int) -> bool:
 	var packet := read_packet(slot)
 	if packet.is_empty(): feedback = "存档为空、损坏或版本不兼容；当前游戏保持不变"; return false
+	game.sfx.quiet_loops()
 	game.development.close_menu()
 	game.development.tile_menu.close()
 	game.world_sectors.clear()

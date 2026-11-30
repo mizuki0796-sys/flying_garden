@@ -4,6 +4,7 @@ const Rules = preload("res://scripts/development_rules.gd")
 const Tiles = preload("res://scripts/island_tiles.gd")
 const MerchantMarket = preload("res://scripts/merchant_market.gd")
 const TileActionMenu = preload("res://scripts/tile_action_menu.gd")
+const GATHER_CUES := {"grass": &"gather_grass", "tree": &"gather_wood", "sand": &"gather_sand"}
 const NONE := Vector2i(999999, 999999)
 var game
 var materials := {"wood": 12, "stone": 8, "ore": 6, "magma": 0}
@@ -60,13 +61,14 @@ func can_pay(cost: Dictionary) -> bool:
 
 func pay(cost: Dictionary) -> bool:
 	if not can_pay(cost):
-		message("资源不足，需要：" + Rules.cost_text(cost))
+		message("资源不足，需要：" + Rules.cost_text(cost), &"denied")
 		return false
 	for key in cost: add_stock(key, -int(cost[key]))
 	return true
 
-func message(text: String) -> void:
+func message(text: String, cue: StringName = &"") -> void:
 	game._show_notice(text, 4.0)
+	if cue != &"": game.sfx.play_cue(cue)
 
 func tile_at(cell: Vector2i) -> Dictionary:
 	if not is_same(game.indexed_tiles, game.island_tiles) or game.tile_index.size() != game.island_tiles.size(): game._refresh_island_shape()
@@ -250,45 +252,45 @@ func research(key: String) -> bool:
 	if not Rules.TECH.has(key): return false
 	var rule: Dictionary = Rules.TECH[key]
 	if int(tech[key]) >= int(rule.max):
-		message("该科技已满级")
+		message("该科技已满级", &"denied")
 		return false
 	for required in rule.needs:
 		if int(tech[required]) < int(rule.needs[required]):
-			message("前置科技：%s Lv.%d" % [Rules.TECH[required].name, rule.needs[required]])
+			message("前置科技：%s Lv.%d" % [Rules.TECH[required].name, rule.needs[required]], &"denied")
 			return false
 	if not pay(research_cost(key)): return false
 	tech[key] += 1
 	sync()
-	message("研究完成：%s Lv.%d" % [rule.name, tech[key]])
+	message("研究完成：%s Lv.%d" % [rule.name, tech[key]], &"research")
 	return true
 
 func gather(cell: Vector2i) -> bool:
 	var tile := tile_at(cell)
 	if tile.is_empty(): return false
 	if not str(tile.facility).is_empty():
-		message("先搬走这格上的设施，再采集地形")
+		message("先搬走这格上的设施，再采集地形", &"denied")
 		return false
 	if tile.kind == "farm":
 		var index := plot_at(cell)
 		if index >= 0 and int(game.plots[index].state) == 2:
 			game._interact_with_plot(game._plot_rect(index).get_center())
 			return true
-		message("选择种植工具管理农田，或建造自动化管理小屋")
+		message("选择种植工具管理农田，或建造自动化管理小屋", &"denied")
 		return false
 	if bool(tile.get("depleted", false)):
-		message("这格资源已采尽，可建造设施或改为农田")
+		message("这格资源已采尽，可建造设施或改为农田", &"denied")
 		return false
 	var required := 2 if tile.kind == "lava" else (1 if tile.kind in ["rock", "gold"] else 0)
 	if int(tech.development) < required:
-		message("需要岛屿开拓 Lv.%d" % required)
+		message("需要岛屿开拓 Lv.%d" % required, &"denied")
 		return false
 	if tile.kind == "tree" and float(tile.get("tree_progress", 1.0)) < 1.0:
-		message("林木尚未成熟，等待成长后再采集")
+		message("林木尚未成熟，等待成长后再采集", &"denied")
 		return false
 	var yield_values: Dictionary = Rules.YIELDS[tile.kind]
 	var multiplier := gathering_multiplier()
 	for key in yield_values: add_stock(key, int(yield_values[key]) * multiplier)
-	message("采集%s：%s" % [Rules.TERRAIN_NAMES[tile.kind], Rules.cost_text(Rules.scaled_cost(yield_values, multiplier))])
+	message("采集%s：%s" % [Rules.TERRAIN_NAMES[tile.kind], Rules.cost_text(Rules.scaled_cost(yield_values, multiplier))], GATHER_CUES.get(tile.kind, &"gather_rock"))
 	tile.kind = "grass"
 	tile.erase("tree_progress")
 	tile.erase("tree_hp")
@@ -302,14 +304,14 @@ func build(cell: Vector2i, kind: String) -> bool:
 	var tile := tile_at(cell)
 	if tile.is_empty() or not Rules.BUILD_COSTS.has(kind): return false
 	if Rules.tile_health(tile) < 1.0:
-		message("请先修缮受损地块，再开垦或建造")
+		message("请先修缮受损地块，再开垦或建造", &"denied")
 		return false
 	if kind == "tree":
 		if int(tech.forestry) == 0:
-			message("先研究空岛林业")
+			message("先研究空岛林业", &"denied")
 			return false
 		if str(tile.facility) != "" or tile.kind != "grass":
-			message("林木只能种在空闲草地")
+			message("林木只能种在空闲草地", &"denied")
 			return false
 		if not pay(Rules.BUILD_COSTS.tree): return false
 		tile.kind = "tree"
@@ -317,23 +319,23 @@ func build(cell: Vector2i, kind: String) -> bool:
 		tile.tree_hp = Rules.tree_max_hp(tile)
 		tile.depleted = false
 		sync()
-		message("林木已种下；质量已计入浮岛")
+		message("林木已种下；质量已计入浮岛", &"plant_tree")
 		return true
 	if str(tile.facility) != "" or tile.kind not in ["grass", "sand"]:
-		message("请选一格没有设施的草地或沙地；林木、矿石须先采集")
+		message("请选一格没有设施的草地或沙地；林木、矿石须先采集", &"denied")
 		return false
 	var required: String = {"power": "engine", "water": "storage", "grapple": "hook", "energy": "automatic", "farm_hut": "agri_automation", "harbor": "harbor"}.get(kind, "")
 	if kind != "farm" and (required.is_empty() or int(tech[required]) < 1):
-		message("先在 T 科技树研究" + str(Rules.TECH[required].name))
+		message("先在 T 科技树研究" + str(Rules.TECH[required].name), &"denied")
 		return false
 	if kind == "power" and facility_count("power") >= int(tech.engine):
-		message("当前动力科技最多建造 %d 座引擎室" % int(tech.engine))
+		message("当前动力科技最多建造 %d 座引擎室" % int(tech.engine), &"denied")
 		return false
 	if kind in ["grapple", "energy"] and has_facility(kind):
-		message("%s只能建造一座" % Rules.FACILITY_NAMES[kind])
+		message("%s只能建造一座" % Rules.FACILITY_NAMES[kind], &"denied")
 		return false
 	if kind == "harbor" and not game.land.is_edge(cell):
-		message("港口必须建在浮岛外围")
+		message("港口必须建在浮岛外围", &"denied")
 		return false
 	if not pay(Rules.BUILD_COSTS[kind]): return false
 	if kind == "farm":
@@ -348,7 +350,7 @@ func build(cell: Vector2i, kind: String) -> bool:
 	if game.merchant_guiding and kind in game.GUIDE_FACILITIES and kind not in game.merchant_built:
 		game.merchant_built.append(kind)
 	sync()
-	message("建造完成：" + ("农田" if kind == "farm" else str(Rules.FACILITY_NAMES[kind])))
+	message("建造完成：" + ("农田" if kind == "farm" else str(Rules.FACILITY_NAMES[kind])), &"till" if kind == "farm" else &"build")
 	return true
 
 func upgrade_cost(cell: Vector2i) -> Dictionary:
@@ -359,35 +361,35 @@ func upgrade_cost(cell: Vector2i) -> Dictionary:
 func upgrade(cell: Vector2i) -> bool:
 	var tile := tile_at(cell)
 	if tile.is_empty() or str(tile.facility) == "":
-		message("请选择一座设施")
+		message("请选择一座设施", &"denied")
 		return false
 	if str(tile.facility) in ["energy", "harbor"]:
-		message("港口无需升级" if tile.facility == "harbor" else "能源工厂效率由作物能源与矿物能源科技决定")
+		message("港口无需升级" if tile.facility == "harbor" else "能源工厂效率由作物能源与矿物能源科技决定", &"denied")
 		return false
 	var branch: String = {"power": "engine", "water": "storage", "grapple": "hook", "farm_hut": "agri_automation", "harbor": "harbor"}[tile.facility]
 	var level := int(tile.get("level", 1))
 	var max_level := int(tech[branch]) if str(tile.facility) == "farm_hut" else int(tech[branch]) + 1
 	if level >= max_level:
-		message("请先提升%s研究等级；建筑当前 Lv.%d" % [Rules.TECH[branch].name, level])
+		message("请先提升%s研究等级；建筑当前 Lv.%d" % [Rules.TECH[branch].name, level], &"denied")
 		return false
 	if not pay(upgrade_cost(cell)): return false
 	tile.level = level + 1
 	sync()
-	message("%s升级至 Lv.%d" % [Rules.FACILITY_NAMES[tile.facility], tile.level])
+	message("%s升级至 Lv.%d" % [Rules.FACILITY_NAMES[tile.facility], tile.level], &"upgrade")
 	return true
 
 func relocate(from: Vector2i, to: Vector2i) -> bool:
 	if game.hook_state != game.HOOK_READY:
-		message("等待抓钩收回后再搬迁设施")
+		message("等待抓钩收回后再搬迁设施", &"denied")
 		return false
 	var source := tile_at(from)
 	var destination := tile_at(to)
 	if source.is_empty() or destination.is_empty() or from == to: return false
 	if str(source.facility) == "" or str(destination.facility) != "" or destination.kind not in ["grass", "sand"]:
-		message("选择有设施的起点，再选择空闲草地或沙地")
+		message("选择有设施的起点，再选择空闲草地或沙地", &"denied")
 		return false
 	if source.facility == "harbor" and (not game.land.is_edge(to) or game.explorer.state != "docked"):
-		message("港口只能在飞船停泊时搬到外围地块")
+		message("港口只能在飞船停泊时搬到外围地块", &"denied")
 		return false
 	if not pay({"coins": 5}): return false
 	if source.get("core", false):
@@ -403,7 +405,7 @@ func relocate(from: Vector2i, to: Vector2i) -> bool:
 	source.facility = ""
 	source.level = 1
 	sync()
-	message("设施搬迁完成；抓钩发射点按小屋位置更新")
+	message("设施搬迁完成；抓钩发射点按小屋位置更新", &"move")
 	return true
 
 func can_trim(cell: Vector2i) -> bool:
@@ -416,17 +418,17 @@ func can_trim(cell: Vector2i) -> bool:
 
 func trim(cell: Vector2i) -> bool:
 	if int(tech.terraform) == 0:
-		message("先研究岛屿剪裁科技")
+		message("先研究岛屿剪裁科技", &"denied")
 		return false
 	if game.hook_state != game.HOOK_READY:
-		message("抓钩作业期间不能剪裁")
+		message("抓钩作业期间不能剪裁", &"denied")
 		return false
 	if not can_trim(cell):
-		message("不能抛弃核心、设施或会切断主岛的地块")
+		message("不能抛弃核心、设施或会切断主岛的地块", &"denied")
 		return false
 	if not pay(Rules.TRIM_COST): return false
 	destroy_tile(cell)
-	message("地块已抛弃；地形和未收获作物不返还")
+	message("地块已抛弃；地形和未收获作物不返还", &"trim")
 	return true
 
 func repair_cost(cell: Vector2i) -> Dictionary:
@@ -448,19 +450,19 @@ func repair_cost(cell: Vector2i) -> Dictionary:
 func repair(cell: Vector2i) -> bool:
 	var tile := tile_at(cell)
 	if tile.is_empty() or repair_cost(cell).is_empty():
-		message("这格无需修缮")
+		message("这格无需修缮", &"denied")
 		return false
 	if not pay(repair_cost(cell)): return false
 	tile.hp = Rules.tile_max_hp(tile)
 	if tile.kind == "tree": tile.tree_hp = Rules.tree_max_hp(tile)
 	sync()
-	message("修缮完成，地块与林木生命恢复至当前上限")
+	message("修缮完成，地块与林木生命恢复至当前上限", &"repair")
 	return true
 
 func restore_farmland(cell: Vector2i) -> bool:
 	var tile := tile_at(cell)
 	if tile.is_empty() or tile.kind != "farm" or str(tile.facility) != "":
-		message("请选择没有设施的农田")
+		message("请选择没有设施的农田", &"denied")
 		return false
 	var index := plot_at(cell)
 	if not pay(Rules.RESTORE_FARM_COST): return false
@@ -471,7 +473,7 @@ func restore_farmland(cell: Vector2i) -> bool:
 	tile.hp = Rules.tile_max_hp(tile)
 	tile.depleted = true
 	sync()
-	message("农田已整平为普通土地，可建造房屋或重新开垦")
+	message("农田已整平为普通土地，可建造房屋或重新开垦", &"level_soil")
 	return true
 
 func damage_cell(cell: Vector2i, amount: float, reason := "受损", destroy_crop := true) -> bool:
@@ -553,7 +555,7 @@ func survey(target: Dictionary) -> bool:
 	if not target.has("island") or not bool(target.active): return false
 	var terrain: Dictionary = target.island
 	if game._hazard_clearance(terrain) > game.hook_max_distance + 200.0:
-		message("靠近岛屿后才能勘探（抓钩射程 +200 px）")
+		message("靠近岛屿后才能勘探（抓钩射程 +200 px）", &"denied")
 		return false
 	if not bool(terrain.get("surveyed", false)) and not pay({"coins": 4 if int(tech.development) >= 3 else 8, "food": 1}): return false
 	var total: Dictionary = {}
@@ -590,7 +592,7 @@ func update(delta := 0.0) -> void:
 func open_trade(source: String) -> bool:
 	if source != "流浪商人": return false
 	if not game.merchant_available:
-		message("流浪商人尚未到访")
+		message("流浪商人尚未到访", &"denied")
 		return false
 	if tile_menu != null: tile_menu.close()
 	trade_open = true
@@ -625,7 +627,7 @@ func can_trade() -> bool:
 
 func _require_trade() -> bool:
 	if can_trade(): return true
-	message("商人已离开或交易已结束，请等待下次到访")
+	message("商人已离开或交易已结束，请等待下次到访", &"denied")
 	return false
 
 func trade_buy_mineral(key: String, amount: int = 1) -> bool:
@@ -642,7 +644,7 @@ func trade_buy(cost: int, goods: Dictionary, label: String) -> bool:
 		return false
 	for key in goods:
 		add_stock(key, int(goods[key]))
-	message("交易完成：" + label)
+	message("交易完成：" + label, &"buy")
 	render_menu()
 	market_ui.respond("agree","给你装好了，拿稳。")
 	return true
@@ -650,12 +652,12 @@ func trade_buy(cost: int, goods: Dictionary, label: String) -> bool:
 func trade_sell_ore(amount := 3) -> bool:
 	if not _require_trade(): return false
 	if amount <= 0 or materials.ore < amount:
-		message("矿物库存不足")
+		message("矿物库存不足", &"denied")
 		return false
 	var income := Rules.ore_sale_income(amount)
 	materials.ore -= amount
 	game.coins += income
-	message("售出 %d 矿物，获得 %d 金币" % [amount, income])
+	message("售出 %d 矿物，获得 %d 金币" % [amount, income], &"sell")
 	render_menu()
 	market_ui.respond("agree","分量正好，钱收着。")
 	return true
@@ -665,19 +667,20 @@ func trade_sell_crop(crop_type: int, amount: int = 1) -> bool:
 	if crop_type not in [game.CROP_RICE, game.CROP_TOMATO] or amount <= 0: return false
 	var available: int = game.rice_stock if crop_type == game.CROP_RICE else game.energy_crop_stock
 	if available < amount:
-		message("库存不足，无法出售")
+		message("库存不足，无法出售", &"denied")
 		market_ui.respond("refuse","攒够了再给我也成。")
 		return false
 	if crop_type == game.CROP_RICE: game.rice_stock -= amount
 	else: game.energy_crop_stock -= amount
 	var income: int = int(Rules.CROP_SELL_COINS[crop_type]) * amount
 	game.coins += income
-	message("售出%s ×%d，获得 %d 金币" % [game._crop_name(crop_type), amount, income])
+	message("售出%s ×%d，获得 %d 金币" % [game._crop_name(crop_type), amount, income], &"sell")
 	render_menu()
 	market_ui.respond("agree","这批成色好，我收下了。")
 	return true
 
-func select_action(value: String) -> void:
+func select_action(value: String, sound := true) -> void:
+	if sound and (game.selected_tool != 2 or value != action): game.sfx.play_cue(&"tool")
 	if tile_menu != null: tile_menu.close()
 	action = value
 	move_from = NONE
@@ -697,11 +700,11 @@ func click(world_position: Vector2) -> void:
 				if Tiles.cell_rect(terrain.pos - center, tile.cell).has_point(world_position):
 					survey(target)
 					return
-		message("请点击附近野外岛屿")
+		message("请点击附近野外岛屿", &"denied")
 		return
 	var cell := cell_at(world_position)
 	if tile_at(cell).is_empty():
-		message("请点击主岛的地块")
+		message("请点击主岛的地块", &"denied")
 		return
 	match action:
 		"gather": gather(cell)
@@ -720,7 +723,7 @@ func click(world_position: Vector2) -> void:
 		"move":
 			if move_from == NONE:
 				if str(tile_at(cell).facility) == "":
-					message("起点必须是设施所在格")
+					message("起点必须是设施所在格", &"denied")
 					return
 				move_from = cell
 				message("已选中设施，再点空闲草地/沙地搬迁；费用 5 金")

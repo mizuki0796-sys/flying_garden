@@ -39,10 +39,10 @@ func begin() -> void:
 
 func open() -> void:
 	if int(game.development.tech.layout) == 0:
-		game.development.message("先在 T 科技树研究整岛规划")
+		game.development.message("先在 T 科技树研究整岛规划", &"denied")
 		return
 	var busy := busy_reason()
-	if not busy.is_empty(): game.development.message(busy); return
+	if not busy.is_empty(): game.development.message(busy, &"denied"); return
 	game.development.close_menu()
 	game.development.tile_menu.close()
 	game.sky_map_open = false

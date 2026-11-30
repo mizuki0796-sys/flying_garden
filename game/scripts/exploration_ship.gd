@@ -145,6 +145,7 @@ func emergency_rescue(quoted_cost: int) -> bool:
 	return true
 
 func release_tow() -> void:
+	game.sfx.set_loop(&"winch_loop", false)
 	towed = false
 	game.hooked_target = -1
 	game.hook_state = game.HOOK_READY
@@ -164,11 +165,13 @@ func update_tow(delta: float) -> void:
 	var seconds := minf(delta, distance / velocity)
 	var cost: float = (settings.loaded_hook_energy_per_second + settings.loaded_hook_mass_energy_per_second * weight) * game._mass_energy_ratio() * game.development.hook_efficiency() * seconds
 	if not game._consume_energy(cost, "抓钩救援"):
+		game.sfx.set_loop(&"winch_loop", false)
 		game._warn_energy("抓钩救援暂停；R 补能后继续")
 		return
 	self.velocity = position.direction_to(dock_position()) * velocity
 	move_with_collisions(position.direction_to(dock_position()) * velocity * seconds)
 	if not built: return
+	game.sfx.set_loop(&"winch_loop", self.velocity.length_squared() > 0.0)
 	if not target.is_empty() and state in ["contact", "manual"]:
 		release_tow()
 		game.development.message("救援路径被地块阻挡，请移动主岛后重试")
@@ -210,7 +213,9 @@ func repair() -> bool:
 	return true
 
 func impact(impact_speed: float) -> void:
-	if not built or impact_speed < SAFE_CONTACT_SPEED: return
+	if not built: return
+	game.sound_contact(impact_speed, impact_speed >= SAFE_CONTACT_SPEED, &"ship")
+	if impact_speed < SAFE_CONTACT_SPEED: return
 	var damage := clampf(20.0 + (impact_speed - SAFE_CONTACT_SPEED) * 0.35, 20.0, 60.0)
 	hp = maxf(0.0, hp - damage)
 	game.development.message("探索船撞击：损失%.0f耐久，剩余%.0f / 100" % [damage, hp])
