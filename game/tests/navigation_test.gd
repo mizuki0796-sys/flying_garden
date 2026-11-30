@@ -3,9 +3,9 @@ extends SceneTree
 class Probe extends "res://scripts/main.gd":
 	var detail_draws := 0
 	var draw_us: Array = []
-	func _draw_island() -> void:
+	func _draw_islands() -> void:
 		detail_draws += 1
-		super._draw_island()
+		super._draw_islands()
 	func _draw() -> void:
 		var start := Time.get_ticks_usec()
 		super._draw()

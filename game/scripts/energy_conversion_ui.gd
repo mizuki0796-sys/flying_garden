@@ -10,7 +10,7 @@ var time := 0.0
 var texture: Texture2D
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	texture = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path(SOURCE)))
+	texture = load(SOURCE)
 func _process(delta: float) -> void:
 	if playing:
 		time += delta

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>flying_garden · 爷爷闲聊故事表</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#233e34; background:#f1f4ed; font:15px/1.6 "Microsoft YaHei UI",system-ui,sans-serif }
+main { max-width:1480px; margin:auto; padding:28px }
+header,table { background:#fffef9; border:1px solid #d9e2d7; border-radius:10px }
+header { border-top:5px solid #295d47; padding:20px 26px }
+h1 { margin:0; font:600 clamp(26px,3vw,40px)/1.4 Georgia,"Songti SC",serif }
+p { margin:8px 0 0 }
+.tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:18px 0 8px }
+button,input,textarea,select { font:inherit; color:inherit; padding:8px 10px; border:1px solid #b9cab9; border-radius:7px; background:white }
+button { cursor:pointer; font-weight:600 }
+button:hover { background:#e7eee3 }
+.primary { background:#295d47; color:white }
+.primary:hover { background:#204737 }
+:focus-visible { outline:3px solid #789e7d; outline-offset:2px }
+table { width:100%; border-spacing:0; table-layout:fixed; overflow:hidden }
+th { text-align:left; background:#e5ede1 }
+th,td { padding:12px; vertical-align:top }
+td { border-top:1px solid #d9e2d7 }
+td label { display:block }
+td label span { display:none }
+td :is(input,textarea,select) { width:100% }
+textarea { min-height:130px; resize:vertical; line-height:1.7 }
+td button { display:block; margin-top:14px; font-size:13px }
+#status { min-height:26px; margin-bottom:8px; color:#475f50 }
+[hidden] { display:none !important }
+@media(max-width:760px) {
+ main { padding:12px } header { padding:16px } table,tbody,tr,td { display:block }
+ colgroup,thead { display:none } td { border:0; padding:6px 14px }
+ tr { padding:10px 0; border-top:1px solid #d9e2d7 } td label span { display:block; font-weight:600 }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>爷爷闲聊故事表</h1>
+<p>一行一件事。可以只写故事原话，等哪天想让爷爷讲了，再选「可以讲」。</p>
+</header>
+<div class="tools">
+<button id="add">＋ 写一则故事</button>
+<button id="save" class="primary">保存已填写 HTML</button>
+<button id="backup">导出全部 JSON</button>
+<button id="publish">导出可讲故事</button>
+<button id="restore">导入 JSON</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<input id="search" type="search" aria-label="搜索故事" placeholder="搜索标题、原话或备注">
+</div>
+<div id="status" role="status">草稿自动保存在当前浏览器。保存已填写 HTML 可带走整张表，包含私人草稿。</div>
+<noscript>请启用 JavaScript 以填写和保存故事。</noscript>
+<table aria-label="爷爷闲聊故事">
+<colgroup><col style="width:18%"><col style="width:46%"><col style="width:23%"><col style="width:13%"></colgroup>
+<thead><tr><th>故事标题</th><th>我的故事 / 原话</th><th>给爷爷的备注</th><th>能否讲给玩家</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="empty" hidden>没有找到匹配的故事。</p>
+</main>
+<template id="row">
+<tr>
+<td><label><span>故事标题</span><input data-key="title" aria-label="故事标题" placeholder="起个方便找的名字"></label></td>
+<td><label><span>我的故事 / 原话</span><textarea data-key="story" aria-label="我的故事 / 原话" placeholder="当时发生了什么？从你最想讲的那一句写起。"></textarea></label></td>
+<td><label><span>给爷爷的备注</span><textarea data-key="note" aria-label="给爷爷的备注" placeholder="选填。什么时候适合讲，哪些细节想留给自己？"></textarea></label></td>
+<td><label><span>能否讲给玩家</span><select data-key="permission" aria-label="能否讲给玩家"><option>仅自己看</option><option>可以讲</option></select></label><button type="button" data-remove>删除这则</button></td>
+</tr>
+</template>
+<script type="application/json" id="embedded">{"format":"flying-garden-stories-v1","copy":"blank","stories":[]}</script>
+<script>
+const byId = id => document.getElementById(id);
+const embedded = JSON.parse(byId("embedded").textContent);
+const storageKey = embedded.format + ":" + embedded.copy + ":" + location.pathname;
+const fields = ["title","story","note","permission"];
+const newStory = () => ({title:"", story:"", note:"", permission:"仅自己看"});
+const say = message => { byId("status").textContent = message; };
+function readStories(text) {
+  const data = JSON.parse(text);
+  if (data.format !== embedded.format || !Array.isArray(data.stories) ||
+      !data.stories.every(s => s && fields.every(k => typeof s[k] === "string") &&
+        ["仅自己看","可以讲"].includes(s.permission))) throw new Error("文件格式不符");
+  return data.stories;
+}
+let stories = embedded.stories;
+try {
+  const draft = localStorage.getItem(storageKey);
+  if (draft !== null) stories = readStories(draft);
+} catch { say("未能读取浏览器草稿。请用已保存的 HTML 或 JSON 备份继续。"); }
+if (!stories.length) stories.push(newStory());
+const packet = () => ({format:embedded.format, copy:embedded.copy, stories});
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(packet()));
+    say("浏览器草稿已保存。点击「保存已填写 HTML」可备份全部故事。");
+  } catch { say("浏览器无法保存草稿，请点击「保存已填写 HTML」备份。"); }
+}
+function filter() {
+  const query = byId("search").value.trim().toLowerCase();
+  let visible = 0;
+  for (const [index,row] of Array.from(byId("rows").rows).entries()) {
+    row.hidden = !fields.some(key => stories[index][key].toLowerCase().includes(query));
+    if (!row.hidden) visible++;
+  }
+  byId("empty").hidden = visible > 0;
+}
+function render() {
+  const body = byId("rows");
+  body.replaceChildren();
+  for (const story of stories) {
+    const row = byId("row").content.firstElementChild.cloneNode(true);
+    for (const field of row.querySelectorAll("[data-key]")) field.value = story[field.dataset.key];
+    body.append(row);
+  }
+  filter();
+}
+byId("rows").oninput = event => {
+  const field = event.target;
+  if (!field.dataset.key) return;
+  stories[field.closest("tr").sectionRowIndex][field.dataset.key] = field.value;
+  persist();
+};
+byId("rows").onclick = event => {
+  if (!event.target.matches("[data-remove]") || !confirm("删除这则故事？")) return;
+  stories.splice(event.target.closest("tr").sectionRowIndex,1);
+  if (!stories.length) stories.push(newStory());
+  persist(); render();
+};
+byId("search").oninput = filter;
+byId("add").onclick = () => {
+  stories.push(newStory());
+  byId("search").value = "";
+  persist(); render();
+  byId("rows").lastElementChild.querySelector("textarea").focus();
+};
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content],{type}));
+  const link = document.createElement("a");
+  link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+}
+byId("save").onclick = () => {
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelector("#rows").replaceChildren();
+  copy.querySelector("#empty").hidden = true;
+  copy.querySelector("#status").textContent = "已载入此文件内的故事，可继续填写。";
+  copy.querySelector("#embedded").textContent = JSON.stringify({...packet(),copy:crypto.randomUUID()}).replace(/</g,"\\u003c");
+  download("爷爷闲聊故事表-已填写.html","<!doctype html>\n"+copy.outerHTML,"text/html;charset=utf-8");
+};
+byId("backup").onclick = () => download("爷爷闲聊故事备份.json",JSON.stringify(packet(),null,2),"application/json");
+byId("publish").onclick = () => {
+  const notes = stories.filter(s => s.permission === "可以讲" && s.story.trim())
+    .map(s => [s.title.trim(),s.story.trim()].filter(Boolean).join("\n"));
+  download("elder_public_notes.txt",notes.join("\n\n"),"text/plain;charset=utf-8");
+  say("已导出 "+notes.length+" 则可讲故事。发布时放入 game/data，再导出游戏。");
+};
+byId("restore").onclick = () => byId("file").click();
+byId("file").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const imported = readStories(await file.text());
+    if (!confirm("用备份中的 "+imported.length+" 则故事替换当前表格？")) return;
+    stories = imported.length ? imported : [newStory()];
+    byId("search").value = "";
+    persist(); render();
+  } catch { say("导入失败，请选择从这张故事表导出的 JSON 备份。"); }
+  finally { event.target.value = ""; }
+};
+render();
+</script>
+</body>
+</html>

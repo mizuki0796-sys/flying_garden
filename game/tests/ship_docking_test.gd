@@ -56,6 +56,7 @@ func run() -> void:
 	root.add_child(game)
 	await process_frame
 	game._start_demo()
+	game.wall.enabled = false # Isolate island docking from wall collision, covered by thick_wall_test.
 	game.set_process(false)
 	game.set_physics_process(false)
 	game.saves.directory = "res://../.codex_tmp/ship-docking-saves"

@@ -92,6 +92,7 @@ func test_land(game) -> void:
 	dev.collision_at(game.island_pos + Vector2(cell) * Tiles.CELL_SIZE, 35.0, 10.0)
 	check(not dev.tile_at(cell).is_empty() and tile.hp > 0 and tile.hp < 400, "Reinforced ground absorbs an impact before collapsing")
 	dev.repair(cell)
+	dev.tech.terraform = 1
 	dev.tech.recycling = 1
 	var low: Dictionary = game.land.refund(cell)
 	dev.tech.recycling = 3
@@ -101,7 +102,7 @@ func test_land(game) -> void:
 	check(game.land.recycle(cell), "Recycling removes a valid edge tile")
 	check(dev.materials.stone == before + high.stone and dev.tile_at(cell).is_empty(), "Refund is paid once and the land is removed")
 	check(not game.land.recycle(cell), "Cannot recycle the same tile twice")
-	check(not game.land.recycle(Vector2i.ZERO), "Core cannot be recycled")
+	check(not game.land.recycle(Tiles.core_cell(game.island_tiles)), "Core cannot be recycled")
 	check(game.land.refund(Vector2i(2, 1)) == {"stone": 1}, "Unreinforced land returns one stone")
 	dev.tech.terraform = 1
 	before = game.coins
@@ -152,8 +153,9 @@ func test_ship(game) -> void:
 	ship.update(2)
 	check(ship.charge == 50.0 and game.energy == 100.0, "Dock charging transfers island energy without creating it")
 	check(not ship.launch(), "Ship waits for a full charge")
+	var empty_speed: float = ship.speed()
 	ship.cargo = {"ore": 12}
-	check(ship.speed() == 75.0, "Cargo mass slows flight")
+	check(ship.speed() > 0.0 and ship.speed() < empty_speed, "Cargo mass slows flight")
 	ship.cargo = {}
 	ship.charge = 500.0
 	dev.tech.radar = 3

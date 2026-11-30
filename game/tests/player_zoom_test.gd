@@ -41,6 +41,8 @@ func run() -> void:
 	game.notice_label.text = ""
 	var base: float = game._default_player_zoom()
 	check(is_equal_approx(game.camera_zoom, base), "initial camera keeps current default view")
+	var island_center: Vector2 = game.island_pos + game._island_visual_bounds().get_center()
+	check(game._world_to_screen(island_center).is_equal_approx(Vector2(613,369)), "Island starts at the driving view anchor")
 	await capture("01-default")
 	wheel(MOUSE_BUTTON_WHEEL_DOWN)
 	check(is_equal_approx(game.camera_zoom, base), "wheel down at default cannot reveal a wider area")

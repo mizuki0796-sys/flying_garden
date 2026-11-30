@@ -238,7 +238,7 @@ func _test_camera(game) -> void:
 	game.island_velocity = Vector2(10000, -10000)
 	game._update_camera(1.0)
 	var bounds: Rect2 = game._island_visual_bounds()
-	var safe := Rect2(155, 99, 970, 450)
+	var safe: Rect2 = game.ISLAND_VIEW_FRAME.grow(1.0)
 	check(safe.has_point(game._world_to_screen(game.island_pos + bounds.position)) and safe.has_point(game._world_to_screen(game.island_pos + bounds.end)), "Default player view includes every edge of an asymmetrically expanded island even during flight")
 	check(game.camera_zoom_target < game.movement_settings.god_zoom_min, "A large island can zoom out below the old fixed limit")
 	var fit: float = game.camera_zoom_target
@@ -300,7 +300,7 @@ func _capture(game) -> void:
 	dev.tile_menu.close()
 	dev.toggle(true)
 	await _save(game, "management-technology.png")
-	check(not dev.modal.get_global_rect().intersects(dev.market_ui.badge.get_global_rect()), "Merchant prompt does not obscure the technology panel")
+	check(not dev.market_ui.badge.is_visible_in_tree(), "Merchant prompt is hidden while viewing technology")
 	check(Rect2(Vector2.ZERO, game.VIEW_SIZE).encloses(dev.market_ui.badge.get_global_rect()), "Compact merchant prompt fits the viewport")
 	dev.close_menu()
 	game._set_view_mode(game.VIEW_GOD)

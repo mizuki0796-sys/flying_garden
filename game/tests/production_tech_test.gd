@@ -53,6 +53,9 @@ func run() -> void:
 		check(is_equal_approx(game.explorer.mining_interval(), 3.0 / MULTIPLIERS[level]), "Ship mining interval follows research")
 	dev.tech.development = 3
 	game.island_tiles = [tile(Vector2i.ZERO, "grass"), tile(Vector2i(1, 0), "rock"), tile(Vector2i(0, 1), "farm")]
+	var core := tile(Vector2i.LEFT, "grass", "water")
+	core.core = true
+	game.island_tiles.append(core)
 	game.plots = [{"cell": Vector2i(0, 1), "state": 2, "progress": 1.0, "crop_type": 0}]
 	dev.sync()
 	var ore: int = dev.materials.ore
@@ -101,6 +104,17 @@ func run() -> void:
 			packet.tech[key] = bad
 			check(not game.saves.validate(packet), "Reject invalid production level")
 		packet.tech[key] = 10
+	var starter_key := Vector2i(0,-1)
+	var saved_sector: Dictionary = game.sector_pool.portable(game.world_sectors[starter_key])
+	var split: Dictionary = saved_sector.hazards[0]
+	split.tiles = [tile(Vector2i.ZERO,"rock"), tile(Vector2i.RIGHT,"rock"), tile(Vector2i(3,0),"tree")]
+	packet.sectors[starter_key] = saved_sector
+	packet.version = 1
+	for saved_tile in packet.tiles: saved_tile.erase("core")
+	var dead := tile(Vector2i(2, 0), "grass")
+	dead.hp = 0.0
+	packet.tiles.append(dead)
+	packet.tiles.append(tile(Vector2i(3, 0), "grass"))
 	packet.tech.erase("gathering")
 	packet.tech.erase("crop_yield")
 	check(game.saves.validate(packet), "Legacy save accepted")
@@ -113,6 +127,9 @@ func run() -> void:
 	file.store_buffer(bytes)
 	file.close()
 	check(game.saves.load_slot(2) and dev.tech.gathering == 0 and dev.tech.crop_yield == 0, "Legacy save receives level zero for both branches")
+	var restored: Dictionary = game.world_sectors[starter_key].hazards[0]
+	check(restored.tiles.size() == 2 and restored.pos.is_equal_approx(split.pos - Vector2(80,0)), "Legacy wild islands drop disconnected live tiles without shifting the retained tiles")
+	check(dev.tile_at(Vector2i.LEFT).get("core", false) and dev.tile_at(Vector2i(2, 0)).is_empty() and dev.tile_at(Vector2i(3, 0)).is_empty(), "Legacy loading finds storage and removes dead and disconnected tiles")
 	dev.toggle(true)
 	var ui = dev.content.get_node("TechnologyTree")
 	ui.set_process(false)

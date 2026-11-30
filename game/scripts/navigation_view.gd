@@ -55,6 +55,7 @@ func clear_hover() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not game.demo_started or game.saves.is_open(): return
+	if game.development.market_ui.local_chat.question.has_focus(): return
 	if event.is_action_pressed("toggle_map"):
 		toggle_map()
 	elif paused():
@@ -115,7 +116,7 @@ func hover_at(point: Vector2) -> Dictionary:
 		var origin: Vector2 = island.pos - game.IslandTiles.bounds(island.tiles).get_center()
 		for tile in island.tiles:
 			if game.IslandTiles.cell_rect(origin, tile.cell).grow(12).has_point(world):
-				return {"key": "island:%s:%s" % [island.world_key, island.world_index], "text": "%s · %s\n%d 格 · 距离 %.0f\n%s" % [island.name, island.get("rarity", "普通"), island.tiles.size(), game.island_pos.distance_to(island.pos), "可交易商店岛" if island.get("shop", false) else game.WorldLayout.BIOMES[int(island.biome)]]}
+				return {"key": "island:%s:%s" % [island.world_key, island.world_index], "text": "%s · %s\n%d 格 · 距离 %.0f\n%s" % [island.name, island.get("rarity", "普通"), island.tiles.size(), game.island_pos.distance_to(island.pos), game.WorldLayout.BIOMES[int(island.biome)]]}
 	if not game._radar_visible(world): return {}
 	var weather: Dictionary = {}
 	var priority := -1

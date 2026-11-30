@@ -53,7 +53,7 @@ func _run() -> void:
 	var index: int = dev.plot_at(land)
 	check(game.plots[index].state == 1 and game.plots[index].crop_type == game.CROP_TOMATO and game.tomato_seeds == 2, "Context planting applies the selected crop to the anchored farm")
 	_click(game, MOUSE_BUTTON_RIGHT, land)
-	check(menu.buttons.harvest.disabled and menu.buttons.restore.disabled, "Growing crop cannot be harvested or erased by restoration")
+	check(menu.buttons.harvest.disabled and not menu.buttons.restore.disabled, "Growing crop can be cleared before harvest")
 	game.plots[index].state = 2
 	game.plots[index].progress = 1.0
 	menu.update()
@@ -72,7 +72,7 @@ func _run() -> void:
 	menu.buttons.power.pressed.emit()
 	check(dev.tile_at(engine).facility == "power" and game.coins == coins_before - 40, "Building from the menu consumes the advertised resources")
 	_click(game, MOUSE_BUTTON_RIGHT, engine)
-	check(menu.buttons.keys() == ["upgrade", "repair", "move", "reinforce"], "Facilities expose upgrade, repair, relocation and ground reinforcement")
+	check(menu.buttons.keys() == ["upgrade", "repair", "move", "reinforce", "recycle"], "Facilities expose upgrade, repair, relocation and ground reinforcement")
 	check(menu.buttons.repair.disabled, "Undamaged facility cannot be repaired")
 	var quote: Dictionary = dev.upgrade_cost(engine)
 	coins_before = game.coins
@@ -153,7 +153,7 @@ func _run() -> void:
 	# Follow the selected tile at different camera scales, including viewport edges.
 	for zoom in [0.55, 1.15]:
 		game.camera_zoom = zoom
-		game.camera_world = game.island_pos + Vector2(engine) * Tiles.CELL_SIZE - (Vector2(1120, 615) - game.VIEW_CENTER) / zoom
+		game.camera_world = game.island_pos + Vector2(engine) * Tiles.CELL_SIZE - (Vector2(1120, 615) - game._camera_screen_center()) / zoom
 		_click(game, MOUSE_BUTTON_RIGHT, engine)
 		await process_frame
 		menu.update()

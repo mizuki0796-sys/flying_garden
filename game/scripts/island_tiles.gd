@@ -24,7 +24,29 @@ static func initial_tiles() -> Array:
 				facility = "water"
 			var cell := Vector2i(x - 2, y - 2)
 			tiles.append({"cell": cell, "kind": terrain[y][x], "facility": facility, "level": 1, "hp": 100.0, "depleted": false})
+			if facility == "water": tiles.back().core = true
 	return tiles
+
+
+static func core_cell(tiles: Array) -> Vector2i:
+	for tile in tiles:
+		if tile.get("core", false): return tile.cell
+	return Vector2i.MAX
+
+
+static func connected_cells(occupied: Dictionary, start: Vector2i) -> Dictionary:
+	var seen := {}
+	if not occupied.has(start): return seen
+	var pending := [start]
+	seen[start] = true
+	while not pending.is_empty():
+		var cell: Vector2i = pending.pop_back()
+		for direction in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var neighbor: Vector2i = cell + direction
+			if occupied.has(neighbor) and not seen.has(neighbor):
+				seen[neighbor] = true
+				pending.append(neighbor)
+	return seen
 
 
 static func wild_tiles(biome: int, variant: int, size_class := 0) -> Array:
@@ -42,7 +64,7 @@ static func wild_tiles(biome: int, variant: int, size_class := 0) -> Array:
 		for y in range(-radius, radius + 1):
 			for x in range(-radius, radius + 1):
 				# Uneven corners keep large islands readable instead of making rectangles.
-				if abs(x) + abs(y) <= radius + 1 and posmod(x * 7 + y * 11 + variant, 9) != 0:
+				if abs(x) + abs(y) <= radius + 1 and posmod(x * 7 + y * 10 + variant, 9) != 0:
 					cells.append(Vector2i(x, y))
 	for cell in cells:
 		var kind := "grass"
@@ -61,6 +83,7 @@ static func wild_tiles(biome: int, variant: int, size_class := 0) -> Array:
 
 
 static func bounds(tiles: Array) -> Rect2:
+	if tiles.is_empty(): return Rect2()
 	var result := cell_rect(Vector2.ZERO, tiles[0].cell)
 	for tile in tiles:
 		result = result.merge(cell_rect(Vector2.ZERO, tile.cell))
@@ -185,6 +208,10 @@ static func draw_shadow(canvas, origin: Vector2, tiles: Array) -> void:
 		canvas.draw_colored_polygon(points, Color(0.16, 0.27, 0.30, 0.021))
 
 
+static func tree_wind_bend(time: float, phase: float, strength: float) -> float:
+	# Wind changes amplitude only, so elapsed play time cannot amplify a weather transition.
+	return -strength * (0.55 + sin(time * 1.92 + phase) * 0.45 + sin(time * 5.3 + phase * 1.7) * 0.20)
+
 static func wind_bend(time: float, phase: float, strength: float) -> float:
 	return -strength * (0.55 + sin(time * (1.8 + strength) + phase) * 0.45 + sin(time * 5.3 + phase * 1.7) * 0.20)
 
@@ -214,18 +241,38 @@ static func _tile_painter_order(a: Dictionary, b: Dictionary) -> bool:
 	return a_cell.y < b_cell.y
 
 
+static func decor_painter_order(a: Dictionary, b: Dictionary) -> bool:
+	# Buildings are drawn with their base 20 px below the cell center.
+	var ay: float = a.cell.y * CELL_SIZE.y + (20.0 if a.facility not in ["", "harbor"] else 0.0)
+	var by: float = b.cell.y * CELL_SIZE.y + (20.0 if b.facility not in ["", "harbor"] else 0.0)
+	return a.cell.x < b.cell.x if ay == by else ay < by
+
+
 static func _draw_textured_ground(canvas, center: Vector2, tiles: Array, size: Vector2, textures: Dictionary) -> void:
-	var ordered := tiles.duplicate()
-	ordered.sort_custom(_tile_painter_order)
 	var occupied: Dictionary = {}
 	for tile in tiles:
 		occupied[tile.cell] = tile
+	for row in ground_rows(tiles).values():
+		draw_ground_row(canvas, center, row, occupied, size, textures)
+
+
+static func ground_rows(tiles: Array) -> Dictionary:
+	var rows := {}
+	var ordered := tiles.duplicate()
+	ordered.sort_custom(_tile_painter_order)
+	for tile in ordered:
+		if not rows.has(tile.cell.y): rows[tile.cell.y] = []
+		rows[tile.cell.y].append(tile)
+	return rows
+
+
+static func draw_ground_row(canvas, center: Vector2, row: Array, occupied: Dictionary, size: Vector2, textures: Dictionary) -> void:
 	# Continuous backing, then original artwork, then shared-border occlusion.
 	# All exterior teeth and soil/rock strata come from the source PNGs.
-	for tile in ordered:
+	for tile in row:
 		var rect := cell_rect(center, tile.cell, size)
 		canvas.draw_texture_rect_region(textures["grass"], rect, PixelTerrain.FOOTPRINTS.grass)
-	for tile in ordered:
+	for tile in row:
 		var rect := cell_rect(center, tile.cell, size)
 		var exposed := {
 			"up": not occupied.has(tile.cell + Vector2i.UP),
@@ -236,12 +283,15 @@ static func _draw_textured_ground(canvas, center: Vector2, tiles: Array, size: V
 		PixelTerrain.draw_original(canvas, rect, str(tile.kind), exposed)
 	var join_width := 10.0 * size.x / CELL_SIZE.x
 	for vertical in [true, false]:
-		for tile in ordered:
-			var direction := Vector2i.RIGHT if vertical else Vector2i.DOWN
+		for tile in row:
+			# The lower row owns the horizontal join so its ground cannot cover it.
+			var direction := Vector2i.RIGHT if vertical else Vector2i.UP
 			if not occupied.has(tile.cell + direction):
 				continue
 			var neighbor: Dictionary = occupied[tile.cell + direction]
-			var rect := cell_rect(center, tile.cell, size)
+			var first: Dictionary = tile if vertical else neighbor
+			var second: Dictionary = neighbor if vertical else tile
+			var rect := cell_rect(center, first.cell, size)
 			var join := Rect2(Vector2(rect.end.x - join_width * 0.5, rect.position.y), Vector2(join_width, size.y)) if vertical else Rect2(Vector2(rect.position.x, rect.end.y - join_width * 0.5), Vector2(size.x, join_width))
 			# Don't cover the original perimeter bevel where a join meets open sky.
 			var before := Vector2i.UP if vertical else Vector2i.LEFT
@@ -252,10 +302,10 @@ static func _draw_textured_ground(canvas, center: Vector2, tiles: Array, size: V
 				join.size -= Vector2(0, inset) if vertical else Vector2(inset, 0)
 			if not occupied.has(tile.cell + after) and not occupied.has(neighbor.cell + after):
 				join.size -= Vector2(0, inset) if vertical else Vector2(inset, 0)
-			PixelTerrain.draw_join(canvas, join, str(tile.kind), str(neighbor.kind), vertical)
+			PixelTerrain.draw_join(canvas, join, str(first.kind), str(second.kind), vertical)
 			if vertical and not occupied.has(tile.cell + Vector2i.DOWN) and not occupied.has(neighbor.cell + Vector2i.DOWN):
 				PixelTerrain.draw_cliff_join(canvas, rect, str(tile.kind), str(neighbor.kind))
-	for tile in ordered:
+	for tile in row:
 		if bool(tile.get("depleted", false)):
 			var rect := cell_rect(center, tile.cell, size)
 			for mark in range(3):
@@ -310,7 +360,7 @@ static func draw_decor(canvas: Node2D, center: Vector2, tiles: Array, size: Vect
 				var root_fraction := 374.0 / float(PixelTerrain.TREE_REGION.size.x)
 				var destination := Rect2(root - Vector2(tree_width * root_fraction, tree_height), Vector2(tree_width, tree_height))
 				var phase := float(tile.cell.x) * 1.7 + float(tile.cell.y) * 2.3 + center.x * 0.003
-				var bend := wind_bend(time, phase, wind) * tree_height * 0.23
+				var bend := tree_wind_bend(time, phase, wind) * tree_height * 0.23
 				var alpha := tree_hover_alpha(destination, root.y, bend, pointer)
 				draw_wind_sprite(canvas, tree_texture, destination, Rect2(Vector2.ZERO, tree_texture.get_size()), root.y, bend, Color(1, 1, 1, alpha))
 			else:

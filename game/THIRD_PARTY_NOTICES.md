@@ -1,5 +1,10 @@
 # 资源说明
 
+Windows 离线聊天包随附 Qwen2.5-1.5B-Instruct 的 Q4_K_M 权重（Apache-2.0）、llama.cpp b12535（MIT）、LLVM OpenMP、Microsoft Visual C++ x64 运行库和 Godot 4.7.2。许可文本见包内 licenses 目录。Microsoft 运行库版权归 Microsoft Corporation 所有。模型在玩家本机通过 CPU 生成答复。
+
+- [Qwen 官方权重](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
+- [llama.cpp Windows CPU 发行版](https://github.com/ggml-org/llama.cpp/releases/tag/b12535)
+
 ## `assets/ui/lucide/`（2026-10-28）
 
 - 来自 [lucide-icons/lucide](https://github.com/lucide-icons/lucide)：`icons/layout-grid.svg`、`icons/pickaxe.svg`、`icons/save.svg`。分别用于岛屿布局、采集与存档。

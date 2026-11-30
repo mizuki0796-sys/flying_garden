@@ -56,7 +56,8 @@ func run() -> void:
 	ship.manual_move(0.05, Vector2.LEFT)
 	check(ship.state != "docked", "High-speed approach cannot snap into berth")
 	var blocked: Dictionary = game.island_tiles[0].duplicate()
-	blocked.facility = ""
+	blocked.facility = "water"
+	blocked.core = true
 	blocked.cell = Vector2i.RIGHT
 	game.island_tiles.append(blocked)
 	game._refresh_island_shape()

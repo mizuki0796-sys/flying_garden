@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[sub_resource type="Shader" id="Shader_palette"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec3 original = COLOR.rgb;
+	float light = dot(original, vec3(0.299, 0.587, 0.114));
+	vec3 neutral = mix(vec3(0.23, 0.28, 0.28), vec3(0.93, 0.92, 0.87), light);
+	vec3 warm = neutral + (original - light) * 0.38;
+	vec3 sage = mix(vec3(0.26, 0.35, 0.29), vec3(0.70, 0.78, 0.60), light);
+	float foliage = smoothstep(0.03, 0.13, original.g - max(original.r, original.b));
+	COLOR.rgb = mix(warm, sage, foliage);
+}
+"
+
+[resource]
+shader = SubResource("Shader_palette")

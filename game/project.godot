@@ -10,11 +10,14 @@ config_version=5
 
 [application]
 
-config/name="flying_garden"
+config/name="空中旅人"
 run/main_scene="res://main.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/flying_garden"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.529, 0.745, 0.831, 1)
 boot_splash/show_image=false
+config/custom_user_dir_name.linux="godot/app_userdata/flying_garden"
 
 [display]
 

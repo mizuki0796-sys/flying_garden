@@ -41,17 +41,37 @@ func refund(cell: Vector2i) -> Dictionary:
 		if amount > 0: result[key] = amount
 	return result
 
+func recycle_reason(cell: Vector2i) -> String:
+	var dev = game.development
+	var tile: Dictionary = dev.tile_at(cell)
+	if tile.is_empty(): return "请选择地块"
+	if tile.get("core", false): return "核心储能站不能回收"
+	if int(dev.tech.recycling) == 0: return "需地块回收科技"
+	if int(dev.tech.terraform) == 0: return "需岛屿剪裁"
+	if game.hook_state != game.HOOK_READY: return "等待抓钩收回"
+	if tile.facility == "" and not dev.can_trim(cell): return "须保留地块连通性"
+	return ""
+
 func recycle(cell: Vector2i) -> bool:
 	var dev = game.development
-	if int(dev.tech.recycling) == 0 or game.hook_state != game.HOOK_READY or not dev.can_trim(cell):
-		dev.message("回收需对应科技，并保留核心、设施和地块连通性")
-		return false
-	var returns := refund(cell)
+	var reason := recycle_reason(cell)
+	if reason != "": dev.message(reason); return false
+	var tile: Dictionary = dev.tile_at(cell)
 	if not dev.pay(Rules.TRIM_COST): return false
-	dev.destroy_tile(cell)
-	for key in returns: dev.add_stock(key, returns[key])
-	dev.sync()
-	dev.message("地块已回收：" + Rules.cost_text(returns))
+	if tile.facility != "":
+		tile.facility = ""
+		tile.level = 1
+		tile.kind = "grass"
+		tile.depleted = true
+		tile.erase("farm_crop")
+		tile.erase("farm_enabled")
+		dev.sync()
+		dev.message("建筑已回收，地块恢复为平地")
+	else:
+		var returns := refund(cell)
+		dev.destroy_tile(cell)
+		for key in returns: dev.add_stock(key, returns[key])
+		dev.message("地块已回收：" + Rules.cost_text(returns))
 	return true
 
 func tree_health(tile: Dictionary) -> float:

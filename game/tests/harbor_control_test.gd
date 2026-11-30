@@ -49,7 +49,7 @@ func run() -> void:
 	check(dev.build(Vector2i(2, 0), "harbor"), "First port")
 	check(dev.build(Vector2i(0, -2), "harbor"), "Second port unrestricted")
 	var menu = dev.tile_menu
-	check(menu.actions_for(Vector2i(2, 0)) == ["ship_repair", "ship_build"], "Exactly two harbor actions")
+	check(menu.actions_for(Vector2i(2, 0)) == ["ship_repair", "ship_build", "repair", "recycle"], "Harbor includes repair of the port itself")
 	menu.open_at(Vector2i(0, -2))
 	check(menu.activate("ship_build"), "Construct through actual menu")
 	var ship = game.explorer
@@ -146,7 +146,7 @@ func run() -> void:
 	click.button_index = MOUSE_BUTTON_RIGHT
 	click.position = game._world_to_screen(game.island_pos + Vector2(160, 0))
 	game._unhandled_input(click)
-	check(menu.is_open() and menu.buttons.size() == 2, "Right click opens two-option port popup")
+	check(menu.is_open() and menu.buttons.has("repair") and menu.buttons.has("recycle"), "Right click opens port popup including self repair")
 	await capture("02-port-menu")
 	menu.close()
 	game._toggle_ship_view()

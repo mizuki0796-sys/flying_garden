@@ -9,6 +9,8 @@ const ICONS := {"gather": "build", "farm": "rice", "tree": "wood", "power": "ene
 const SHORT_NAMES := {"coins": "金", "wood": "木", "stone": "石", "ore": "矿", "magma": "岩浆", "food": "粮", "rice_seeds": "稻种", "tomato_seeds": "番茄种"}
 var game
 var panel: PanelContainer
+var default_frame: StyleBox
+var walnut_frame := StyleBoxTexture.new()
 var scroll: ScrollContainer
 var content: VBoxContainer
 var cell := NONE
@@ -21,8 +23,14 @@ func _init(owner_node) -> void:
 
 func create_ui(root: Control) -> void:
 	panel = game._make_panel(Vector2.ZERO, Vector2(292, 0), Color("#fff5dc"))
+	default_frame = panel.get_theme_stylebox("panel")
+	walnut_frame.texture = preload("res://assets/ui/core_walnut_panel.png")
+	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+		var margin := 24 if side in [SIDE_TOP, SIDE_BOTTOM] else 12
+		walnut_frame.set_texture_margin(side, margin)
+		walnut_frame.set_content_margin(side, margin - 4)
 	panel.name = "TileActionMenu"
-	panel.z_index = 4
+	panel.z_index = 8
 	root.add_child(panel)
 	content = VBoxContainer.new()
 	content.add_theme_constant_override("separation", 4)
@@ -67,10 +75,10 @@ func actions_for(target: Vector2i) -> Array:
 	var dev = game.development
 	var tile: Dictionary = dev.tile_at(target)
 	if tile.is_empty(): return []
-	if str(tile.facility) == "farm_hut": return ["farm_crop", "farm_toggle", "upgrade", "repair", "move", "reinforce"]
-	if str(tile.facility) == "harbor": return ["ship_repair", "ship_build"]
-	if str(tile.facility) == "energy": return ["fuel_source", "repair", "move", "reinforce"]
-	if str(tile.facility) != "": return ["upgrade", "repair", "move", "reinforce"]
+	if str(tile.facility) == "farm_hut": return ["farm_crop", "farm_toggle", "upgrade", "repair", "move", "reinforce", "recycle"]
+	if str(tile.facility) == "harbor": return ["ship_repair", "ship_build", "repair", "recycle"]
+	if str(tile.facility) == "energy": return ["fuel_source", "repair", "move", "reinforce", "recycle"]
+	if str(tile.facility) != "": return ["upgrade", "repair", "move", "reinforce", "recycle"]
 	var actions: Array = []
 	if tile.kind == "farm":
 		var index: int = dev.plot_at(target)
@@ -143,14 +151,13 @@ func quote(target: Vector2i, key: String) -> Dictionary:
 		elif game.hook_state != game.HOOK_READY: reason = "等待抓钩收回"
 	elif key in ["trim", "confirm_trim", "recycle", "confirm_recycle"]:
 		cost = Rules.TRIM_COST
-		if key in ["recycle", "confirm_recycle"] and int(dev.tech.recycling) == 0: reason = "需地块回收科技"
+		if key in ["recycle", "confirm_recycle"]: reason = game.land.recycle_reason(target)
 		elif int(dev.tech.terraform) == 0: reason = "需岛屿剪裁"
 		elif game.hook_state != game.HOOK_READY: reason = "等待抓钩收回"
 		elif not dev.can_trim(target): reason = "须保留核心、设施和连通性"
 	elif key == "restore":
 		cost = Rules.RESTORE_FARM_COST
 		if tile.kind != "farm" or facility != "": reason = "请选择农田"
-		elif index >= 0 and int(game.plots[index].state) != 0: reason = "请先收获作物"
 	elif key in ["plant_rice", "plant_tomato", "harvest"]:
 		if index < 0 or facility != "": reason = "请选择农田"
 		elif key == "harvest":
@@ -171,9 +178,13 @@ func _button_text(key: String, state: Dictionary) -> String:
 	var tile: Dictionary = game.development.tile_at(cell)
 	if key == "farm_crop": return "管理作物：%s · 点击切换" % game._crop_name(int(tile.get("farm_crop", 0)))
 	if key == "farm_toggle": return "暂停自动管理" if bool(tile.get("farm_enabled", true)) else "启动自动管理"
+	if key in ["recycle", "confirm_recycle"] and tile.facility != "":
+		return ("确认回收建筑" if key == "confirm_recycle" else "回收建筑为平地") + " · " + (str(state.reason) if state.reason != "" else _cost_text(state.cost))
+	if key == "restore" and state.reason == "": return "整平为土地 · " + _cost_text(state.cost) + "\n现有作物将被清除"
 	if key in ["recycle", "confirm_recycle"] and state.reason == "": return LABELS[key] + " · " + _cost_text(state.cost) + "\n返还 " + _cost_text(game.land.refund(cell))
 	if key == "fuel_source": return "选择能源来源 · R"
 	var title: String = "建造自动化管理小屋" if key == "farm_hut" else LABELS[key]
+	if key == "repair" and tile.get("facility", "") == "harbor": title = "修缮港口"
 	if state.reason != "": title += " · " + str(state.reason)
 	var detail := _cost_text(state.cost)
 	if detail == "": detail = {"gather": "采集这格资源", "harvest": "收获这格成熟作物", "trim": "抛弃前需再次确认", "confirm_trim": "地形和作物不返还", "cancel": "保留地块"}.get(key, "")
@@ -186,8 +197,11 @@ func render() -> void:
 	buttons.clear()
 	var tile: Dictionary = game.development.tile_at(cell)
 	if tile.is_empty(): close(); return
+	var is_core: bool = bool(tile.get("core", false)) and tile.facility == "water"
+	panel.add_theme_stylebox_override("panel", walnut_frame if is_core else default_frame)
 	var header := Label.new()
 	header.text = "%s  ·  %d,%d" % [Rules.FACILITY_NAMES.get(str(tile.facility), Rules.TERRAIN_NAMES[tile.kind]), cell.x, cell.y]
+	if tile.get("core", false): header.text += " · 核心"
 	if str(tile.facility) == "farm_hut": header.text += "\nLv.%d · 管理半径 %d 格" % [int(tile.get("level", 1)), game.development.farm_radius(tile)]
 	elif str(tile.kind) == "farm": header.text += "\n林木减灾 %d%% · %s" % [roundi(game.development.forest_protection(cell) * 100), "小屋管理中" if not game.development.farm_manager(cell).is_empty() else "手动管理"]
 	header.add_theme_font_size_override("font_size", 16)
@@ -198,7 +212,7 @@ func render() -> void:
 		header.hide()
 		FarmHutUI.render(self, tile)
 	else:
-		header.text += "\n加固 %d/15 · 耐久 %d/%d" % [tile.get("reinforcement", 0), tile.hp, Rules.tile_max_hp(tile)]
+		header.text += "\n加固 %d/15 · 耐久 %d/%d" % [tile.get("reinforcement", 0), ceili(tile.hp), Rules.tile_max_hp(tile)]
 		if tile.kind == "tree": header.text += "\n成长 %d%% · 生命 %d/%d" % [float(tile.get("tree_progress", 1.0)) * 100, tile.get("tree_hp", 100), Rules.tree_max_hp(tile)]
 	var keys: Array = ["confirm_recycle", "cancel"] if confirm_recycle else (["confirm_trim", "cancel"] if confirm_trim else actions_for(cell))
 	for key in keys:

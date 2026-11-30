@@ -33,7 +33,7 @@ static func render(menu, tile: Dictionary) -> void:
 			managed += 1
 			if int(plot.state) == 2: mature += 1
 	var summary := Label.new()
-	summary.text = "管辖 %d 块农田　·　待收获 %d 块\n%s种子 %d 份　·　地块耐久 %d / %d" % [managed, mature, game._crop_name(int(tile.get("farm_crop", 0))), game.seed_stock(int(tile.get("farm_crop", 0))), tile.hp, dev.Rules.tile_max_hp(tile)]
+	summary.text = "管辖 %d 块农田　·　待收获 %d 块\n%s种子 %d 份　·　地块耐久 %d / %d" % [managed, mature, game._crop_name(int(tile.get("farm_crop", 0))), game.seed_stock(int(tile.get("farm_crop", 0))), ceili(tile.hp), dev.Rules.tile_max_hp(tile)]
 	summary.add_theme_color_override("font_color", Color("#627559"))
 	summary.add_theme_font_size_override("font_size", 13)
 	menu.content.add_child(summary)
