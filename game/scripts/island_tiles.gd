@@ -99,6 +99,14 @@ static func mass(tiles: Array) -> float:
 	return total
 
 
+static func has_mineral_deposit(tile: Dictionary) -> bool:
+	return tile.kind in ["rock", "gold", "lava"] and not tile.get("depleted", false)
+
+
+static func is_depleted_ground(tile: Dictionary) -> bool:
+	return tile.get("depleted", false) and tile.kind == "grass" and tile.get("facility", "") == ""
+
+
 static func cell_rect(center: Vector2, cell: Vector2i, size: Vector2 = CELL_SIZE) -> Rect2:
 	return Rect2(center + Vector2(cell) * size - size * 0.5, size)
 

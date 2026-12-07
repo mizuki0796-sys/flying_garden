@@ -1,5 +1,6 @@
 extends Control
 
+const Tiles = preload("res://scripts/island_tiles.gd")
 const HOVER_DELAY := 0.55
 const MAP_ZOOM_MIN := 0.06
 const MAP_ZOOM_MAX := 0.8
@@ -104,19 +105,35 @@ func pan_map(direction: Vector2, delta: float) -> void:
 	game.queue_redraw()
 	game.map_ink.queue_redraw()
 
+static func mineral_status(island: Dictionary) -> String:
+	var mined := false
+	var remaining := 0
+	for tile in island.tiles:
+		if tile.get("depleted", false): mined = true
+		elif Tiles.has_mineral_deposit(tile): remaining += 1
+	if not mined and not island.get("surveyed", false): return ""
+	if remaining > 0: return "剩余 %d 格矿" % remaining
+	return "矿藏已采尽" if mined else "未发现矿藏"
+
 func hover_at(point: Vector2) -> Dictionary:
 	if not game.map_clip.get_global_rect().has_point(point): return {}
 	if game.explorer.built and game.explorer.radar_rect().grow(4).has_point(point):
 		return {"key": "ship", "text": "小飞船 · 点击管理\n" + game.explorer.status_text()}
 	var world: Vector2 = game._map_to_world(point)
-	if not game.development.tile_at(game.development.cell_at(world)).is_empty():
-		return {"key": "player", "text": "我的浮岛\n%d 格 · 质量 %.1f\n能源 %.0f / %.0f" % [game.island_tiles.size(), game.island_mass, game.energy, game.energy_capacity]}
+	var own_tile: Dictionary = game.development.tile_at(game.development.cell_at(world))
+	if not own_tile.is_empty():
+		var details := "我的浮岛\n%d 格 · 质量 %.1f\n能源 %.0f / %.0f" % [game.island_tiles.size(), game.island_mass, game.energy, game.energy_capacity]
+		if Tiles.is_depleted_ground(own_tile): details += "\n这格资源已耗尽"
+		return {"key": "player", "text": details}
 	for island in game.hazards:
 		if not island.active or not game._radar_visible(island.pos): continue
 		var origin: Vector2 = island.pos - game.IslandTiles.bounds(island.tiles).get_center()
 		for tile in island.tiles:
 			if game.IslandTiles.cell_rect(origin, tile.cell).grow(12).has_point(world):
-				return {"key": "island:%s:%s" % [island.world_key, island.world_index], "text": "%s · %s\n%d 格 · 距离 %.0f\n%s" % [island.name, island.get("rarity", "普通"), island.tiles.size(), game.island_pos.distance_to(island.pos), game.WorldLayout.BIOMES[int(island.biome)]]}
+				var details := "%s · %s\n%d 格土地 · 距离 %.0f\n%s" % [island.name, island.get("rarity", "普通"), island.tiles.size(), game.island_pos.distance_to(island.pos), game.WorldLayout.BIOMES[int(island.biome)]]
+				var status := mineral_status(island)
+				if not status.is_empty(): details += "\n" + status
+				return {"key": "island:%s:%s" % [island.world_key, island.world_index], "text": details}
 	if not game._radar_visible(world): return {}
 	var weather: Dictionary = {}
 	var priority := -1

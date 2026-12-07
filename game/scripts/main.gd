@@ -49,6 +49,7 @@ var harbor_visual = preload("res://scripts/harbor_visual.gd").new()
 const CoreRoom = preload("res://scripts/core_walnut.gd")
 var courier := preload("res://scripts/island_courier.gd").new()
 var sfx := preload("res://scripts/interaction_audio.gd").new()
+var nature_audio := preload("res://scripts/nature_audio.gd").new()
 var saves
 var sector_pool = preload("res://scripts/sector_pool.gd").new()
 var tile_index: Dictionary = {}
@@ -95,6 +96,7 @@ const PLOT_GROWING := Color("#74ad55")
 const PLOT_READY := Color("#f2ba43")
 
 var island_pos := Vector2(575.0, 350.0)
+var last_audio_island_pos := island_pos
 var world_origin := island_pos
 var island_velocity := Vector2.ZERO
 var wall
@@ -225,6 +227,7 @@ var selected_plot := -1
 
 func _ready() -> void:
 	add_child(sfx)
+	add_child(nature_audio)
 	get_window().title = ProjectSettings.get_setting("application/config/name")
 	island_mass = movement_settings.initial_mass
 	energy_capacity = movement_settings.base_energy_capacity
@@ -389,6 +392,7 @@ func _clamp_god_camera() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_island_audio(delta)
 	if (navigation_view != null and navigation_view.paused()) or not demo_started or (saves != null and saves.is_open()):
 		sfx.quiet_loops()
 		return
@@ -433,7 +437,6 @@ func _physics_process(delta: float) -> void:
 	_update_hook(delta)
 	_update_targets(delta)
 	_tick_hud(delta)
-	queue_redraw()
 
 
 func _audio_panel() -> StringName:
@@ -451,6 +454,21 @@ func _audio_panel() -> StringName:
 	if not inspected_island.is_empty(): return &"details"
 	if development.market_ui.chat_button.button_pressed: return &"chat"
 	return &""
+
+
+func _update_island_audio(delta: float) -> void:
+	var theme: AudioStream
+	if demo_started and sfx.playback_enabled:
+		var moved := island_pos != last_audio_island_pos
+		var weather := _weather_kind()
+		nature_audio.update_ambience(delta, weather, island_velocity.length() if moved else 0.0)
+		if weather not in ["storm", "snow", "cyclone"]:
+			if island_velocity.is_zero_approx():
+				if not moved: theme = sfx.IDLE_THEME
+			elif moved:
+				theme = sfx.FLIGHT_THEME
+	last_audio_island_pos = island_pos
+	sfx.update_music(delta, theme)
 
 
 func _process(delta: float) -> void:
@@ -957,6 +975,8 @@ func _update_zones(delta: float) -> void:
 		if lightning_next <= 0.0:
 			lightning_left = 0.18
 			lightning_next = weather_rng.randf_range(7.0, 14.0)
+			if demo_started and sfx.playback_enabled:
+				nature_audio.lightning_flash()
 
 func _update_weather_hazards(delta: float) -> void:
 	var kind := "clear" if current_weather < 0 else str(zones[current_weather].kind)
@@ -1783,6 +1803,8 @@ func _build_intro(root: Control) -> void:
 
 func end_game() -> void:
 	if game_over: return
+	sfx.reset_music()
+	nature_audio.reset()
 	sfx.quiet_loops()
 	game_over = true
 	demo_started = false
@@ -2375,6 +2397,8 @@ func _island_draw_order() -> Array[int]:
 # Draw calls sharing a depth keep their insertion order. This also keeps the
 # existing left-to-right and island-index tie breaks at coincident rows.
 func _draw_islands() -> void:
+	var shake_margin := screen_shake_strength if screen_shake_time > 0.0 else 0.0
+	var ground_view := Rect2(_screen_to_world(Vector2.ZERO), VIEW_SIZE / camera_zoom).grow((2.0 + shake_margin) / camera_zoom)
 	var layers := {}
 	var damaged_farm_markers := PackedVector2Array()
 	var flying := demo_started and courier.core != Vector2i.MAX and courier.passage > 0.0 and not courier.in_doorway()
@@ -2408,6 +2432,7 @@ func _draw_islands() -> void:
 			rows = IslandTiles.ground_rows(tiles)
 			for tile in tiles: occupied[tile.cell] = tile
 		for y in rows:
+			if optimized_rendering and not cache.row_visible(ground_view, origin, y): continue
 			var depth := _row_depth(origin, y)
 			if optimized_rendering:
 				_queue_depth(layers, depth, cache.draw_row.bind(self, origin, y))
@@ -2821,6 +2846,14 @@ func _draw_sky_map() -> void:
 	var font := ThemeDB.fallback_font
 	draw_string(font, MAP_RECT.position + Vector2(20, 30), "天空地图 · 已暂停 · 雷达 Lv.%d · 缩放 %d%%" % [int(development.tech.radar), roundi(map_scale / 0.16 * 100)], HORIZONTAL_ALIGNMENT_LEFT, -1.0, 17, Color.WHITE)
 	draw_string(font, Vector2(MAP_RECT.position.x + 20, MAP_RECT.end.y - 14), "WASD 平移 · 滚轮缩放 · 点击标记 · 悬停查看 · 右键清除 · M / Esc 返回", HORIZONTAL_ALIGNMENT_LEFT, -1.0, 13, Color("#d7edf1"))
+	var legend := MAP_RECT.end - Vector2(112, 25)
+	_draw_depleted_map_cell(self, Rect2(legend, Vector2(12, 12)))
+	draw_string(font, legend + Vector2(18, 11), "资源已耗尽", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#d7edf1"))
+
+
+func _draw_depleted_map_cell(canvas: CanvasItem, rect: Rect2) -> void:
+	canvas.draw_rect(rect, Color("#646655"))
+	canvas.draw_line(rect.position + rect.size * Vector2(0.2, 0.8), rect.position + rect.size * Vector2(0.8, 0.2), Color("#d1cead"), 1.0)
 
 
 func _draw_destination_bearing() -> void:
@@ -2857,19 +2890,27 @@ func _draw_sky_map_content() -> void:
 		if not bool(hazard.active) or not _radar_visible(hazard.pos):
 			continue
 		var map_position := _world_to_map(hazard.pos)
-		var center: Vector2 = IslandTiles.bounds(hazard.tiles).get_center() * map_scale
+		var bounds: Rect2 = IslandTiles.bounds(hazard.tiles)
+		var center: Vector2 = bounds.get_center() * map_scale
 		var color: Color = [Color("#72a776"), Color("#a0b1b5"), Color("#d8bd7d"), Color("#a6c583"), Color("#cf6849"), Color("#e6c558")][int(hazard.biome)]
 		for tile in hazard.tiles:
 			var rect := IslandTiles.cell_rect(map_position - center, tile.cell, IslandTiles.CELL_SIZE * map_scale)
-			map_ink.draw_rect(rect.grow(-0.4), color)
+			if IslandTiles.is_depleted_ground(tile): _draw_depleted_map_cell(map_ink, rect.grow(-0.4))
+			else: map_ink.draw_rect(rect.grow(-0.4), color)
 		if int(hazard.get("size_class", 0)) > 0:
 			var radius := 10.0 + 4.0 * int(hazard.get("size_class", 0))
 			map_ink.draw_circle(map_position, radius, Color.WHITE, false, 1.5)
+		var status: String = navigation_view.mineral_status(hazard)
+		if not status.is_empty():
+			var label_position := map_position + Vector2(-50, bounds.size.y * map_scale * 0.5 + 14)
+			map_ink.draw_string_outline(ThemeDB.fallback_font, label_position, status, HORIZONTAL_ALIGNMENT_CENTER, 100, 13, 3, Color("#233031"))
+			map_ink.draw_string(ThemeDB.fallback_font, label_position, status, HORIZONTAL_ALIGNMENT_CENTER, 100, 13, Color("#fff3d7"))
 	_draw_radar_fog()
 	var island_map_position := _world_to_map(island_pos)
 	for tile in island_tiles:
 		var rect := IslandTiles.cell_rect(island_map_position, tile.cell, IslandTiles.CELL_SIZE * map_scale)
-		map_ink.draw_rect(rect.grow(-0.4), Color("#acd98a"))
+		if IslandTiles.is_depleted_ground(tile): _draw_depleted_map_cell(map_ink, rect.grow(-0.4))
+		else: map_ink.draw_rect(rect.grow(-0.4), Color("#acd98a"))
 	map_ink.draw_circle(island_map_position, 7.0, Color("#335f68"))
 	map_ink.draw_circle(island_map_position, 7.0, Color.WHITE, false, 2.0)
 	if explorer.built:

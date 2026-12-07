@@ -61,6 +61,17 @@ class MeshCanvas extends RefCounted:
 		uvs = PackedVector2Array()
 		indices = PackedInt32Array()
 
+class GroundRun:
+	var texture: Texture2D
+	var texture_rid := RID()
+	var destinations: Array[Rect2] = []
+	var regions: Array[Rect2] = []
+	var colors := PackedColorArray()
+
+class GroundRow:
+	var runs: Array[GroundRun] = []
+	var bounds: Rect2
+
 var signature: Array = []
 var footprint: Array = []
 var texture_ids: Array = []
@@ -91,7 +102,7 @@ func prepare(origin: Vector2, tiles: Array, textures: Dictionary, tile_drawer: G
 			var recorder := MeshCanvas.new()
 			recorder.retain_rectangles = true
 			tile_drawer.draw_ground_row(recorder, origin, rows[y], occupied, tile_drawer.CELL_SIZE, textures)
-			ground[y] = recorder.rectangles
+			ground[y] = _make_ground_row(recorder.rectangles)
 		ground_origin = origin
 		signature = next_signature
 		texture_ids = next_textures
@@ -109,10 +120,42 @@ func draw_shadow(canvas: Node2D, origin: Vector2) -> void:
 	var transform := Transform2D(0.0, origin - shadow_origin)
 	for batch in shadow: canvas.draw_mesh(batch.mesh, batch.texture, transform, batch.color)
 
-func draw_row(canvas: Node2D, origin: Vector2, y: int) -> void:
-	for command in ground[y]:
-		var rect := Rect2(command.rect.position + (origin - ground_origin), command.rect.size)
-		if command.texture != null:
-			canvas.draw_texture_rect_region(command.texture, rect, command.region)
+func _make_ground_row(commands: Array) -> GroundRow:
+	var row := GroundRow.new()
+	var run: GroundRun
+	for command in commands:
+		var texture: Texture2D = command.texture
+		var rect: Rect2 = command.rect
+		row.bounds = rect if run == null else row.bounds.merge(rect)
+		if run == null or run.texture != texture:
+			run = GroundRun.new()
+			run.texture = texture
+			if texture != null: run.texture_rid = texture.get_rid()
+			row.runs.append(run)
+		run.destinations.append(rect)
+		if texture != null:
+			run.regions.append(command.region)
 		else:
-			canvas.draw_rect(rect, command.color)
+			run.colors.append(command.color)
+	return row
+
+func row_visible(visible_world: Rect2, origin: Vector2, y: int) -> bool:
+	var bounds: Rect2 = ground[y].bounds
+	bounds.position += origin - ground_origin
+	return visible_world.intersects(bounds, true)
+
+func draw_row(canvas: Node2D, origin: Vector2, y: int) -> void:
+	var row: GroundRow = ground[y]
+	var item := canvas.get_canvas_item()
+	var offset := origin - ground_origin
+	for run in row.runs:
+		if run.texture_rid.is_valid():
+			for index in run.destinations.size():
+				var original := run.destinations[index]
+				var destination := Rect2(original.position + offset, original.size)
+				RenderingServer.canvas_item_add_texture_rect_region(item, destination, run.texture_rid, run.regions[index], Color.WHITE, false, true)
+		else:
+			for index in run.destinations.size():
+				var original := run.destinations[index]
+				var destination := Rect2(original.position + offset, original.size)
+				RenderingServer.canvas_item_add_rect(item, destination, run.colors[index])

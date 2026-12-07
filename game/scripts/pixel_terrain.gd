@@ -77,6 +77,7 @@ static func draw_join(canvas, rect: Rect2, kind_a: String, kind_b: String, verti
 		return
 	var length := rect.size.y if vertical else rect.size.x
 	var step_size := length / (16.0 if vertical else 20.0)
+	var trailing_parts: Array[Rect2] = []
 	for index in range(int(round(length / step_size))):
 		var offset := step_size * index
 		# Only the narrow shared border changes; the rest of each original stays put.
@@ -84,7 +85,10 @@ static func draw_join(canvas, rect: Rect2, kind_a: String, kind_b: String, verti
 		var first := Rect2(rect.position + (Vector2(0, offset) if vertical else Vector2(offset, 0)), Vector2(rect.size.x * split, step_size) if vertical else Vector2(step_size, rect.size.y * split))
 		var second := Rect2(first.position + (Vector2(first.size.x, 0) if vertical else Vector2(0, first.size.y)), Vector2(rect.size.x - first.size.x, step_size) if vertical else Vector2(step_size, rect.size.y - first.size.y))
 		_draw_join_part(canvas, first, rect, a, vertical)
-		_draw_join_part(canvas, second, rect, b, vertical)
+		trailing_parts.append(second)
+	# The strips do not overlap. Submit each texture consecutively for batching.
+	for part in trailing_parts:
+		_draw_join_part(canvas, part, rect, b, vertical)
 
 
 static func _draw_join_part(canvas, part: Rect2, whole: Rect2, kind: String, vertical: bool) -> void:
