@@ -187,6 +187,7 @@ func run() -> void:
 	game.autopilot_active = true
 	check(game.saves.save_slot(1), "legacy active-navigation state can be saved for migration test")
 	check(game.saves.load_slot(1) and not game.autopilot_active and game.map_destination_set, "loading preserves marker but cancels old automatic route")
+	await check_mining_map()
 	old_us.sort()
 	cached_us.sort()
 	if old_us.size() > 4 and cached_us.size() > 4:
@@ -195,3 +196,62 @@ func run() -> void:
 	await process_frame
 	print("NAVIGATION: %d checks, %d failures" % [checks, failures])
 	quit(0 if failures == 0 else 1)
+
+func check_mining_map() -> void:
+	var island: Dictionary = game.hazards[0]
+	island.tiles = game.IslandTiles.wild_tiles(1, 1)
+	island.pos = game.island_pos + Vector2(660, 80)
+	island.active = true
+	island.biome = 1
+	island.name = "普通矿石岛"
+	island.size_class = 0
+	game.map_scale = 0.42
+	game.map_destination_set = false
+	var ship = game.explorer
+	game.development.tech.exploration = 1
+	ship.built = true
+	ship.charge = 500.0
+	ship.state = "mining"
+	ship.target = island
+	ship.position = Vector2(island.pos) - Vector2(121, 0)
+	var first_tile: Vector2 = ship.terrain_origin(island)
+	var hover_world: Vector2 = first_tile + game.IslandTiles.CELL_SIZE * Vector2(1.3, 1)
+	key(KEY_M)
+	var point: Vector2 = game._world_to_map(hover_world)
+	check(nav.mineral_status(island).is_empty(), "Unsurveyed untouched islands keep their original map information")
+	island.surveyed = true
+	check("剩余 4 格矿" in nav.hover_at(point).get("text", ""), "Surveyed island shows its real four deposits")
+	island.erase("surveyed")
+	key(KEY_M)
+	check(ship.mine_once(), "Mining consumes the first deposit")
+	key(KEY_M)
+	point = game._world_to_map(hover_world)
+	nav.poll_hover(point, 0)
+	nav.poll_hover(point, 0.6)
+	check("剩余 3 格矿" in nav.hover_label.text, "Reopened map shows mining before a survey")
+	game.notice_label.text = ""
+	var partial := await capture("09-map-partly-mined")
+	key(KEY_M)
+	for i in 3: check(ship.mine_once(), "Mine a remaining deposit")
+	check(game.saves.save_slot(2) and game.saves.load_slot(2), "Restore exhausted island from saved tile data")
+	key(KEY_M)
+	point = game._world_to_map(hover_world)
+	nav.poll_hover(point, 0)
+	nav.poll_hover(point, 0.6)
+	check("矿藏已采尽" in nav.hover_label.text and "4 格土地" in nav.hover_label.text, "All land remains on the map after the last mine and a reload")
+	game.notice_label.text = ""
+	var empty := await capture("10-map-mined-out")
+	if partial != null and empty != null:
+		var sample := Vector2i(game._world_to_map(first_tile + game.IslandTiles.CELL_SIZE * Vector2(0.85, -0.15)))
+		check(partial.get_pixelv(sample) != empty.get_pixelv(sample), "Mining changes the actual map color of the next tile")
+	key(KEY_M)
+	var cell := Vector2i(-2, -1)
+	check(game.development.gather(cell), "Gather a home island tile")
+	key(KEY_M)
+	point = game._world_to_map(game.island_pos + Vector2(cell) * game.IslandTiles.CELL_SIZE)
+	check("这格资源已耗尽" in nav.hover_at(point).get("text", ""), "Gathered home tile is marked")
+	key(KEY_M)
+	game.rice_stock = 1
+	check(game.development.build(cell, "farm"), "Turn depleted ground into farmland")
+	key(KEY_M)
+	check("这格资源已耗尽" not in nav.hover_at(point).get("text", ""), "Redeveloped land clears the empty-ground marker")

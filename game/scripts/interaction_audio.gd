@@ -1,6 +1,11 @@
 extends Node
 
 const AUDIO_DIR := "res://assets/audio/"
+const IDLE_THEME := preload("res://assets/audio/island_idle_theme.ogg")
+const FLIGHT_THEME := preload("res://assets/audio/island_flight_theme.ogg")
+const FLIGHT_MUSIC_DELAY := 10.0
+const IDLE_MUSIC_DELAY := 15.0
+const IDLE_REPEAT_DELAY := 10.0
 const MAX_VOICES := 8
 const COOLDOWN_MS := {&"denied": 280, &"bump": 280, &"impact": 160}
 const LOOP_VOLUME_DB := {&"engine_loop": -9.0, &"winch_loop": -7.0}
@@ -12,6 +17,10 @@ var last_played: Dictionary[StringName, int] = {}
 var loops: Dictionary[StringName, AudioStreamPlayer] = {}
 var loop_fades: Dictionary[StringName, Tween] = {}
 var loop_active: Dictionary[StringName, bool] = {}
+var music_player: AudioStreamPlayer
+var pending_theme: AudioStream
+var music_wait_left := 0.0
+var music_fade: Tween
 var panel: StringName = &""
 var action_since_panel_check := false
 
@@ -69,6 +78,37 @@ func set_loop(cue: StringName, active: bool) -> void:
 	loop_fades[cue] = fade
 	fade.tween_property(player, "volume_db", LOOP_VOLUME_DB[cue] if active else -60.0, 0.12)
 	if not active: fade.tween_callback(player.stop)
+
+func update_music(delta: float, theme: AudioStream) -> void:
+	if not playback_enabled: return
+	if pending_theme != theme:
+		reset_music()
+		pending_theme = theme
+		if theme != null:
+			music_wait_left = IDLE_MUSIC_DELAY if theme == IDLE_THEME else FLIGHT_MUSIC_DELAY
+	if music_wait_left <= 0.0: return
+	music_wait_left = maxf(0.0, music_wait_left - delta)
+	if not is_zero_approx(music_wait_left): return
+	music_wait_left = 0.0
+	if music_player == null:
+		music_player = _player()
+		music_player.finished.connect(_on_music_finished)
+	if music_fade != null: music_fade.kill()
+	music_player.stream = theme
+	music_player.volume_db = -6.0
+	music_player.play()
+
+func _on_music_finished() -> void:
+	if pending_theme == IDLE_THEME and music_player.stream == IDLE_THEME and music_wait_left == 0.0:
+		music_wait_left = IDLE_REPEAT_DELAY
+
+func reset_music() -> void:
+	if music_player != null and music_player.playing and (music_fade == null or not music_fade.is_running()):
+		music_fade = create_tween()
+		music_fade.tween_property(music_player, "volume_db", -60.0, 2.0)
+		music_fade.tween_callback(music_player.stop)
+	pending_theme = null
+	music_wait_left = 0.0
 
 func quiet_loops() -> void:
 	for cue in loops: set_loop(cue, false)

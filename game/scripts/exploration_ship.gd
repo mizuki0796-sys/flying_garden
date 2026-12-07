@@ -433,7 +433,7 @@ func deposits(terrain: Dictionary) -> Array:
 	if int(terrain.get("size_class", 0)) >= int(game.development.tech.exploration): return result
 	if not bool(terrain.get("active", false)) or bool(terrain.get("tethered", false)) or bool(terrain.get("home", false)): return result
 	for tile in terrain.get("tiles", []):
-		if tile.kind in ["rock", "gold", "lava"] and not bool(tile.get("depleted", false)):
+		if Tiles.has_mineral_deposit(tile):
 			result.append(tile)
 	return result
 

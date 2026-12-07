@@ -195,6 +195,8 @@ func save_slot(slot: int) -> bool:
 func load_slot(slot: int) -> bool:
 	var packet := read_packet(slot)
 	if packet.is_empty(): feedback = "存档为空、损坏或版本不兼容；当前游戏保持不变"; return false
+	game.sfx.reset_music()
+	game.nature_audio.reset()
 	game.sfx.quiet_loops()
 	game.development.close_menu()
 	game.development.tile_menu.close()
@@ -213,6 +215,7 @@ func load_slot(slot: int) -> bool:
 			elif terrain.active:
 				game.IslandPhysics.prune_wild_tiles(terrain)
 	for key in FIELDS: game.set(key, packet.state[key])
+	game.last_audio_island_pos = game.island_pos
 	var wall_data: Dictionary = packet.get("wall", {})
 	if game.wall is Ring: game.wall.dispose()
 	game.wall = Ring.new(game) if wall_data.has("geometry") else LegacyWall.new(game)
