@@ -1,0 +1,53 @@
+{
+  "game_integrated": false,
+  "layout": [
+    1,
+    3,
+    5,
+    2,
+    4,
+    6
+  ],
+  "scale": 0.333333333333333,
+  "seams_optimized": false,
+  "source_face": [
+    70,
+    74,
+    1263,
+    855
+  ],
+  "source_side": [
+    70,
+    929,
+    1263,
+    120
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "sha256": "e154b713dd6c89bd8b6823b53420d1a219dd7cd79aeb94c3258e19cf6801da9d"
+    },
+    {
+      "id": 3,
+      "sha256": "1865526ed49c57b61757f8f74b013166e36993c391d7d6a399b60e99718816f7"
+    },
+    {
+      "id": 5,
+      "sha256": "25d688eb57d49e6497090246c113b0bd24f708a2967b619f96a5446a1034d520"
+    },
+    {
+      "id": 2,
+      "sha256": "9329dfe743167b8e378e91297c2a129b2d0c3cb15522db48e2854f7b6fe7e850"
+    },
+    {
+      "id": 4,
+      "sha256": "3f9d24295bfa802a1abfaa4d26414eb77416296a6ae8671e597a90b698fee0ce"
+    },
+    {
+      "id": 6,
+      "sha256": "8bf8c2f7508fe0e2dc6a5c48e76710d568f6332e433e6d7208ded814b64286aa"
+    }
+  ],
+  "status": "alloy_rust_wall_preview_requested",
+  "sources_unchanged": true
+}

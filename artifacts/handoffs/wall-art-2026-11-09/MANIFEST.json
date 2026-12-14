@@ -1,0 +1,377 @@
+{
+  "date": "2026-11-09",
+  "status": "handoff_not_approved_for_game",
+  "wall_order": [
+    4,
+    1,
+    2,
+    5,
+    3
+  ],
+  "widths": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "hp_multipliers": [
+    3,
+    5,
+    7,
+    9,
+    11
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 1385,
+      "sha256": "acf1df9a81f9060a6c2525b8912cd4a3cb48677af6d061619c01d4e5aa24abdb"
+    },
+    {
+      "path": "artifacts/handoffs/build_wall_art_package.py",
+      "bytes": 4917,
+      "sha256": "0f4233196d23e6b3d52581aca2965ce763bfe9206bf5fcb2891ea987d603285f"
+    },
+    {
+      "path": "artifacts/wall-world-preview/continuity-candidate-a-before-after.png",
+      "bytes": 580935,
+      "sha256": "33bf1ba1fcf56fabb0ec66eaafe104290926f9cf3ceefadb0b982687c94a7990"
+    },
+    {
+      "path": "artifacts/wall-world-preview/continuity-candidate-a-prompt.txt",
+      "bytes": 2440,
+      "sha256": "18b8f64e1e77494eed503150c4f0798791df31e568202ba985bb1d2e3a887ff3"
+    },
+    {
+      "path": "artifacts/wall-world-preview/continuity-candidate-a-raw.png",
+      "bytes": 1886434,
+      "sha256": "e29a232b2bff280671a33a4fcdc4454738206dc2dd31ce72b8aeda26ffca48c6"
+    },
+    {
+      "path": "artifacts/wall-world-preview/continuity-candidate-a-verification.json",
+      "bytes": 401,
+      "sha256": "b7a9a66caded66ea7f355d0a1764a108e0130d43f434d969114492818dc87eec"
+    },
+    {
+      "path": "artifacts/wall-world-preview/continuity-candidate-a.png",
+      "bytes": 592156,
+      "sha256": "543a4791c64d09eff1781944cf1e417b9069cd6e4bd8a0903dbfe8711a4f173c"
+    },
+    {
+      "path": "artifacts/wall-world-preview/continuity_candidate.gd",
+      "bytes": 2313,
+      "sha256": "1b8b6dca52a19ccbd996723d386aac516a3546712d5a63ca7a3f9785c4f180c5"
+    },
+    {
+      "path": "artifacts/wall-world-preview/island-100-comparison.png",
+      "bytes": 357960,
+      "sha256": "c5617e5922b804fd398926fa9248a9f957a7dbda52cb636e6197ff1c0e6ee283"
+    },
+    {
+      "path": "artifacts/wall-world-preview/island_compare.gd",
+      "bytes": 4205,
+      "sha256": "90e2066796cac3769f4af60bd9eaceef1dde1fd1eb1b3fca88b255a0ccd56b43"
+    },
+    {
+      "path": "artifacts/wall-world-preview/local.png",
+      "bytes": 842819,
+      "sha256": "1555627bccfd3d40fbab93afcc93f8fffa28c21263018f82348c76f5d6190d5e"
+    },
+    {
+      "path": "artifacts/wall-world-preview/overall.png",
+      "bytes": 100739,
+      "sha256": "5934da74f0407c4244512773c61d46ada057f5d384d045a12a2cba5f110d6694"
+    },
+    {
+      "path": "artifacts/wall-world-preview/preview.fragment.html",
+      "bytes": 6684,
+      "sha256": "a36f95b8d14caec7577045522e285676887b7b9d6e3933fa4148259da681f26e"
+    },
+    {
+      "path": "artifacts/wall-world-preview/preview.html",
+      "bytes": 248333,
+      "sha256": "37190c36a3eee67f7114a97aa2b97978330861113f5c3ebdfa41dda8fabfc129"
+    },
+    {
+      "path": "artifacts/wall-world-preview/render.cjs",
+      "bytes": 4781,
+      "sha256": "f62c7e46b8159b3784c4f71a5f1d8ef445a12bb8a5e2c8a3537c9ab42519392b"
+    },
+    {
+      "path": "artifacts/wall-world-preview/verification.json",
+      "bytes": 1254,
+      "sha256": "a1037e1b44229174efa473812339371e83787f073ab9aeb4f3ecee1e450a6f2b"
+    },
+    {
+      "path": "artifacts/wall-world-preview/wood-mix-12-layout.json",
+      "bytes": 576,
+      "sha256": "63413a26bf030a568119950904f61fd1565a9453b744c7b3cdb9d38f9800a290"
+    },
+    {
+      "path": "artifacts/wall-world-preview/wood-mix-12.png",
+      "bytes": 1382635,
+      "sha256": "fc6ff62d4507cf4e586a30912964ec4cc81ff058b7302059f7a7ca7d9973499b"
+    },
+    {
+      "path": "artifacts/wall-world-preview/wood_mix_12.gd",
+      "bytes": 2930,
+      "sha256": "20d2c1f1bb0f44b17bc42ecc9b7a84f5df84785421d77982fe93d13039deeb7a"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_tile_style_reference/floating_grass_tile_pixel_master_v1.png",
+      "bytes": 1121394,
+      "sha256": "2764263855d61795c26a033b9ca94f8928067714d16956b49cf4e51b6e55ade6"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_tile_style_reference/README.md",
+      "bytes": 3178,
+      "sha256": "f03073b928d760d49f9448bee5c14f81dbcf413c7e88af0136c5814774ea0069"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/PROMPTS.md",
+      "bytes": 6083,
+      "sha256": "1eee3890238f5b78fdbb515641301db8c9e548ac154393383c80137942dcaced"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/PROMPTS_04_05.md",
+      "bytes": 4025,
+      "sha256": "f0f35525b8153a8c6e1e1f636a7e723d6fc740164729b32475ca375dc5475bbb"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/README.md",
+      "bytes": 596,
+      "sha256": "cbf8342a79a8fa05a4710b8223b1f252c4eeadd4ff305cd99b5213845da6bf62"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wall_04_log_concept_v1.png",
+      "bytes": 1158387,
+      "sha256": "2a925aadff033f18db792252bec06b64f395fedc0aea39b70a3e10914df7dd7f"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wall_05_reinforced_concrete_concept_v1.png",
+      "bytes": 1178566,
+      "sha256": "bebb88437d4f3da6de9f4c7e9e07cd19096f5d525bb5e2649e4c3525d8677a60"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wall_alloy_concept_v1.png",
+      "bytes": 1396655,
+      "sha256": "902c6125c36de8eefc99af7735b1544bb81cb553f608457bb7b456035f17c0f8"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wall_concrete_concept_v1.png",
+      "bytes": 1132537,
+      "sha256": "fa547ecb72cc303fdb489c654f3784595950615869c5eafec0bfcd9193edeb36"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wall_rubble_concept_v1.png",
+      "bytes": 1133005,
+      "sha256": "dab04c44bb8fbc75eee7bbfca2bbc33933a96430bfa20a6b707675aa1dd89176"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a1.png",
+      "bytes": 1152064,
+      "sha256": "08d66a88187516f20aafab0f95b1fa859da802825a5b7611a3a05a559c20bfcf"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a2.png",
+      "bytes": 1318475,
+      "sha256": "277b4bc3652bba7fe5002d63fb9cf823dd7a9c4cda5eac2a9ca3c2451e8ec1e8"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a3.png",
+      "bytes": 1228527,
+      "sha256": "390c391ce591b6e124348cd59b95b4f5d4d75eae9eb0291f085e922fe96b9256"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a4.png",
+      "bytes": 1278962,
+      "sha256": "d3bcc867d0e5fb0e89ff4b14dd172c550dc1596c36ab2cf74321313e7e666faf"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a5.png",
+      "bytes": 1340301,
+      "sha256": "2db966ac4dd2b1abbdbe9a0eb3a2eae19574c01277466dd7564b6249c4bbc9aa"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a6.png",
+      "bytes": 1335949,
+      "sha256": "00b1a413cbfe2339a5bf82763fa8c9c3094da65584b8c520f2bb16260e37f988"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/overview.png",
+      "bytes": 917290,
+      "sha256": "ddcd2b2988aa29a7ca3412660bf9e6f04c3fcde3c043b5877ddc8a44f1db3208"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/PROMPTS.md",
+      "bytes": 8999,
+      "sha256": "8f4a9f59a94f59bf66434ac873ff67bbe99db4b55feedc1233311ab50be3f85f"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/render-overview.cjs",
+      "bytes": 1914,
+      "sha256": "8e90f63642e640acb1324d09ee5a1ba02ded240ad1104ef647fcd1ff217d1a3a"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/verification.json",
+      "bytes": 1144,
+      "sha256": "7fe948c102d72943e7d28852a4dbaae155ad6e87cc506147a28db5e37179d936"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a1.png",
+      "bytes": 1242152,
+      "sha256": "862728d26c07411b697c8361fb5660cef168486bb673941c3d3635f37101e3cb"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a2.png",
+      "bytes": 1271015,
+      "sha256": "b2beb1ec6aa2ed1381c3a98d4a5f66e26775c7c3faea7ccf20d88ceed5f82178"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a3.png",
+      "bytes": 1285686,
+      "sha256": "24af820bb352bf1c6fc68bd51a353db2ca59915aae12deec856cbcaa734494e2"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a4.png",
+      "bytes": 1242588,
+      "sha256": "35e2b9633a0872dc06a07cbc7ee06b2b50d2d6d0e2447ad1af83899cb368fe8c"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a5.png",
+      "bytes": 1234991,
+      "sha256": "e1cc8ebecc977e9636fceb528e4d12e5cf7e597d91074da3b3337e116dc21771"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a6.png",
+      "bytes": 1225603,
+      "sha256": "d104512c55b1966b6a8d714763d6a8dfe8a79c2ea080fd6350b769b2a41585f9"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/overview.png",
+      "bytes": 961951,
+      "sha256": "47fba78071d66245208b4aca92bc76324fc087f7bd800badb9e04c40b1f6d8fd"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/PROMPTS.md",
+      "bytes": 12143,
+      "sha256": "c6434e6675c19abf39545d903718f79d01f9c587fbaa60cc01b716c07c9df188"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/render-overview.cjs",
+      "bytes": 1980,
+      "sha256": "de3029d6d826667e3d08f526227df96cfe8369e62c051701440d950e74967c0b"
+    },
+    {
+      "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/verification.json",
+      "bytes": 831,
+      "sha256": "a287228c7b70101d4a827e442ecb3da309dfacf16d6646ab4d5d82e7e2fb37ad"
+    },
+    {
+      "path": "docs/guides/complex_ui/BRIEF.md",
+      "bytes": 871,
+      "sha256": "29a950d157fe5fed3c8a8b4f71456e4c8054874526e7f1f15b79d782e9ef2834"
+    },
+    {
+      "path": "docs/guides/complex_ui/THICK_WALL_PREVIEW_BRIEF.md",
+      "bytes": 1174,
+      "sha256": "b93be0636d3db8a46dd1e4bf8a3119f12aaaa9b689364fd6ee5fa780ecd73be8"
+    },
+    {
+      "path": "docs/guides/complex_ui/WALL_ART_HANDOFF_2026-11-09.md",
+      "bytes": 9038,
+      "sha256": "7b6953d10bef53491569a7f6ee24902e6051ba2e67076c47ae524a8cf2e8d311"
+    },
+    {
+      "path": "docs/guides/complex_ui/WALL_CONTINUITY_CANDIDATE_BRIEF.md",
+      "bytes": 1703,
+      "sha256": "670caf8949cb095d29c7f7eb698c917dc9d433be949528f717ffa246fe3705d4"
+    },
+    {
+      "path": "docs/guides/complex_ui/WALL_TILE_CONCEPT_BRIEF.md",
+      "bytes": 3968,
+      "sha256": "0758992c4450908f8298471e6e77ffbf1095719eeba1b7df4d6a3c592464ce01"
+    },
+    {
+      "path": "docs/guides/complex_ui/WOOD_WALL_AGED_BRIEF.md",
+      "bytes": 1048,
+      "sha256": "e9f78e4303efb37615f5b8f20bd1e5af8a5fa07d09462c5ce78f6457a3ca60d2"
+    },
+    {
+      "path": "docs/guides/complex_ui/WOOD_WALL_MIX_BRIEF.md",
+      "bytes": 875,
+      "sha256": "26213856791cb7a9cfe4dcf3b66eee32638e72ed2fe52045bc65bbe5bebf8f13"
+    },
+    {
+      "path": "docs/guides/complex_ui/WOOD_WALL_VARIANTS_BRIEF.md",
+      "bytes": 1159,
+      "sha256": "8835b32808a1c15a8da28e2c3b1ec62c6b15e18b34af442aca5007d4e42f8feb"
+    },
+    {
+      "path": "docs/guides/COMPLEX_UI_ANIMATION_GUIDE.md",
+      "bytes": 11801,
+      "sha256": "2500644dfc4bddd80f26e13cb2d2f8d75a3cbdac7df458adb5a687ad437dbf45"
+    },
+    {
+      "path": "docs/guides/STYLE_GUIDE.md",
+      "bytes": 4110,
+      "sha256": "4e8233b18701584986e2e84cf8dcc008661fbb17b8c3cd366ae32b8bf616cba5"
+    },
+    {
+      "path": "game/assets/pixel_v2/terrain/farm_tile_concept_v1.png",
+      "bytes": 880040,
+      "sha256": "54c075444343be6c08d318c8f2cb6f60bf2ce9bba70b00833e812d03b418d058"
+    },
+    {
+      "path": "game/assets/pixel_v2/terrain/gold_tile_concept_v1.png",
+      "bytes": 1109766,
+      "sha256": "c8ca96156711db19c50b7c40a5d12aa3db7aa73891bef8a1b3621ac692c91852"
+    },
+    {
+      "path": "game/assets/pixel_v2/terrain/grass_tile_concept_v1.png",
+      "bytes": 815499,
+      "sha256": "47b61805d66d91b988604fa1768a2cdb4247acb2c42d5e54fa7ea7b0e44c0aaa"
+    },
+    {
+      "path": "game/assets/pixel_v2/terrain/lava_tile_concept_v1.png",
+      "bytes": 928948,
+      "sha256": "d732932a92b081860a2f828b3904e70bc1824612459a4c007477322e99cdd98b"
+    },
+    {
+      "path": "game/assets/pixel_v2/terrain/rock_tile_concept_v1.png",
+      "bytes": 1099646,
+      "sha256": "3bc502bac2f59797c35ddde70779b49dfbcdeb8bce2fe094d9b0bc9cc9aa0b43"
+    },
+    {
+      "path": "game/assets/pixel_v2/terrain/sand_tile_concept_v1.png",
+      "bytes": 978381,
+      "sha256": "0016d7c4abccd919f21ee5e11f921f4d82a9a568e5012afee7878ed928659c26"
+    },
+    {
+      "path": "game/assets/pixel_v2/terrain/tree_tile_concept_v2_large.png",
+      "bytes": 1185356,
+      "sha256": "752d9e0c72d113ad3a9fc82119387dbc15448e7810dcc3961a10083a61065762"
+    },
+    {
+      "path": "game/scripts/island_tiles.gd",
+      "bytes": 17899,
+      "sha256": "247a261eeb2e0365db6c0a2678ec5efa2bf07c12dabdaf7f926908782cd3cca7"
+    },
+    {
+      "path": "game/scripts/pixel_terrain.gd",
+      "bytes": 6660,
+      "sha256": "29898d0ed220637190be717a6e37e113cd483b44eb90efac34b5d89fdb4c081f"
+    },
+    {
+      "path": "game/scripts/terrain_mesh_cache.gd",
+      "bytes": 4908,
+      "sha256": "2a1ae54fcb0c7ba0e64902042730f9cf36fb6bc7a647a96b088367351cde1e4e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1602,
+      "sha256": "5b9d33173a54904825dbbb03f84d132bf985fecb9f30946f3e236fbf0cccda8f"
+    }
+  ]
+}

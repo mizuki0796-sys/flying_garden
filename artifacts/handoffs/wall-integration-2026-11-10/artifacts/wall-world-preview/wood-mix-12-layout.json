@@ -1,0 +1,74 @@
+{
+	"aged_flag": true,
+	"layout": [
+		[
+			[
+				false,
+				3
+			],
+			[
+				true,
+				1
+			],
+			[
+				false,
+				5
+			],
+			[
+				true,
+				4
+			]
+		],
+		[
+			[
+				true,
+				6
+			],
+			[
+				false,
+				2
+			],
+			[
+				true,
+				3
+			],
+			[
+				false,
+				1
+			]
+		],
+		[
+			[
+				false,
+				6
+			],
+			[
+				true,
+				5
+			],
+			[
+				false,
+				4
+			],
+			[
+				true,
+				2
+			]
+		]
+	],
+	"scale": 0.3,
+	"source_end": [
+		118,
+		912,
+		1170,
+		178
+	],
+	"source_top": [
+		118,
+		100,
+		1170,
+		812
+	],
+	"status": "preview_only_pending_user_approval",
+	"unique_images": 12
+}

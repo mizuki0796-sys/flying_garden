@@ -1,0 +1,27 @@
+{
+  "standalone_preview_project": true,
+  "tests": [
+    {
+      "script": "wood_join_v2.gd",
+      "result_marker": "WOOD_JOIN_V2_OK",
+      "png_matches_packaged_reference": true
+    },
+    {
+      "script": "stone_palette_preview.gd",
+      "result_marker": "STONE_PALETTE_OK",
+      "png_matches_packaged_reference": true
+    },
+    {
+      "script": "concrete_join_v2.gd",
+      "result_marker": "CONCRETE_JOIN_V2_OK",
+      "png_matches_packaged_reference": true
+    },
+    {
+      "script": "alloy_join.gd",
+      "result_marker": "ALLOY_JOIN_OK",
+      "png_matches_packaged_reference": true
+    }
+  ],
+  "package_unchanged": true,
+  "note": "Shader cache write warning only; all four rendered successfully. No game integration test."
+}

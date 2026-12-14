@@ -1,0 +1,31 @@
+{
+  "status": "candidate_pending_user_approval",
+  "unchanged_regions_exact_match": true,
+  "allowed_rectangles": [
+    [
+      912,
+      160,
+      1072,
+      800
+    ],
+    [
+      1296,
+      160,
+      1360,
+      800
+    ]
+  ],
+  "unchanged_material_ids": [
+    1,
+    2,
+    3
+  ],
+  "widths": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "game_integrated": false
+}

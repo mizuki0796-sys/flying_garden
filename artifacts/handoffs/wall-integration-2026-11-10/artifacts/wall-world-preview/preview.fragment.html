@@ -1,0 +1,115 @@
+<div id="wall-world-preview">
+  <div class="viz-row">
+    <button type="button" class="btn" data-view="overall" aria-pressed="false">整体 · 真实比例</button>
+    <button type="button" class="btn" data-view="local" aria-pressed="true">局部 · 15 格墙厚</button>
+  </div>
+  <div class="viz-row text-small" id="wall-caption" aria-live="polite">内侧 → 4 原木 → 1 碎石 → 2 混凝土 → 5 无缝水泥 → 3 合金 → 外侧</div>
+  <canvas role="img" aria-label="圆形世界围墙：内径两万格；从内到外编号四、一、二、五、三，厚度五、四、三、二、一格，单块血量为初级普通地块三、五、七、九、十一倍"></canvas>
+  <style>
+    #wall-world-preview { display: grid; gap: calc(var(--font-size-base, 14px) * .7); }
+    #wall-world-preview canvas { width: 100%; height: auto; display: block; }
+  </style>
+  <script>
+  (() => {
+    const root = document.getElementById('wall-world-preview');
+    const canvas = root.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const data = __TEXTURES__;
+    const order = [4, 1, 2, 5, 3];
+    const widths = [5, 4, 3, 2, 1];
+    const hp = [3, 5, 7, 9, 11];
+    const edges = [0];
+    widths.forEach(w => edges.push(edges[edges.length - 1] + w));
+    const names = ['原木', '碎石原石', '混凝土砌块', '无缝钢筋水泥', '铆钉合金'];
+    let view = 'local';
+    const images = [];
+    function material(x, y) {
+      const r = Math.hypot(x, y);
+      return r < 10000 || r >= 10000 + edges[5] ? -1 : edges.findIndex((edge, k) => k > 0 && r < 10000 + edge) - 1;
+    }
+    function color(token) {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(' + token + ')'; root.append(probe);
+      const result = getComputedStyle(probe).color; probe.remove(); return result;
+    }
+    function label(s, x, y, size = 24, align = 'left') {
+      ctx.font = '500 ' + size + 'px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = align; ctx.fillText(s, x, y);
+    }
+    function draw() {
+      canvas.width = 1600; canvas.height = 1040;
+      ctx.imageSmoothingEnabled = false;
+      const fg = color('--foreground'), bg = color('--background');
+      const green = color('--green');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1600, 1040);
+      ctx.fillStyle = fg;
+      if (view === 'overall') {
+        label('整体 / 等比例格坐标', 70, 65, 32);
+        label('内径 20,000 格 · 外径 20,030 格', 70, 108, 24);
+        const cx = 800, cy = 555, scale = .038, ri = 10000 * scale;
+        ctx.fillStyle = green; ctx.globalAlpha = .13;
+        ctx.beginPath(); ctx.arc(cx,cy,ri,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+        for (let k=4;k>=0;k--) {
+          ctx.strokeStyle=data[k].average;
+          ctx.lineWidth=widths[k]*scale;
+          ctx.beginPath(); ctx.arc(cx,cy,(10000+edges[k]+widths[k]/2)*scale,0,Math.PI*2);ctx.stroke();
+        }
+        ctx.strokeStyle=fg;ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.moveTo(cx-ri,cy);ctx.lineTo(cx+ri,cy);ctx.stroke();
+        for (const x of [cx-ri,cx+ri]) {ctx.beginPath();ctx.moveTo(x,cy-8);ctx.lineTo(x,cy+8);ctx.stroke();}
+        ctx.fillStyle=bg;ctx.fillRect(cx-160,cy-25,320,50);
+        ctx.fillStyle=fg;label('内径 20,000 格',cx,cy+9,28,'center');
+        label('世界内部（范围示意）',cx,cy-115,30,'center');
+        ctx.strokeStyle=fg;ctx.strokeRect(cx+ri-6,cy-12,16,24);
+        ctx.beginPath();ctx.moveTo(cx+ri+10,cy-12);ctx.lineTo(1255,440);ctx.stroke();
+        label('右侧局部取景',1260,423,22);
+        label('墙厚 15 格',1260,456,26);
+        label('此图墙厚约 0.57 像素',1260,489,20);
+        label('圆环闭合 · 未夸大墙厚',800,1005,24,'center');
+      } else {
+        label('局部 / 圆环右侧 · 从内到外',60,58,32);
+        label('总厚 15 格 · 单块血量基准：初级普通地块 = 1×',60,100,24);
+        const left=100,top=210,cell=56,cellH=44.8,cols=25,rows=9;
+        ctx.fillStyle=green;ctx.globalAlpha=.12;ctx.fillRect(left,top,5*cell,rows*cellH);ctx.globalAlpha=1;
+        for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+          const k=material(9995+x+.5,y-rows/2+.5);
+          if(k<0)continue;
+          ctx.drawImage(images[k],left+x*cell,top+y*cellH,cell,cellH);
+        }
+        ctx.fillStyle=fg;
+        label('内侧',left+2.5*cell,top-25,24,'center');
+        label('外侧',left+22.5*cell,top-25,24,'center');
+        for(let k=0;k<5;k++){
+          const x=left+(5+edges[k])*cell, w=widths[k]*cell;
+          label(String(order[k]),x+w/2,top-55,28,'center');
+          label(widths[k]+'格',x+w/2,top-24,22,'center');
+          ctx.strokeStyle=fg;ctx.lineWidth=1.5;
+          ctx.beginPath();ctx.moveTo(x,top+rows*cellH+14);ctx.lineTo(x+w,top+rows*cellH+14);ctx.stroke();
+          for(const bx of [x,x+w]) {ctx.beginPath();ctx.moveTo(bx,top+rows*cellH+7);ctx.lineTo(bx,top+rows*cellH+21);ctx.stroke();}
+        }
+        label('← 世界内部',left,top+rows*cellH+65,24);
+        label('总厚度 15 格',800,top+rows*cellH+65,28,'center');
+        label('世界外部 →',1500,top+rows*cellH+65,24,'right');
+        for(let k=0;k<5;k++) {
+          const x=215+k*285;
+          ctx.drawImage(images[k],x-90,755,180,144);
+          label(order[k]+' · '+names[k],x,940,24,'center');
+          label(widths[k]+' 格厚 · 单块血量 '+hp[k]+'×',x,980,24,'center');
+        }
+      }
+      // Keep the readable labels in HTML on narrow companion panes.
+      root.querySelector('#wall-caption').textContent = view === 'overall'
+        ? '内径 20000 格 · 外径 20030 格 · 墙厚 15 格（真实比例）'
+        : '内 → 4 原木（5格/3×）→ 1 碎石（4格/5×）→ 2 混凝土（3格/7×）→ 5 水泥（2格/9×）→ 3 合金（1格/11×）→ 外';
+    }
+    window.wallPreview = { material, widths, hp, edges, draw, setView(v) {
+      view=v;root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));draw();
+    }};
+    root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>window.wallPreview.setView(b.dataset.view)));
+    Promise.all(data.map((d,k)=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{images[k]=im;resolve();};im.onerror=reject;im.src=d.uri;})))
+      .then(()=>{draw();window.wallPreview.ready=true;});
+    new ResizeObserver(()=>{if(images.length===5&&images.every(Boolean))draw();}).observe(root);
+    new MutationObserver(()=>{if(images.length===5&&images.every(Boolean))draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+  })();
+  </script>
+</div>

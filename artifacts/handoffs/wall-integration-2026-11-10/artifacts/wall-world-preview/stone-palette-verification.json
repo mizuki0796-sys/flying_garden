@@ -1,0 +1,13 @@
+{
+	"changed_pixels": 788456,
+	"game_integrated": false,
+	"outside_stone_mask_changed": 0,
+	"palette_anchors": [
+		"#4b4455",
+		"#726c7c",
+		"#989498",
+		"#bcb5ac"
+	],
+	"source_images_modified": false,
+	"stone_color_count": 79
+}

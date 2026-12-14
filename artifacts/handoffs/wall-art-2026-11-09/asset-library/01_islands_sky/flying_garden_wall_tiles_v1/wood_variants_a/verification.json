@@ -1,0 +1,54 @@
+{
+  "status": "pending_user_approval",
+  "variants": [
+    {
+      "id": "a1",
+      "size": [
+        1402,
+        1122
+      ],
+      "sha256": "08d66a88187516f20aafab0f95b1fa859da802825a5b7611a3a05a559c20bfcf"
+    },
+    {
+      "id": "a2",
+      "size": [
+        1402,
+        1122
+      ],
+      "sha256": "277b4bc3652bba7fe5002d63fb9cf823dd7a9c4cda5eac2a9ca3c2451e8ec1e8"
+    },
+    {
+      "id": "a3",
+      "size": [
+        1402,
+        1122
+      ],
+      "sha256": "390c391ce591b6e124348cd59b95b4f5d4d75eae9eb0291f085e922fe96b9256"
+    },
+    {
+      "id": "a4",
+      "size": [
+        1402,
+        1122
+      ],
+      "sha256": "d3bcc867d0e5fb0e89ff4b14dd172c550dc1596c36ab2cf74321313e7e666faf"
+    },
+    {
+      "id": "a5",
+      "size": [
+        1402,
+        1122
+      ],
+      "sha256": "2db966ac4dd2b1abbdbe9a0eb3a2eae19574c01277466dd7564b6249c4bbc9aa"
+    },
+    {
+      "id": "a6",
+      "size": [
+        1402,
+        1122
+      ],
+      "sha256": "00b1a413cbfe2339a5bf82763fa8c9c3094da65584b8c520f2bb16260e37f988"
+    }
+  ],
+  "seamless_edges_verified": false
+}

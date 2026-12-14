@@ -1,0 +1,55 @@
+{
+  "status": "pending_user_approval",
+  "variants": [
+    {
+      "id": "a1",
+      "size": [
+        1402,
+        1122
+      ],
+      "transparent": true
+    },
+    {
+      "id": "a2",
+      "size": [
+        1402,
+        1122
+      ],
+      "transparent": true
+    },
+    {
+      "id": "a3",
+      "size": [
+        1402,
+        1122
+      ],
+      "transparent": true
+    },
+    {
+      "id": "a4",
+      "size": [
+        1402,
+        1122
+      ],
+      "transparent": true
+    },
+    {
+      "id": "a5",
+      "size": [
+        1402,
+        1122
+      ],
+      "transparent": true
+    },
+    {
+      "id": "a6",
+      "size": [
+        1402,
+        1122
+      ],
+      "transparent": true
+    }
+  ],
+  "game_integrated": false,
+  "seamless_edges_verified": false
+}

@@ -1,0 +1,21 @@
+{
+	"changed_pixels": 131288,
+	"game_integrated": false,
+	"outside_seams_changed": 0,
+	"protected_decoration_changed": 0,
+	"source_sha256": {
+		"wood_variants_a/a1.png": "08d66a88187516f20aafab0f95b1fa859da802825a5b7611a3a05a559c20bfcf",
+		"wood_variants_a/a2.png": "277b4bc3652bba7fe5002d63fb9cf823dd7a9c4cda5eac2a9ca3c2451e8ec1e8",
+		"wood_variants_a/a3.png": "390c391ce591b6e124348cd59b95b4f5d4d75eae9eb0291f085e922fe96b9256",
+		"wood_variants_a/a4.png": "d3bcc867d0e5fb0e89ff4b14dd172c550dc1596c36ab2cf74321313e7e666faf",
+		"wood_variants_a/a5.png": "2db966ac4dd2b1abbdbe9a0eb3a2eae19574c01277466dd7564b6249c4bbc9aa",
+		"wood_variants_a/a6.png": "00b1a413cbfe2339a5bf82763fa8c9c3094da65584b8c520f2bb16260e37f988",
+		"wood_variants_aged_v1/a1.png": "862728d26c07411b697c8361fb5660cef168486bb673941c3d3635f37101e3cb",
+		"wood_variants_aged_v1/a2.png": "b2beb1ec6aa2ed1381c3a98d4a5f66e26775c7c3faea7ccf20d88ceed5f82178",
+		"wood_variants_aged_v1/a3.png": "24af820bb352bf1c6fc68bd51a353db2ca59915aae12deec856cbcaa734494e2",
+		"wood_variants_aged_v1/a4.png": "35e2b9633a0872dc06a07cbc7ee06b2b50d2d6d0e2447ad1af83899cb368fe8c",
+		"wood_variants_aged_v1/a5.png": "e1cc8ebecc977e9636fceb528e4d12e5cf7e597d91074da3b3337e116dc21771",
+		"wood_variants_aged_v1/a6.png": "d104512c55b1966b6a8d714763d6a8dfe8a79c2ea080fd6350b769b2a41585f9"
+	},
+	"status": "candidate_pending_user_approval"
+}
