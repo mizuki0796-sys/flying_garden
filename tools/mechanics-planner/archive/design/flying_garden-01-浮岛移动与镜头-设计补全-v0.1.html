@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 浮岛移动与镜头 · 设计补全稿 v0.1</title>
+<style>
+  :root { --ink:#1f2a26; --accent:#2e7d5b; --accent2:#8b5cf6; --line:#d8e2dc; --bg:#f6f8f6; --card:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; line-height:1.75; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 48px 28px 80px; }
+  header.hero { background:linear-gradient(135deg,#2e7d5b,#8b5cf6); color:#fff; border-radius:14px; padding:30px 34px; margin-bottom:28px; }
+  header.hero h1 { margin:0 0 6px; font-size:26px; }
+  header.hero p { margin:4px 0; opacity:.92; font-size:13.5px; }
+  h1 { font-size:22px; border-left:5px solid var(--accent); padding-left:10px; margin-top:44px; }
+  h2 { font-size:18px; color:var(--accent); margin-top:30px; }
+  h3 { font-size:15.5px; margin-top:22px; color:#34503f; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; background:var(--card); font-size:13.5px; }
+  th { background:#eaf2ec; color:#234; text-align:left; }
+  th, td { border:1px solid var(--line); padding:7px 10px; vertical-align:top; }
+  tr:nth-child(even) td { background:#fafcfb; }
+  blockquote { margin:16px 0; padding:10px 16px; border-left:4px solid var(--accent2); background:#f3efff; border-radius:0 8px 8px 0; color:#3d3355; font-size:13.5px; }
+  blockquote p { margin:4px 0; }
+  code { background:#eef3f0; border-radius:4px; padding:1px 5px; font-size:12.5px; color:#245; }
+  strong { color:#173; }
+  hr { border:none; border-top:1px dashed var(--line); margin:36px 0; }
+  ul,ol { padding-left:24px; }
+  li { margin:3px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>01 浮岛移动与镜头 · 设计补全稿</h1>
+  <p>flying_garden 机制需求 · 轮次 2026-10-22 · 版本 v0.1（默认数值待试玩校准）</p>
+  <p>本稿仅补全「01 浮岛移动与镜头」；按全局约束每轮只修改一个机制。字段结构与导出文档一致，可粘回工具。</p>
+</header>
+<h1>01 浮岛移动与镜头 · 设计补全稿（v0.1）</h1>
+<blockquote>
+<p>轮次：2026-10-22 · 依据全局约束「每轮只修改一个机制」，本稿只补全 <strong>01 浮岛移动与镜头</strong>，其余机制不在本轮范围。
+所有数值为 v0.1 默认值（依据诉求"你先给一些默认数值，根据效果暂定"），建议首轮试玩后召开一次调参会再定稿。
+字段名与导出文档保持一致，可直接粘回工具。「具体诉求 / 玩家体验目标 / 初始目标」原文不变，见导出文档；本稿只在空缺字段落笔，并在开头给出「诉求 → 决策」对照表保证可追溯。</p>
+</blockquote>
+<hr />
+<h2>0. 设计解读（诉求 → 决策对照）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>原诉求要点</th>
+<th>设计决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>浮岛巨大，移动要有极大惯性，需提前规划</td>
+<td>加速度 a = 推力 / 质量；初始岛从静止到 80% 极速约 10 秒</td>
+</tr>
+<tr>
+<td>2</td>
+<td>岛越大惯性越明显</td>
+<td>质量随地块数与地块类型增长，加速度反比下降</td>
+</tr>
+<tr>
+<td>3</td>
+<td>撞岛掉体积后质量惯性下降、操作变简单</td>
+<td>06 碰撞掉块 → 质量下降 → 同一操作循环时间同比缩短</td>
+</tr>
+<tr>
+<td>4</td>
+<td>持续发展科技，浮岛更好操控</td>
+<td>引擎等级提推力、惯性阻尼降有效质量、储能提能源上限</td>
+</tr>
+<tr>
+<td>5</td>
+<td>移动必须消耗能源，能源不自生，靠消耗作物产出</td>
+<td>移动/机械持续耗能；唯一产能途径是消耗作物（水稻、能源作物、木材）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>上帝视角 / 聚焦岛内双视角切换</td>
+<td>Tab 切换；上帝=跟随+速度前瞻；聚焦=岛内锁定平移、不受岛运动影响</td>
+</tr>
+<tr>
+<td>7</td>
+<td>屏幕边界不限制，可运动到很远</td>
+<td>移除边界钳制；150×150 格外仅"云海边缘"软提示+自动减速</td>
+</tr>
+<tr>
+<td>8</td>
+<td>自动驾驶需天空地图 + 自动驾驶小屋 + 预警系统</td>
+<td>三项科技前置；在地图上点目的地生成虚线路径</td>
+</tr>
+<tr>
+<td>9</td>
+<td>手动驾驶必须全程上帝视角，一开始驾驶自动切上帝视角</td>
+<td>手动启动/进行中聚焦被禁并自动切回上帝视角；自动驾驶中可自由切换</td>
+</tr>
+<tr>
+<td>10</td>
+<td>WASD、明显启动加速、引擎越好加速越快</td>
+<td>加速曲线按 T/m；引擎等级线性提升 T</td>
+</tr>
+<tr>
+<td>11</td>
+<td>空格急停，带来混乱、丢失作物</td>
+<td>急停=高减速 + 25 能源 + 掉作物 + 工人僵直 + 屏震</td>
+</tr>
+<tr>
+<td>12</td>
+<td>抓钩命中后缓慢拖拽，未命中小垂后缓收</td>
+<td>拖拽限速；未命中小垂 0.6s 后 0.5s 收回</td>
+</tr>
+<tr>
+<td>13</td>
+<td>工人自动固定抓回的小岛</td>
+<td>拖入 1.5 格触发工人出动动画，向 07 发合并事件</td>
+</tr>
+<tr>
+<td>14</td>
+<td>无预瞄；只有自动驾驶在移动地图上标虚线</td>
+<td>抓钩只有光标指示；虚线路径仅天空地图可见</td>
+</tr>
+<tr>
+<td>15</td>
+<td>能源不够，其他功能都用不了，只能种植</td>
+<td>E=0 门禁：移动/抓钩/自动驾驶全部拒绝，种植收获不受影响</td>
+</tr>
+</tbody>
+</table>
+<h3>本轮对「当前实现」的主动变更（需评审知悉）</h3>
+<ol>
+<li><strong>移除屏幕边界限制</strong>（现实现：单屏范围移动）→ 镜头改为无限跟随。</li>
+<li><strong>能源停止移动后不再自动恢复</strong>（现实现：停止后自动恢复）→ 与诉求"能源不会自己再生"冲突，按诉求改；此变更直接影响 02 能源系统，建议下一轮补全 02 时对齐。</li>
+<li>速度平滑改为「质量-推力-阻力」物理模型，替代现有平滑插值。</li>
+<li>镜头从固定改为「跟随（上帝）+ 岛内锁定（聚焦）」双模式。</li>
+</ol>
+<hr />
+<h2>1. 操作流程</h2>
+<h3>1.1 控制方案（Windows 键鼠）</h3>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>上下文</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W A S D / 方向键</td>
+<td>上帝视角（手动驾驶）</td>
+<td>四向推进，支持斜向合成；按住=持续推力</td>
+</tr>
+<tr>
+<td>W A S D / 方向键</td>
+<td>聚焦视角</td>
+<td>平移相机，范围限制在浮岛地块内</td>
+</tr>
+<tr>
+<td>空格</td>
+<td>驾驶中</td>
+<td>急停（高减速 + 混乱代价）</td>
+</tr>
+<tr>
+<td>Tab（或 V）</td>
+<td>任何</td>
+<td>切换上帝/聚焦视角；手动驾驶中聚焦被禁</td>
+</tr>
+<tr>
+<td>M</td>
+<td>任何</td>
+<td>打开/关闭天空地图</td>
+</tr>
+<tr>
+<td>鼠标左键</td>
+<td>天空地图中</td>
+<td>设置目的地 / 确认启航</td>
+</tr>
+<tr>
+<td>鼠标左键</td>
+<td>上帝视角（非地图）</td>
+<td>朝光标方向发射抓钩</td>
+</tr>
+<tr>
+<td>鼠标右键</td>
+<td>抓钩拖拽中</td>
+<td>提前收回抓钩</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>自动驾驶中</td>
+<td>接管，退回手动驾驶</td>
+</tr>
+<tr>
+<td>鼠标滚轮</td>
+<td>任何</td>
+<td>缩放（上帝 0.4–1.0×；聚焦 1.0–2.0×）</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 启动与接管流程</h3>
+<ul>
+<li><strong>手动启动</strong>：聚焦视角下按任意驾驶键或点"驾驶"按钮 → 自动切上帝视角 → 开始手动驾驶（0.4s 切换过渡内输入缓存，不丢键）。</li>
+<li><strong>自动驾驶启动</strong>：M 开天空地图 → 左键点目的地 → 地图上出现虚线路径 → 回车/点"启航"确认 → 自动驾驶（切换过程不打断）。</li>
+<li><strong>接管</strong>：Esc 或任意驾驶键 → 立即切手动驾驶并切回上帝视角。</li>
+<li><strong>聚焦中禁止驾驶</strong>：自动驾驶中是允许聚焦的；手动驾驶中聚焦被拒，HUD 提示"手动驾驶需保持上帝视角"。</li>
+</ul>
+<hr />
+<h2>2. 机制规则</h2>
+<h3>2.1 质量与惯性</h3>
+<ul>
+<li>浮岛质量 = Σ（地块质量 × 地块上设施附加质量）。</li>
+<li>加速度 <code>a = T_eff / m_eff</code>，其中 <code>T_eff = 240 × 引擎系数 × (1 + 0.30×(引擎等级-1))</code>，<code>m_eff = m × (1 - 0.10 × 惯性阻尼等级)</code>。</li>
+<li>设计目标：<strong>满科技（引擎 L5 + 阻尼 L3）操控约 200 块大地图时，加速度不低于初始岛的 50%、巡航速度不低于初始的 60%</strong>——对应"越玩越轻松"。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>地块类型</th>
+<th>质量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>草地 / 平地 / 农田（耕种中）</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>沙地</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>水池</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>树木</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>石头</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>矿脉</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>岩浆</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td>房屋 / 设施</td>
+<td>+0.5 / 格（叠加在该格上）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>初始岛：5×5=25 格（中心 3×3 农田 + 外圈草/树/石/沙混合），<strong>m₀ ≈ 28</strong>。</li>
+</ul>
+<h3>2.2 推进与减速</h3>
+<ul>
+<li><strong>线性阻力</strong>：<code>a_drag = k × v</code>，k = 0.15 /s。极速 <code>v_max = T_eff / (m_eff × k)</code>（初始岛 ≈ 57 px/s ≈ 1.8 tile/s）。</li>
+<li><strong>加速</strong>：按住方向键持续供推力，从 0 到 80% v_max 约 10.7s（初始岛）——"极大的惯性"主要来自这里。</li>
+<li><strong>松键被动制动</strong>：松开全部方向键施加 0.5 倍反向推力，叠加阻力；因含 <code>k×v</code> 项，<strong>速度越快每秒减速量越大</strong>（诉求"速度越快，减速越快"）。初始岛从 v_max 到静止约 4–5 秒。</li>
+<li><strong>空格急停</strong>：减速 ≈ 10×a₀，从 v_max 到静止 ≤ 1.0s，附加 0.3s 僵直；代价见 2.6。</li>
+</ul>
+<h3>2.3 能源消耗与门禁（接口交 02，数值归 01 默认）</h3>
+<ul>
+<li>所有运动与机械操作耗能；实际能耗 × 质量系数 <code>(m_eff / m₀)</code>——岛越大越吃能源，形成后期张力。</li>
+<li>能源唯一来源：<strong>消耗作物</strong>（不自生）。水稻 15 E/份（但水稻同时是人口口粮，双用途形成决策张力）；能源作物 35 E/份；木材 10 E/份。</li>
+<li>能源上限 150 E，每级储能科技 +75（上限 5 级 → 525 E）。</li>
+</ul>
+<h3>2.4 镜头</h3>
+<ul>
+<li><strong>上帝视角</strong>：跟随浮岛，位置 = 岛心 + 0.3s × 速度前瞻，平滑时间 0.15s；天气区域以半透明色罩显示（阳光=暖黄、雨=蓝、雷暴=紫、冰雹=白蓝）；<strong>云层本体不可见</strong>（只在天空地图呈现）。</li>
+<li><strong>聚焦视角</strong>：相机锁定在浮岛局部坐标系——浮岛无论怎么机动，镜头相对浮岛零偏移、零抖动；平移仅限岛屿范围外扩 0.5 格；平移方式 WASD / 中键拖拽 / 屏幕边缘滚动。</li>
+<li><strong>切换</strong>：Tab，0.4s 缩放+位移缓动。手动驾驶中聚焦禁用；手动启动自动切上帝视角；自动驾驶中双向自由切换，驾驶不中断。</li>
+</ul>
+<h3>2.5 自动驾驶</h3>
+<ul>
+<li><strong>前置科技</strong>：天空地图（120 金，P0）、自动驾驶小屋（400 金 + 20 木材，P1）、预警系统（300 金 + 10 石，P1）。</li>
+<li><strong>行为</strong>：加速至巡航速（默认 60% v_max）→ 距目标 <code>v²/(2×制动加速度)</code> 处预减速 → 预警半径内障碍自动绕行或停车告警 → 到达后驻停。</li>
+<li><strong>天气策略开关</strong>（需天空地图显示云层）：「追阳光/雨」「避雷暴/冰雹」，勾选后自动驾驶按云层数据选航线。</li>
+<li><strong>能耗</strong>：移动能耗 + 4 E/s 额外开销。</li>
+<li><strong>中断条件</strong>：能源 &lt; 20 E、发生碰撞、玩家接管、到达目的地。中断时 HUD 明示原因。</li>
+</ul>
+<h3>2.6 预警系统与急停混乱</h3>
+<ul>
+<li><strong>预警半径</strong>：4 tiles 基础，每级 +1（3 级 → 6 tiles）；障碍进入 ≤0.5s 内给出方向指示 + 声呐 ping（间隔 1.2s→0.2s 随距离收紧）。</li>
+<li>手动驾驶：<strong>只警示不规避</strong>（风险自担，这是操作技术的部分）；自动驾驶：自动绕行/停车。</li>
+<li>预警系统 1 级后，天空地图显示云层 60 秒预测轨迹。</li>
+<li><strong>急停混乱</strong>（空格）：丢失未收获作物 <code>min(8, 30% × 未收获作物数)</code> 份；全岛工人效率 -50% 持续 8s；屏震（幅度 ∝ 速度，0.3s）。</li>
+</ul>
+<h3>2.7 抓钩物理（01 负责部分，类型与结算归 03）</h3>
+<ul>
+<li>射程 10 tiles 基础，抓钩科技每级 +2（3 级 → 16 tiles）。</li>
+<li><strong>发射即扣 8 E</strong>；命中后进入拖拽（拖拽能耗见数值表）；<strong>未命中</strong>：抓钩自然小垂 0.6s → 0.5s 缓慢收回，仅扣 5 E。</li>
+<li>拖拽速度随负载下降（负载权重公式归 03，01 只保证"缓慢拖拽"手感：空钩收回速度的 40–60%）。</li>
+<li>无预瞄、无瞄准辅助线，仅光标方向。</li>
+<li>负载拖到距主岛边缘 ≤1.5 tiles → 2–4 名工人出动（约 2s 固定动画）→ 向 07 发「合并就绪」事件，吸附与合并结算归 07。</li>
+</ul>
+<hr />
+<h2>3. 关键数值（v0.1 默认值）</h2>
+<blockquote>
+<p>单位约定：1 tile = 32 px（如项目实际地块尺寸不同，全部距离/速度按比例缩放）；速度双列 px/s 与 tile/s；质量单位 = 标准地块质量。</p>
+</blockquote>
+<h3>3.1 推进与制动</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础推力 T_base</td>
+<td>240</td>
+<td>加速度 = T_eff / m_eff</td>
+</tr>
+<tr>
+<td>阻力系数 k</td>
+<td>0.15 /s</td>
+<td>决定极速与"速度越快减速越快"</td>
+</tr>
+<tr>
+<td>初始岛质量 m₀</td>
+<td>≈28</td>
+<td>25 格混合地块</td>
+</tr>
+<tr>
+<td>初始极速 v_max</td>
+<td>≈57 px/s（1.8 tile/s）</td>
+<td>T/(m×k)</td>
+</tr>
+<tr>
+<td>0→80% v_max 用时</td>
+<td>≈10.7s</td>
+<td>初始岛，全程按住</td>
+</tr>
+<tr>
+<td>松键制动力</td>
+<td>0.5 × T_eff</td>
+<td>叠加 k×v 阻力</td>
+</tr>
+<tr>
+<td>v_max→静止（松键）</td>
+<td>4–5s</td>
+<td>初始岛</td>
+</tr>
+<tr>
+<td>急停减速度</td>
+<td>≈10 × a₀</td>
+<td>初始岛约 86 px/s²</td>
+</tr>
+<tr>
+<td>急停停止时间</td>
+<td>≤1.0s（+0.3s 僵直）</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 能耗（基础值，实际 × m_eff/m₀）</h3>
+<table>
+<thead>
+<tr>
+<th>行为</th>
+<th>能耗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>移动巡航（有速度）</td>
+<td>2 E/s</td>
+</tr>
+<tr>
+<td>加速（按住方向键）</td>
+<td>+3 E/s</td>
+</tr>
+<tr>
+<td>自动驾驶额外开销</td>
+<td>+4 E/s</td>
+</tr>
+<tr>
+<td>急停（空格）</td>
+<td>25 E 一次性</td>
+</tr>
+<tr>
+<td>抓钩发射</td>
+<td>8 E 一次性</td>
+</tr>
+<tr>
+<td>抓钩空放回收</td>
+<td>5 E 一次性</td>
+</tr>
+<tr>
+<td>抓钩拖拽（有负载）</td>
+<td>4 E/s + 0.15 E/s × 负载质量</td>
+</tr>
+<tr>
+<td>能源上限</td>
+<td>150 E 基础，储能科技每级 +75（≤5 级）</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 作物 → 能源（消耗，不返还）</h3>
+<table>
+<thead>
+<tr>
+<th>物料</th>
+<th>产能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水稻（同时是口粮，双用途）</td>
+<td>15 E/份</td>
+</tr>
+<tr>
+<td>能源作物（电菇/沼瓜类）</td>
+<td>35 E/份</td>
+</tr>
+<tr>
+<td>木材</td>
+<td>10 E/份</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 抓钩 / 镜头 / 自动驾驶 / 预警</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抓钩射程</td>
+<td>10 tiles（每级 +2，≤3 级）</td>
+</tr>
+<tr>
+<td>小垂时间 / 收回时间</td>
+<td>0.6s / 0.5s</td>
+</tr>
+<tr>
+<td>工人固定触发距离</td>
+<td>≤1.5 tiles（工人出动约 2s）</td>
+</tr>
+<tr>
+<td>上帝视角缩放</td>
+<td>0.4–1.0×，默认 0.55×</td>
+</tr>
+<tr>
+<td>聚焦视角缩放</td>
+<td>1.0–2.0×，默认 1.4×</td>
+</tr>
+<tr>
+<td>视角切换过渡</td>
+<td>0.4s</td>
+</tr>
+<tr>
+<td>跟随前瞻</td>
+<td>0.3s × 速度</td>
+</tr>
+<tr>
+<td>自动驾驶巡航速</td>
+<td>60% v_max</td>
+</tr>
+<tr>
+<td>预警半径</td>
+<td>4 tiles（每级 +1，≤3 级）</td>
+</tr>
+<tr>
+<td>云层预测轨迹</td>
+<td>预警系统 1 级解锁，60s</td>
+</tr>
+<tr>
+<td>世界软边界</td>
+<td>150×150 tiles 外"云海迷雾"，自动减速至 50%</td>
+</tr>
+<tr>
+<td>科技：天空地图</td>
+<td>120 金（P0）</td>
+</tr>
+<tr>
+<td>科技：自动驾驶小屋</td>
+<td>400 金 + 20 木材（P1）</td>
+</tr>
+<tr>
+<td>科技：预警系统</td>
+<td>300 金 + 10 石（P1）</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 调参目标（试玩后校准）</h3>
+<ul>
+<li>初始岛操作循环（加速→巡航→松键停止）在 25–35s 内完成，"笨重但可预测"。</li>
+<li>满科技大地图（≈200 格）巡航速度 ≥ 初始 60%，加速度 ≥ 初始 50%。</li>
+<li>单次"追一片阳光区"的能源成本 ≈ 半份水稻产量，使"烧作物换机动"始终是可见的权衡。</li>
+</ul>
+<hr />
+<h2>4. UI 与视觉</h2>
+<ul>
+<li><strong>HUD 增量</strong>：能源条（低于 20% 脉冲变红 + 每 2s 双响警报）；速度表（tile/s + 当前质量读数，让"惯性"可读）；视角图标（上帝之眼/岛内）；自动驾驶状态条（巡航/减速/避障/等待/中断原因）；预警方向指示器（屏幕边缘弧形箭头）。</li>
+<li><strong>天空地图（M）</strong>：半透明全屏战略层；云层唯一可见途径；目的地图钉 + 虚线路径；天气图例；预警系统解锁后显示 60s 预测轨迹。</li>
+<li><strong>抓钩</strong>：绳索线 + 张力变色（绿→黄→红）；无前置准星，仅系统光标。</li>
+<li><strong>急停反馈</strong>：屏震、作物像素粒子飞散、工人踉跄动画、0.3s 输入僵直。</li>
+<li><strong>能源耗尽</strong>：全屏遮罩横幅"能源不足——消耗作物产能"，机械按钮置灰。</li>
+</ul>
+<hr />
+<h2>5. 音效与反馈（v0.1，程序化合成）</h2>
+<blockquote>
+<p>按全局约束"正式素材必须具备清晰可商用授权"，本机制音效<strong>全部程序化合成</strong>（噪声源 + 滤波包络，Godot 内离线渲染 wav 或 AudioStreamGenerator 实时合成），从根上规避授权问题；风格取 8-bit 复古像素配套。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>声音设计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引擎室 loop</td>
+<td>低频噪声 rumble，音量/音高随推力与速度；启动 0.8s 渐强 swell</td>
+</tr>
+<tr>
+<td>加速 / 松键制动</td>
+<td>上行 / 下行滤波噪声 whoosh</td>
+</tr>
+<tr>
+<td>急停</td>
+<td>金属摩擦 screech + 沉重 thud + 作物噗噗 + 工人"哇哦"叫（2–3 变调）</td>
+</tr>
+<tr>
+<td>抓钩发射</td>
+<td>弹性拨弦 twang</td>
+</tr>
+<tr>
+<td>抓钩命中 / 拖拽</td>
+<td>金属短击 clank / 周期性棘轮 creak</td>
+</tr>
+<tr>
+<td>抓钩空放收回</td>
+<td>闷响 + 下行哨音</td>
+</tr>
+<tr>
+<td>工人固定小岛</td>
+<td>地面 rumble + 木桩 pop + 1–2s 欢呼</td>
+</tr>
+<tr>
+<td>预警</td>
+<td>1kHz 衰减声呐 ping，间隔 1.2s→0.2s 随距离收紧</td>
+</tr>
+<tr>
+<td>低能量警报</td>
+<td>每 2s 双响 beep</td>
+</tr>
+<tr>
+<td>自动驾驶启动 / 中断</td>
+<td>柔和双音 chime / 三连降调</td>
+</tr>
+<tr>
+<td>视角切换</td>
+<td>0.4s 气流 whoosh</td>
+</tr>
+</tbody>
+</table>
+<p>混音总线：SFX / 环境 / UI 三条，默认音量 0.8 / 0.6 / 1.0，接入 15 存档与设置统一调节。</p>
+<hr />
+<h2>6. 失败与边界</h2>
+<ul>
+<li><strong>E = 0</strong>：移动、抓钩、自动驾驶全部拒绝（HUD 明示原因）；<strong>种植、收获、建造仍可用</strong>（不耗能）→ 玩家路径：种植 → 收获 → 消耗作物产能 → 恢复。</li>
+<li><strong>E &lt; 单次动作消耗</strong>：拒绝该动作，不进入"做一半断能"状态（拖拽中能源耗尽 → 抓钩悬停原处，不自动收回也不继续拉，补能后恢复——与 02"能源不够就不往回拉"对齐）。</li>
+<li><strong>死锁兜底（待决定 D3）</strong>：E=0 且无任何作物/木材时，建议提供"应急焚烧"（任意作物 50% 效率）防软锁。</li>
+<li>手动驾驶中聚焦被禁；聚焦中按驾驶键先自动切上帝视角再接管。</li>
+<li>自动驾驶中视角切换不得中断驾驶；切换过渡 0.4s 内输入缓存。</li>
+<li>浮岛可无限远离；150×150 格外仅软提示与自动减速，无硬墙。</li>
+</ul>
+<hr />
+<h2>7. 验收标准（可并入 17 的无界面自动测试框架）</h2>
+<ol>
+<li>初始岛按住方向键，达到 80% v_max 用时 7–12s；质量 ×1.5 后用时 ×1.4–1.6（验证 a=T/m）。</li>
+<li>松键制动：初始岛 v_max→0 用时 3.5–5.5s，且高速段每秒减速量 &gt; 低速段（验证"速度越快减速越快"）。</li>
+<li>急停：v_max→0 ≤1.2s；正确触发掉作物、工人僵直、屏震；能耗恰扣 25 E。</li>
+<li>能耗闭环：连续移动 60s 实耗 = 公式值 ±5%；E=0 时"种植→收获→消耗作物"链路可恢复 ≥50% 能源。</li>
+<li>零能源门禁：E=0 时移动/抓钩/自动驾驶均被拒绝，种植可用，提示明确。</li>
+<li>聚焦视角下以任意速度/加速度机动，相机相对浮岛偏移 ≤1px（无抖动、无拖动）；聚焦平移不越出岛界。</li>
+<li>视角规则：手动驾驶中聚焦被拒；聚焦中按驾驶键自动切上帝视角并接管；自动驾驶中双向切换驾驶不中断。</li>
+<li>无边界：连续移动 5 分钟不出屏、无边界钳制；150×150 格外触发软提示；坐标精度无异常。</li>
+<li>抓钩：落空后小垂 0.6s→收回 0.5s 完整播放且仅扣 5 E；负载拖入 1.5 格触发工人固定动画并发出合并事件。</li>
+<li>预警：障碍进入半径 ≤0.5s 提示；自动驾驶在预警半径内完成绕行/停车，不发生碰撞。</li>
+</ol>
+<hr />
+<h2>8. 依赖与不可影响项</h2>
+<h3>8.1 依赖（需要对方提供接口）</h3>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>依赖内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02 能源系统</td>
+<td><code>consume(amount, reason) -&gt; bool</code>、<code>energy_changed</code> 信号；下一轮需按"不自生"重做恢复规则</td>
+</tr>
+<tr>
+<td>04 农田与作物</td>
+<td>作物→能源转化表（水稻/能源作物/木材）；未收获作物数量查询</td>
+</tr>
+<tr>
+<td>06 碰撞耐久</td>
+<td>高速急停掉块规则归属（建议归 06 结算）；掉块后 <code>mass_changed</code> 通知</td>
+</tr>
+<tr>
+<td>07 岛屿合并</td>
+<td>抓钩拖回后的吸附与合并结算（01 只发「合并就绪」事件）</td>
+</tr>
+<tr>
+<td>13 任务升级解锁</td>
+<td>引擎/储能/抓钩/天空地图/自动驾驶小屋/预警系统 六个科技节点</td>
+</tr>
+<tr>
+<td>14 数据配置</td>
+<td>本节全部数值外置为 Godot Resource / 数据表，禁止写死 main.gd</td>
+</tr>
+<tr>
+<td>12 UI 与交互</td>
+<td>本机制 HUD 为增量层，信息架构需过 12 评审</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 不可影响项</h3>
+<ul>
+<li>04 的种植/收获交互与数值；</li>
+<li>10 经济与理财的结算口径；</li>
+<li>03 抓钩的瞄准方式、可抓取对象与掉落结算；</li>
+<li>12 的既有主布局与视觉语言。</li>
+</ul>
+<h3>8.3 对外发出的事件（信号）</h3>
+<p><code>energy_changed(delta, reason)</code> · <code>island_mass_changed(m)</code> · <code>view_mode_changed(mode)</code> · <code>autopilot_state_changed(state, reason)</code> · <code>grapple_state_changed(state)</code> · <code>emergency_stop_triggered(speed)</code> · <code>obstacle_warning(direction, distance)</code> · <code>merge_ready(small_island)</code></p>
+<hr />
+<h2>9. 待决定问题（含我的建议）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>聚焦视角下岛运动时"世界滚动、岛固定在屏"方案手感待验证</td>
+<td>采用该方案（岛内管理零干扰），试玩后定夺</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>急停是否可崩落边缘地块？</td>
+<td>建议：速度 &gt;1.5×v_max 时 25% 概率掉 1 块边缘地块，结算归 06</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>E=0 且无作物时是否加"应急焚烧"兜底？</td>
+<td>建议加（任意作物 50% 效率），防软锁，不破坏"不自生"原则</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>世界是否需要软边界？</td>
+<td>建议：无硬墙；150×150 格外"云海迷雾"警告 + 自动减速 50%</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>手动驾驶是否显示预警？</td>
+<td>建议显示但不自动规避（保留操作技术成分）</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>抓钩命中非岛障碍物的拖拽物理归属？</td>
+<td>建议 01 管物理与能耗，03 管对象类型与结算</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>自动驾驶巡航速度是否随科技提升？</td>
+<td>建议是（60%→80% v_max），强化"越玩越轻松"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>附：C01 新机制提案（待确认后另起一轮）</h2>
+<blockquote>
+<p>导出文档中 C01 标注为"你添加的自定义机制"，按"每轮只修改一个机制"约束，此处仅提案，不占本轮名额。</p>
+</blockquote>
+<p><strong>「云层期货 · 气象合约」</strong>（状态建议：未实现 / P2 / draft）</p>
+<ul>
+<li><strong>一句话</strong>：在天空地图里开一间气象交易所，把"追天气"的直觉变成可对冲的买卖，顺带把机会成本、风险与复利讲给玩家（直接呼应 10 经济与 11 理财提示的教学定位）。</li>
+<li><strong>核心规则</strong>：每日 06:00 刷新 3–5 张合约，例如「正午处于阳光区 → 赔付 3 倍」「明日遭遇冰雹 → 赔付 5 倍（当保险用）」「整日不离开雨云 → 赔付 2 倍」；玩家投入金币，按实际天气结算；连续命中可触发"复利加注"选项；单笔投入 ≤ 现金 30%（破产保护）。</li>
+<li><strong>联动</strong>：05 天气区域（结算依据）、天空地图（唯一下单入口，与自动驾驶共用 UI）、10/11（复盘页展示"如果当初对冲了…"的因果）。</li>
+<li><strong>风险</strong>：经济复杂度偏高，建议后置；若嫌重可降级为"流浪商人处的天气预报服务"（付费买 60s 云层预测）。</li>
+<li><strong>待你决定</strong>：是否启用、以及放 P1 还是 P2。</li>
+</ul>
+</div>
+</body>
+</html>

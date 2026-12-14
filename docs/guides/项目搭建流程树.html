@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空中旅人 · 项目搭建流程树</title>
+<style>
+:root{--ink:#203d37;--soft:#536b64;--green:#17634f;--paper:#f6f7f1;--rule:#d8e0d5;--twig:#a8bdaf;--mint:#e2f0e6;--gold:#875113;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol,ul{margin:0}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #ba7418;outline-offset:2px}
+header{background:#183f38;color:#fcfff5}
+.bar,.layout{max-width:1400px;margin:auto;display:flex;align-items:center;gap:24px;padding:0 32px}
+.bar{min-height:74px;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{font-size:1.22rem;font-weight:700;letter-spacing:.08em}
+.bar .subtitle{border-left:1px solid #86aa9b;padding-left:16px;color:#d9e9de}
+.bar nav{margin-left:auto;display:flex;gap:20px}
+.bar a{color:#f2f6e9;font-size:.9rem;text-decoration:none}
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);align-items:start;padding-block:24px;gap:32px}
+aside{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100dvh - 114px);min-height:310px}
+.caption,.path,.meta,small,.tag{font-size:.82rem;color:var(--soft)}
+.caption{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.caption label{color:var(--ink);font-weight:bold;font-size:1rem}
+input{font:inherit;border:1px solid #b2c6b8;color:var(--ink);background:white;border-radius:9px;padding:10px 12px;width:100%;min-height:46px}
+#tree{overflow:auto;scrollbar-width:thin;padding:3px 9px 6px 2px;margin-top:12px;scrollbar-color:#bbcdbf transparent}
+summary{cursor:pointer}
+#tree summary{padding:10px 4px;font-weight:600}
+#tree summary small{float:right;font-weight:400}
+#tree details{border-top:1px solid var(--rule)}
+#tree ul{list-style:none;padding:0 0 8px 13px}
+#tree li{padding-left:15px;position:relative}
+#tree li:before,#tree li:not(:last-child):after{content:"";position:absolute;left:0;width:13px;height:50%;border-left:1px solid var(--twig);top:0}
+#tree li:before{border-bottom:1px solid var(--twig);border-radius:0 0 0 4px}
+#tree li:after{top:50%!important}
+#tree a{display:block;padding:8px 10px;font-size:.93rem;border-radius:7px;color:var(--ink);text-decoration:none}
+#tree a:hover,.rel a:hover{background:var(--mint)}
+#tree [aria-current=page],#tree [aria-current=page]:hover{background:var(--green);color:white;font-weight:bold}
+#tree p{padding:16px 4px;color:var(--soft)}
+.meta{margin-top:12px}
+main{min-width:0;overflow-wrap:anywhere;scroll-margin-top:12px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 19px}
+h1{font-size:clamp(1.58rem,2.5vw,2.1rem);line-height:1.36;letter-spacing:.02em}
+.name{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 8px}
+.tag{background:var(--mint);color:#1d614a;border-radius:5px;padding:2px 8px;flex:none;font-weight:600}
+.tag.warn{background:#faeacb;color:var(--gold)}
+.hero img{width:145px;max-height:116px;object-fit:contain}
+.hero p{font-weight:500}
+.treebox{background:#fffefa;border:1px solid var(--rule);border-radius:14px;padding:21px 25px}
+h2{font-size:1.04rem}
+h3{font-size:1rem}
+.flow{padding:0;list-style:none}
+.flow>li{position:relative;padding:0 0 19px 46px}
+.flow>li:last-child{padding-bottom:0}
+.flow>li:not(:last-child):before{content:"";position:absolute;top:28px;bottom:0;left:15px;border-left:2px solid var(--twig)}
+.num{position:absolute;top:0;left:0;width:32px;height:29px;display:grid;place-items:center;background:var(--mint);color:var(--green);font:bold 14px/1.3 ui-monospace,monospace;border-radius:7px}
+.flow>li:last-child .num{background:var(--green);color:#fff}
+.flow p{color:#39554d;margin-top:3px}
+.fork,.fork ul{list-style:none;padding:0 0 0 12px}
+.fork li{position:relative;padding:5px 0 0 20px}
+.fork li:before,.fork li:not(:last-child):after{content:"";position:absolute;top:0;left:0;border-left:1px solid var(--twig);height:18px;width:14px}
+.fork li:before{border-bottom:1px solid var(--twig);border-radius:0 0 0 5px}
+.fork li:not(:last-child):after{top:18px;bottom:0;height:auto}
+.fork a{font-weight:600}
+.fork small{margin-left:9px;display:inline-block}
+.price{color:var(--soft);font-size:.93rem}
+.sources{margin-top:18px;border-top:1px solid var(--rule);padding-top:13px;font-size:.88rem}
+.sources summary{font-weight:600;color:var(--green)}
+.sources p{margin-top:7px}
+.sources a,.sources code,.ref a{margin-right:12px}
+code{font-size:.86rem;overflow-wrap:anywhere}
+.ref,.rel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.91rem}
+.ref{margin-top:9px}
+.rel{margin:16px 0 25px}
+.rel h2{margin-right:5px;font-size:.92rem}
+.rel a{background:white;border:1px solid #cbdacc;border-radius:7px;text-decoration:none;padding:5px 11px}
+.note{color:var(--gold);margin-top:12px;border-left:3px solid #d29844;padding-left:12px;font-size:.93rem}
+#mobile{display:none}
+@media(max-width:970px){.bar,.layout{padding-inline:18px}.layout{grid-template-columns:243px minmax(0,1fr);gap:21px}.treebox{padding:18px}.hero img{width:108px}}
+@media(max-width:750px){
+ .layout{display:block;padding-block:16px}.bar{gap:8px 12px}.bar nav{gap:12px}.bar .subtitle{padding-left:10px}.brand{font-size:1.05rem}
+ aside{position:static;max-height:none;min-height:0}#tree{max-height:38dvh}#mobile{display:inline-block}
+ .hero{padding-top:14px}.hero img{width:82px;max-height:76px}
+ .treebox{padding:16px 13px}.flow>li{padding-left:39px}.fork,.fork ul{padding-left:4px}.fork li{padding-left:16px}.fork small{display:block;margin-left:0}
+ main{padding-top:8px}.meta{margin-top:5px}
+}
+@media(max-width:470px){.bar nav{width:100%;margin:0}.hero img{display:none}.layout{padding-inline:12px}.name{gap:6px}.fork li{padding-left:13px}.fork li:before{width:10px}}
+@media print{aside,header,.rel{display:none}.layout{display:block;padding:0}.treebox{border:none;padding:0}.flow>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <span class="brand">空中旅人</span><span class="subtitle">项目搭建流程树</span>
+ <nav><a href="项目待办.html">项目待办</a><a href="../../项目圣经.md">项目圣经</a><a href="../../game/README.md">游戏说明</a></nav>
+</div></header>
+<div class="layout">
+ <aside id="catalog">
+  <div class="caption"><label for="find">项目目录</label><span id="count" aria-live="polite"></span></div>
+  <input id="find" type="search" placeholder="搜名称、操作或脚本名" autocomplete="off">
+  <nav id="tree" aria-label="项目分支"></nav>
+  <div class="meta">2026 年 12 月 13 日 · 工程快照</div>
+ </aside>
+ <main id="detail" tabindex="-1" aria-live="polite"></main>
+ <a id="mobile" href="#catalog">↑ 返回项目目录</a>
+</div>
+<script>
+'use strict'
+// 数值摘自 development_rules.gd 和 technology_tree_ui.gd。科技条目与建筑依赖共用这份表。
+const resources = {"coins":"金币","wood":"木材","stone":"石材","ore":"矿物","magma":"岩浆晶","food":"粮食","rice_seeds":"水稻种子","tomato_seeds":"番茄种子"}
+const prices = {"harbor":{"coins":12000,"wood":800,"stone":600,"ore":300,"magma":50},"power":{"coins":40,"wood":6,"ore":1},"water":{"coins":30,"wood":4,"stone":1},"grapple":{"coins":38,"wood":7,"ore":1},"energy":{"coins":45,"wood":6,"stone":2,"ore":2},"farm_hut":{"coins":60,"wood":10,"stone":4,"ore":2},"farm":{"coins":10,"food":1},"tree":{"wood":3,"food":1},"ship":{"coins":25000,"wood":1200,"stone":800,"ore":600,"magma":100}}
+const tech = {
+  engine: {"title":"动力工程","category":"动力与能源","max":3,"cost":{"coins":25,"wood":3,"ore":1},"needs":{},"effect":"解锁引擎。每级增加 1 座上限并提高总推力 30%"},
+  efficiency: {"title":"能耗优化","category":"动力与能源","max":3,"cost":{"coins":35,"ore":1},"needs":{"engine":1},"effect":"每级机械能耗 -15%，最多 -45%"},
+  storage: {"title":"储能工程","category":"动力与能源","max":3,"cost":{"coins":25,"stone":1},"needs":{},"effect":"解锁储能室。每级总储量 +20%"},
+  bioenergy: {"title":"作物能源","category":"动力与能源","max":3,"cost":{"coins":32,"wood":3,"ore":1},"needs":{},"effect":"逐级提高粮食与能源作物的转化效率"},
+  automatic: {"title":"能源自动化","category":"动力与能源","max":1,"cost":{"coins":48,"wood":5,"ore":2},"needs":{"bioenergy":1},"effect":"解锁能源工厂。仅持续消耗手动选择的来源，满能或缺料时暂停"},
+  mineral_energy: {"title":"矿物能源","category":"动力与能源","max":3,"cost":{"coins":45,"stone":2,"ore":2},"needs":{"automatic":1},"effect":"能源工厂可消耗矿物。等级越高转化越多"},
+  geothermal: {"title":"地热转化","category":"动力与能源","max":1,"cost":{"coins":55,"ore":2,"magma":1},"needs":{"development":2,"automatic":1},"effect":"能源工厂可将 1 岩浆晶转化为 120 E"},
+  development: {"title":"岛屿开拓","category":"岛屿建设","max":3,"cost":{"coins":25,"wood":3},"needs":{},"effect":"I 采矿。II 岩浆。III 双倍采集、勘探费减半"},
+  terraform: {"title":"岛屿剪裁","category":"岛屿建设","max":1,"cost":{"coins":40,"stone":2,"ore":1},"needs":{"development":1},"effect":"解锁抛弃地块，须保持主岛连通"},
+  layout: {"title":"整岛规划","category":"岛屿建设","max":1,"cost":{"coins":300,"wood":30,"stone":40,"ore":12},"needs":{"terraform":1,"development":2},"effect":"解锁整岛剪裁布局与三个阵型预设。应用布局需支付高额资源，按移动地块数计费"},
+  recycling: {"title":"地块回收","category":"岛屿建设","max":3,"cost":{"coins":60,"stone":8,"ore":3},"needs":{"terraform":1},"effect":"回收返还加固投入的 25% / 45% / 65%。未加固地块仅返还 1 石头"},
+  agri_automation: {"title":"小屋升级","category":"农林生产","max":3,"cost":{"coins":80,"wood":8,"ore":3},"needs":{},"effect":"I 解锁管理小屋。II/III 允许小屋升至 2/3 级，管理半径为 2/3/4 格，仅自动播种和收获农田"},
+  forestry: {"title":"空岛林业","category":"农林生产","max":1,"cost":{"coins":45,"wood":5,"food":2},"needs":{},"effect":"可在空草地种树。林木为半径 2 格内农田提供基础 15% 减灾，多棵不叠加"},
+  gathering: {"title":"高效采集","category":"农林生产","max":10,"cost":{"coins":10},"needs":{},"effect":"提高地面采集产量、缩短飞船采矿间隔。十级最高90倍。飞船货舱容量不变"},
+  crop_yield: {"title":"作物增产","category":"农林生产","max":10,"cost":{"coins":10},"needs":{},"effect":"提高水稻和番茄每次收获的产量与收获金币。手动和自动收获均生效，种子仍返还1份"},
+  reinforcement: {"title":"地块加固","category":"防护与天气","max":5,"cost":{"coins":10,"stone":2},"needs":{"development":1},"effect":"每级解锁 3 次地块加固，共 15 次。每次耐久上限 +20，地块费用逐级翻倍"},
+  shelter: {"title":"防护林工程","category":"防护与天气","max":3,"cost":{"coins":60,"wood":8,"stone":2},"needs":{"forestry":1},"effect":"林木减灾提高至 30%/45%/60%。与预报合用仍保留至少 20% 灾害损伤，不能免灾"},
+  forecast: {"title":"天气预报","category":"防护与天气","max":3,"cost":{"coins":80,"stone":2,"ore":2},"needs":{"forestry":1},"effect":"强化好天气收益，逐级缓解但不免除灾害"},
+  hook: {"title":"抓钩工程","category":"航行与对接","max":3,"cost":{"coins":30,"wood":4,"ore":1},"needs":{"engine":1},"effect":"I 解锁唯一抓钩小屋。升级扩大射程并降低绞盘能耗"},
+  docking: {"title":"岛屿对接","category":"航行与对接","max":2,"cost":{"coins":55,"wood":6,"ore":2},"needs":{"hook":2},"effect":"I 对接大型岛。II 对接超级浮岛"},
+  radar: {"title":"天空雷达","category":"航行与对接","max":3,"cost":{"coins":45,"stone":2,"ore":1},"needs":{"development":1},"effect":"逐级扩大地图可见距离并识别岛屿稀有度"},
+  harbor: {"title":"空岛港口","category":"港口与探索","max":1,"cost":{"coins":10000,"wood":500,"stone":400,"ore":200},"needs":{"docking":2,"storage":3},"effect":"允许在浮岛外围建造探索港口（数量不限），供飞船停泊和充能"},
+  exploration: {"title":"探索飞船","category":"港口与探索","max":3,"cost":{"coins":20000,"wood":800,"ore":500,"magma":80},"needs":{"harbor":1,"engine":3,"radar":2},"effect":"I 解锁唯一飞船及普通岛采矿。II 允许大型岛。III 允许超级岛。以浮岛能源充能，负载降低飞行速度"},
+  ship_capacity: {"title":"飞船扩容","category":"港口与探索","max":10,"cost":{"coins":1000,"wood":20,"ore":10},"needs":{"exploration":1},"effect":"扩充货舱至最高10000份，同时降低采矿能耗。按满载比例减速，电池仍为500。货满返港"},
+}
+const productionGold = [10,30,90,300,1000,3500,12000,45000,160000,600000]
+const productionMaterials = [0,2,5,15,40,120,350,1000,3000,10000]
+const cargoTiers = [240,400,640,1000,1500,2200,3200,4500,6000,8000,10000]
+const topics = new Map()
+let group
+function add(id, title, entry, steps, check, src, test, extra = {}) {
+  topics.set(id, {id, title, group, entry, steps, check, src, test, ...extra})
+}
+const dev = 'development_rules island_development.build development_ui tile_action_menu.quote'
+// 资料路径以本页所在目录为起点。
+const story = 'design/嵌套叙事故事线设计-2026-12-12.html'
+const docking = 'mechanics/SHIP_DOCKING.md'
+// 各条目按“入口、搭建步骤、检查方法、源码、测试、关联资料”排列。
+group = '建筑与设施'
+add('grapple','抓钩小屋','B 开发 → 抓钩小屋 → 空地建造 → Q 选抓钩，左键发射',[
+ ['确定建造条件','只允许一座。校验科技、空地、耐久和费用，再把小屋与等级写入地块。建成会推进爷爷的驻岛记录。'],
+ ['接上发射点','按小屋所在格找绳索起点。科技每升一级增加 96 像素射程，小屋每升一级另加 48 像素。搬迁后重新取起点。'],
+ ['让吊钩动起来','从母版分出短绳和钩头，木臂与滑轮固定。待机时摆动，发射后跟随实际位置，收回再回到木臂下。'],
+ ['接入合岛与救援','命中野岛后检查岛型和容量，再牵引、固定。离港飞船剩余电量不超过 10 E 时，可用抓钩拖回完好港口。']
+], '各试一次发射、取消、完整收回和搬迁后再发射。重复建造应被拒绝，摆动范围外的屋身保持不变。',dev+' island_development.sync main._hook_origin main._fire_hook main._update_hook','grapple_hut_preview scale_limits_test',{needs:{hook:1},build:'grapple',art:'facilities/grapple_workshop_v2',doc:'complex_ui/GRAPPLE_HUT_SWING_BRIEF.md',preview:'grapple-flight/grapple-clouds.gif',related:'swing merge rescue move'})
+add('power','引擎室 · 动力室','B 开发 → 引擎室 → 选空地 → 按方向键施加推力',[
+ ['限制数量','每级动力工程开放一座。落位后记录建筑等级，同时更新岛屿质量和爷爷的引导进度。'],
+ ['合计推力','逐座读取等级和地块健康度，受损时按比例降低输出，保留至少四分之一。再叠加动力工程每级 30% 的加成。'],
+ ['把推力接入驾驶','主场景结合总质量、方向和能源计算运动。建筑绘制时叠加飞轮和原有烟雾。']
+], '同一座岛分别在建造前、建成后、受损后试航。核对推力变化、建造数量上限和修缮后的表现。',dev+' island_development.engine_power main._engine_thrust main._draw_building','development_test inertia_test engine_wheel_integration_test',{needs:{engine:1},build:'power',art:'facilities/engine_room_v2',related:'wheel smoke drive upgrade'})
+add('water','储能室','B 开发 → 储能室 → 建成后查看顶栏能源上限',[
+ ['登记储能','将储能室写入空闲地块，可以建多座。建造和升级都会重新同步容量。'],
+ ['计算上限','从 75 E 起算，每座每级另加 75 E。总和再按储能工程每级提高 20%。'],
+ ['同步能源','重算后将现有能源限制在新上限内。补能由能源工厂单独负责。']
+], '保持科技不变，加建、升级和移除一座储能室，核对容量和当前能源。',dev+' island_development.sync main._add_energy','development_test management_test',{needs:{storage:1},build:'water',art:'facilities/energy_storage_room_v2',related:'energy core upgrade'})
+add('energy','能源工厂','B 开发 → 能源工厂 → R 选择燃料 → 查看补能状态',[
+ ['设置唯一工厂','建造时检查能源自动化和数量。建成记入首次驻岛进度，初始由玩家选择来源。'],
+ ['让选项跟随研究','水稻、番茄依赖作物能源。矿物和岩浆晶分别检查矿物能源、地热转化。'],
+ ['按周期转化','每 12 秒尝试消耗一份指定燃料。能量已满、缺料或选择停用就暂停，库存和能源栏同步刷新。']
+], '选择水稻后耗尽稻米，番茄库存应不变。再补入水稻、等到满能、选择停用，分别核对消耗。',dev+' island_development.select_fuel island_development.process_fuel island_development.render_energy','management_test development_test',{needs:{automatic:1},build:'energy',art:'../ui/elements/energy_conversion_room_orange',doc:'complex_ui/ENERGY_UI_BRIEF.md',related:'fuel drip water t-mineral_energy t-geothermal'})
+add('farm_hut','自动化管理小屋','B 开发 → 管理小屋 → 右键选水稻、番茄或暂停',[
+ ['绑定作物','建成时写入选中的作物和启用状态。小屋贴图跟随作物切换。'],
+ ['分配农田','按直线距离检查周围 2、3、4 格。跳过暂停或受损的小屋，多个正常小屋覆盖同一农田时默认补种水稻。'],
+ ['复用种植逻辑','每 6 秒检查一次农田，调用与手动种植相同的播种、收获逻辑。先收已有作物，再按当前分配补种。']
+], '把两座小屋的范围交叠。检查同一格只结算一次，缺种时等待，受损时暂停。',dev+' island_development.farm_assignment island_development.manage_farms farm_hut_ui main._work_plot','management_test production_tech_test',{needs:{agri_automation:1},build:'farm_hut',art:'facilities/farm_management_hut_rice_v1',related:'farm crops upgrade t-crop_yield'})
+add('port','探索港口 · 码头','B 开发 → 探索港口 → 选择主岛外围地块 → 右键造船',[
+ ['检查外围','在普通建造校验之外检查地块是否处于边缘。当前代码允许多个港口，探索飞船仍限一艘。'],
+ ['建立泊位','检查港口上、下、左、右相邻空间，排除被主岛或外岛占用的位置。没有空泊位时不允许造船。'],
+ ['接入服务','用专用港口地块绘制码头。飞船记录所属港口和停靠侧，在完好港口卸货、充能和维修。']
+], '分别用内陆、边缘和被挡住的边缘格试建。四侧停靠后存读档，检查朝向及货物结算。',dev+' land_systems.is_edge harbor_visual.draw exploration_ship.berths exploration_ship.dock_position','harbor_sides_test harbor_control_test',{needs:{harbor:1},build:'harbor',art:'facilities/harbor_special_tile',doc:'complex_ui/HARBOR_SPECIAL_TILE_BRIEF.md',preview:'harbor-control/02-port-menu.png',related:'ship dock repair'})
+add('core','核心室 · 核桃核心','新局生成主岛 → 查看初始储能室与配送机器人',[
+ ['标记核心地块','初始储能室所在地块带有核心标记。整岛重排固定核心位置，回收时先排除该格。'],
+ ['统一门口坐标','核心外观从母版绘制，门洞和出入口使用同一组局部坐标。配送机器人以这个入口为起点和终点。'],
+ ['接入层级与受损规则','按地块行组织绘制，机器人进门时处理前后遮挡。核心被毁会结束本局。']
+], '在整岛布局中尝试移动核心，再尝试回收核心，再观察一次出门、取货和进门。玩具收藏仍处于叙事设计阶段。','island_tiles.initial_tiles core_walnut island_courier.rest_at_core island_development.destroy_tile main._draw_islands','core_courier_depth_test island_layout_test',{art:'facilities/core_walnut',related:'courier layout toys'})
+add('upgrade','升级设施','B 开发 → 升级 → 选设施，也可从右键菜单进入',[
+ ['确定可升级类型','引擎室、储能室、抓钩小屋和管理小屋支持升级。港口和能源工厂另有规则。'],
+ ['生成报价','用当前设施等级乘以 20 金、2 木材、1 矿物。管理小屋的上限等于对应科技等级，另外三类为对应科技等级加一。'],
+ ['生效','检查上限与资源，再扣费、加级、同步射程、推力、容量或管理范围。']
+], '对照右键报价与库存差额。满级和材料不足时等级、库存均应保持。','island_development.upgrade_cost island_development.upgrade tile_action_menu.quote','management_test context_menu_test',{related:'power water grapple farm_hut'})
+add('move','搬迁设施','B 开发 → 搬迁 → 点原设施 → 点目标空地',[
+ ['记住起点','先选已有设施的地块，再选没有设施的草地或沙地。抓钩需先收回。若搬迁的是初始核心设施，核心标记跟随迁移。'],
+ ['校验目的地','港口需要外围位置和停泊状态。通过校验后支付 5 金币。'],
+ ['转移设施','移动设施与等级，管理小屋还要搬走作物和启用设置。清空旧格的设施后重新同步。']
+], '搬迁小屋后核对等级、作物与覆盖范围。失败或取消时核对旧格和金币。','island_development.click island_development.relocate','management_test development_test',{related:'layout farm_hut grapple port'})
+group = '农林、采集与能源'
+add('gather','地面采集 · 木材、石材与矿物','左侧采集或 B 开发 → 采集 → 点击主岛地块',[
+ ['识别资源','草地给种子和粮食，树木给木材和种子，沙地给石材和金币。矿石、金矿要求岛屿开拓一级，岩浆要求二级。'],
+ ['计算产出','读取地形产出表，按高效采集等级放大。岛屿开拓三级再将地面采集翻倍。'],
+ ['结算并更新地图','入库后将原格变为已采尽草地，触发配送，再重算岛屿。该格可以继续开垦或建造。']
+], '试采未成熟林木、占用格和已耗尽地块。核对各材料只入账一次。','development_rules island_development.gather island_development.gathering_multiplier island_courier.collect','development_test production_tech_test',{related:'t-development t-gathering forest farm courier',aliases:'矿石 金矿 岩浆晶 种子 伐木'})
+add('farm','开垦农田与整平','B 开发 → 开垦农田，或右键农田选择整平',[
+ ['建立田块','在完好的空地扣费，把地形改为农田，创建包含坐标、作物、状态和进度的种植记录。'],
+ ['接入交互','按坐标将地块和种植记录对应起来。空田提供播种动作，已有作物时显示收获相关状态。'],
+ ['整平退出','花 2 金币将农田恢复成普通土地，移除种植记录和田中作物。']
+], '新田播种后整平，再次开垦。检查没有残留作物或重复记录。',dev+' island_development.restore_farmland main._work_plot','development_test context_menu_test',{build:'farm',art:'terrain/farm_tile_concept_v1',related:'crops farm_hut repair'})
+add('crops','水稻和番茄 · 播种与收获','选择底部作物 → 点空田播种 → 成熟后再点收获',[
+ ['分开种子库存','空田先检查地块健康度与对应种子，只扣选中作物的一份。'],
+ ['推进生长','基础时长 45 秒，昼夜与天气修正进度。画面从五阶段图集选取作物形态。'],
+ ['结算收获','读取种下的品种，按增产倍率结算库存和金币。水稻每份 2 金，番茄每份 4 金，每次只返还一份原种子。']
+], '手种与小屋代种分别检查缺种、未成熟、受损、增产和改选另一种作物后的收获。','main._work_plot main._update_crops island_development.crop_yield crop_renderer.draw','production_tech_test management_test',{art:'crops/rice_growth_5stage_v2',related:'farm farm_hut t-crop_yield growth fuel shop',aliases:'稻米 稻种 种植 粮食'})
+add('forest','林木种植与防护林','B 开发 → 林业种植 → 空草地 → 成熟后采集或保留护田',[
+ ['种下树苗','仅空闲、完好草地可种。写入成长进度和树木耐久，恢复该格可采集状态。'],
+ ['同步成长和保护','基础成长 180 秒。按树龄、树木和地块健康、科技计算保护，取距离 2 格内最有效的一棵。'],
+ ['连接灾害与采集','天气伤害叠加预报减免，但至少保留 20%。成熟树可采，采尽后不再提供保护。']
+], '对比单树、多树、受损树和采伐后的同一块农田，确认保护取最强值。','island_development.build island_development.forest_protection island_development.weather_damage_factor land_systems.update_trees','tree_weather_preview management_test',{build:'tree',needs:{forestry:1},art:'terrain/tree_tile_concept_v2_large',related:'t-shelter t-forecast weather gather'})
+add('fuel','补能与燃料选择','R 能源面板 → 选择来源 → 查看库存和补能倒计时',[
+ ['从燃料读取库存','将水稻、番茄、矿物、岩浆晶分别接到对应库存和科技，禁用未解锁选项。'],
+ ['计算单次补能','作物和矿物按各自科技等级查表，岩浆晶每份 120 E。效果与选项说明使用同一份数值。'],
+ ['暂停与恢复','工厂就绪后每 12 秒结算一次，封顶时停止消耗。停用或缺料后不自动改烧其他资源。']
+], '在只差 1 E 满能时补给，检查只消耗一份燃料，再消耗能源观察恢复。','island_development.fuel_unlocked island_development.fuel_energy island_development.process_fuel island_development.render_energy','management_test development_test',{related:'energy water t-bioenergy t-mineral_energy t-geothermal'})
+group = '地块、布局与损伤'
+add('layout','整岛布局与三个预设','B 开发 → 整岛剪裁 / 布局预设 → 移动 → 确认应用',[
+ ['先编辑副本','给地块分配稳定编号，复制当前布局。单格、框选、交换和撤销先改草稿。'],
+ ['检查能否落地','固定核心，拒绝重叠、断开、港口被包围或压住外岛。抓钩忙碌或飞船在外时阻止应用。'],
+ ['报价后应用','按基础价加每个移动格的费用报价，确认后更新地块和作物坐标。三个预设只记录位置，随存档保存。']
+], '分别尝试取消、零移动、挪动带作物的地块、断开连接和读取旧预设，核对扣费与进度。','island_layout.begin island_layout_board.input_event island_layout.validate_layout island_layout.quote island_layout.apply save_slots','island_layout_test',{needs:{layout:1},doc:'complex_ui/ISLAND_LAYOUT_SMOKE_BRIEF.md',related:'move trim core save'})
+add('trim','剪裁地块','B 开发 → 剪裁 → 再点同格确认',[
+ ['移除前试算','排除设施和最后一格。临时去掉目标，从核心沿上下左右检查剩余地块是否全部连通。'],
+ ['收取费用','抓钩已收回且位置合法时扣 2 金、1 木材，删除目标，不返还未收获的作物。'],
+ ['刷新可用容量','重算岛形、质量与剩余格数，更新镜头和相关操作。']
+], '尝试删除连接两片岛的唯一地块，应拒绝。再剪掉普通边缘格并检查剩余容量。','island_development.can_trim island_tiles.connected_cells island_development.trim','scale_limits_test development_test',{needs:{terraform:1},related:'recycle layout merge'})
+add('recycle','回收建筑或地块','B 开发 → 回收 → 选择目标并确认',[
+ ['分清对象','核心禁用。抓钩收回后，有建筑的格子走拆除路径，空地走整格移除路径。'],
+ ['拆建筑','收取剪裁费用，清空设施、等级和管理设置，保留地块并转为已耗尽草地。'],
+ ['回收空地','先检查连通性。按加固投入及科技返还 25%、45% 或 65%，未加固则返一份石材。']
+], '分别用核心、设施、未加固地块和已加固地块试验，核对数量和返还。','land_systems.recycle_reason land_systems.refund land_systems.recycle','development_test mechanics_update_test',{needs:{recycling:1},related:'trim armor core'})
+add('armor','地块加固','B 开发 → 加固 → 点选完好地块',[
+ ['开放加固次数','科技每级开放 3 次，最多 15 次。未修好、达到本级上限或满级时提示原因。'],
+ ['累积投入','首级花 2 金、1 石材，之后逐次翻倍。付款后记录地块已投入的资源，供回收使用。'],
+ ['联动耐久','每次增加 20 点耐久上限并补到新上限，撞墙时按加固等级减轻反冲。']
+], '检查第一次加固从 100 到 120，第四次需二级科技。撞墙和回收分别核对效果。','land_systems.reinforce development_rules.tile_max_hp ring_wall.collide_island','mechanics_update_test ring_wall_test',{needs:{reinforcement:1},related:'wall repair recycle'})
+add('repair','修缮与地块崩落','碰撞或天气受损 → B 开发 → 修缮 → 点损坏地块',[
+ ['记录损伤','地块耐久变化会影响建筑输出和农田操作。树木还要单独记录树体损伤。'],
+ ['按类别报价','按地块类型和损伤比例算价，检查材料后修复。完好地块无需付费。'],
+ ['处理归零','移除损毁格及与核心断开的部分，更新主岛。核心毁坏结束本局，抓钩设施毁坏会中止牵引。']
+], '检查修缮前后的田地与建筑。另用测试局验证断开的岛块和核心损毁。','island_development.damage_cell island_development.repair_cost island_development.repair island_development.destroy_tile island_development.prune_disconnected','mechanics_update_test ring_wall_test',{related:'armor wall core shiprepair'})
+group = '航行与世界'
+add('drive','浮岛驾驶与惯性','建成引擎室 → 按 WASD 或方向键 → 松键滑行',[
+ ['计算可用动力','汇总引擎输出、岛屿质量、能耗优化和当前能源。方向输入产生推力。'],
+ ['推进物理状态','按物理时间步更新速度和位置，松键后逐步减速。把真实位移传给镜头和航行音效。'],
+ ['处理接触','检查地块轮廓与外岛、环墙的接触，按接触方向和速度结算，再更新岛屿状态。']
+], '比较空岛与扩建后的加速、松键滑行、无能源输入和贴边碰撞。','movement_settings main._apply_movement main._check_collisions island_physics','inertia_test island_test',{doc:'complex_ui/INERTIA_BRIEF.md',related:'power t-efficiency brake music'})
+add('brake','紧急制动','航行中按空格',[
+ ['判断能否制动','速度太低时拒绝。按质量和制动配置计算耗能，能源不足时提示。'],
+ ['进入制动','启动制动状态、短暂操作停顿和画面反馈，停止引擎循环音。'],
+ ['结算损失','从未收获农田中扣除 30%，向上取整且不超过 8 份，清空相应进度并提示实际损失。']
+], '静止、低电、空田和多块有作物的场景分别操作，核对能源与损失上限。','main._emergency_stop main._apply_movement movement_settings','inertia_test interaction_audio_test',{related:'drive crops sounds'})
+add('merge','抓钩牵引、对接与合岛','建抓钩小屋 → Q → 左键命中外岛 → 等待固定',[
+ ['发射和锁定','用小屋位置与射程发射。普通小岛可直接牵引，大型、超级岛分别要求岛屿对接一级、二级。'],
+ ['寻找接入位置','沿主岛边缘试放整座外岛，排除重叠格，选择最接近来向的有效位置，进入 2 秒固定。'],
+ ['检查容量再合并','锁定、开始固定和提交时都核算剩余容量。正常上限 100 格，超限保留原岛，不截取局部。']
+], '试右键收回、科技不足、刚好 100 格和超限。成功后检查地块数量、质量和外岛移除。','main._fire_hook main._target_lock_reason main._begin_island_attachment main._finish_hook scale_rules','scale_limits_test island_test',{related:'grapple t-docking world layout',aliases:'扩张 合并 大型岛 超级岛 容量'})
+add('map','天空地图、雷达与目的地','M 打开地图 → 平移缩放 → 左键标记 → M 返回手动驾驶',[
+ ['切换地图','暂停世界模拟，切换地图输入。以雷达范围和地图缩放决定显示哪些岛屿与天气。'],
+ ['坐标换算','将鼠标位置换成世界坐标，围绕指针缩放。标记写入世界位置，右键清除。'],
+ ['返回现实','恢复原镜头缩放，用方位标记提示驾驶方向。地图中的飞船也能打开管理入口。']
+], '缩放后核对标记仍指向同一位置，关闭地图后检查镜头、时间恢复及右键清除。','navigation_view.toggle_map navigation_view.zoom_map navigation_view.hover_at main._set_map_destination main._draw_destination_bearing','navigation_test large_map_test',{doc:'complex_ui/NAVIGATION_BRIEF.md',related:'t-radar camera survey pilot'})
+add('camera','镜头缩放与跟随','滚轮查看主岛 → 切换飞船视角 → 再次点击返回',[
+ ['计算取景','根据岛形和可用画面确定默认缩放，避开顶部和左侧界面。'],
+ ['分开记录','主岛画面与天空地图各自维护缩放。主岛可拉近，拉远停在默认距离。'],
+ ['选择跟随对象','跟随飞船时读船体位置，退出后恢复主岛中心。地块点击按当前镜头反算。']
+], '近景开关地图、合岛后缩放、切换飞船，核对地块指向一致。','main._adjust_zoom main._update_camera main._screen_to_world','player_zoom_test ship_rescue_test',{related:'map pilot merge'})
+add('survey','外岛观察与勘探','指向雷达内未连接的岛按 E 查看，或 B 开发 → 勘探',[
+ ['分开观察与付费勘探','E 打开详情，移开鼠标仍可读。勘探要求距离不超过抓钩射程加 200 像素。'],
+ ['首次结算','首次勘探收 8 金、1 粮食，开拓三级后为 4 金、1 粮食。按岛上资源和当前采集倍率算估值。'],
+ ['记录发现','写入已勘探标记与报告，首次勘探触发围墙线索检查。']
+], '同一座岛勘探两次，确认只扣一次费用。超出范围和合岛后核对详情关闭。','main._toggle_island_details island_development.survey main._update_context_card','interaction_fixes_test development_test',{related:'map t-development gather wall'})
+add('world','外岛生成与航区加载','驾驶主岛跨越航区 → 观察岛屿出现与离开',[
+ ['按坐标分区','世界按 640 像素航区定位。固定种子与区块坐标共同生成岛屿位置、类型、规模。'],
+ ['管理附近区域','主场景随航行刷新附近航区，复用区域数据，再建立可接触地形和抓钩目标。'],
+ ['避免重复生成','将被合并的岛与普通离开视野的岛分开处理，按环墙规则筛选地形。']
+], '跨越航区后折返，对比未采集外岛的位置和已合并外岛的消失情况。','world_layout.make_sector sector_pool main._update_world_stream ring_wall.keep_terrain','large_map_test island_test',{related:'map survey merge terrain'})
+add('wall','环墙 · 撞击、反冲与穿越','新局靠近北侧围墙 → 驾驶浮岛接触墙体 → 打开缺口',[
+ ['铺设环墙','从内到外依次是 5 格原木、4 格碎石、3 格砌块、2 格水泥、1 格合金。只处理附近墙格。'],
+ ['按接触结算','用正面速度判断撞击，达到 35 才进入伤害计算。反冲沿相邻地块递减，遇空格停止。'],
+ ['保存缺口','记录受损格、突破深度和整岛穿越状态，地图与世界共用缺口。当前穿过后仍能继续航行。']
+], '在正向、斜向和旧档缺口各走一次。对照穿越标记与读档后的墙格，区分当前表现和设计中的结局。','ring_wall.layer ring_wall.collide_island thick_wall.apply_recoil ring_wall.snapshot ring_wall.restore','ring_wall_test',{related:'wallart armor repair ending',aliases:'厚墙 破墙 突破'})
+group = '港口与探索飞船'
+add('ship','建造探索飞船','研究探索飞船 → 建好探索港口 → 右键港口或 B 里的飞船 → 建造',[
+ ['选定母港','找到已建的完好港口，检查至少一个空泊位。全岛限一艘，多个港口可以选择出发地点。'],
+ ['初始化船体','按建造报价扣款，设为停泊、100 耐久、空舱和零电量，按泊位确定位置。'],
+ ['准备派遣','停泊时每秒最多从主岛转移 25 E，充到 500 E 才能自动派遣。派遣前查找雷达内 2000 像素以内的可采矿岛。']
+], '试造第二艘、无空位、港口受损、未充满和附近无矿岛。检查拒绝原因与实际扣款。','development_rules exploration_ship.construct exploration_ship.launch_reason exploration_ship.launch exploration_ship.update','harbor_control_test ship_docking_test',{needs:{exploration:1},build:'ship',doc:docking,related:'port pilot dock cargo rescue',aliases:'探索船 采集船 造船'})
+add('pilot','驾驶飞船与停泊','切到飞船视角 → WASD 驾驶 → 靠近空泊位减速',[
+ ['分配方向输入','跟随飞船时方向键交给飞船，主岛停止接受该方向推力。切回时恢复主岛输入。'],
+ ['模拟载重','用载荷占比计算质量、速度和加速度，逐段检查经过的地块。仅有动力且发生位移时绘制推进效果。'],
+ ['识别停靠','检查完好港口和空位，从对应侧低速驶入，记录港口及停靠侧。自动返航也要找到可用泊位。']
+], '在四个方向分别试停，测试遮挡泊位、切换视角、满载减速及存读档。','main._physics_process main._toggle_ship_view exploration_ship.manual_move exploration_ship.berths exploration_ship.restore','harbor_sides_test harbor_control_test',{doc:'complex_ui/HARBOR_CONTROL_BRIEF.md',preview:'harbor-control/04-ship-status-controlled.png',related:'port ship cargo shipart'})
+add('dock','派遣、对接采集与返航','B → 飞船 → 派遣采矿 → 靠近后点「对接并采集」',[
+ ['选择矿岛','按探索等级筛选普通、大型、超级岛，取可用范围内最近目标。按真实地块轮廓接近。'],
+ ['等玩家确定','边缘距离在 24 像素内且相对速度低于 20 时检查对接。按钮确认前不消耗矿点。'],
+ ['开采和返航','按高效采集等级设置间隔，每次检查剩余货舱。货满、采尽或需保留回程电量时返航。'],
+ ['卸货','在完好港口停稳，把船上各类资源计入主岛库存，清空货舱，触发配送和充能。']
+], '从派遣走到入库。检查未确认不采矿、坏港不卸货、修好后只入账一次。','exploration_ship.launch exploration_ship.can_dock exploration_ship.dock_island exploration_ship.mine_once exploration_ship.update','ship_docking_test',{doc:docking,preview:'ship-docking/01-contact.png',related:'ship cargo overflow port courier'})
+add('cargo','飞船货舱与扩容','T → 港口与探索 → 飞船扩容 → B 查看飞船载货状态',[
+ ['共用容量表','基础 240 份，三级 1,000 份，十级 10,000 份。研究改变容量等级，满级仍保留 500 E 电池。'],
+ ['连接载重与耗电','汇总各类货物。速度按载货比例从空载 150 降到满载 50 像素每秒，每个矿点耗电为 288 除以当前容量。'],
+ ['同步外观和文字','同一份货重与容量决定空载、未满、满载。管理面板、船身贴图、下一批采集检查都取当前值。'],
+ ['保存与返港','记录货物和等级，旧档缺字段时回到基础容量。卸货后库存增加，船身恢复空载。']
+], '在 0、半舱和满舱分别看速度与船身。十级装满后存读档再返航，核对货物总数。','development_rules exploration_ship.capacity exploration_ship.load_weight exploration_ship.speed exploration_ship.cargo_state exploration_ship.snapshot save_slots.validate','ship_docking_test ship_states_test',{needs:{ship_capacity:1},doc:docking,preview:'ship-docking/03-capacity-tech.png',note:'游戏说明里还留有“最高 1000 份”的旧表述。这里按现行容量表列出，说明修订已暂缓。',related:'ship dock overflow shipart',aliases:'仓库 载重 满载 仓容 货仓'})
+add('overflow','货舱超载确认','采矿时下一批装不下 → 查看丢弃清单 → 继续或返航',[
+ ['先预估','在消耗矿点之前，按产出顺序将下一批拆成装得下和要丢弃的两部分。'],
+ ['暂停并分支','选择继续才消耗本次矿点和采矿电量，只装能放下的部分。选择返航则保留原货物和当前矿点。'],
+ ['跨存档保留选择','保存正在等待的状态和对接位置，重新载入时仍需玩家选择。']
+], '只剩 2 格，遇到 4 石材和 4 矿物。继续时应装入 2 石材，明确提示丢弃另 2 石材和 4 矿物。','exploration_ship.next_batch exploration_ship.confirm_overflow exploration_ship.recall exploration_ship.mine_once exploration_ship.restore','ship_docking_test',{doc:docking,preview:'ship-docking/04-overflow-warning.png',related:'dock cargo save'})
+add('shiprepair','飞船碰撞与维修','碰撞后返回完好港口 → 飞船管理 → 维修',[
+ ['沿移动路径检测','对船体和实际地块检查整段运动，按接触方向速度判定损伤，低于 35 像素每秒免伤。'],
+ ['区分损坏和毁坏','一次扣 20 至 60 耐久。耐久归零清除船和货物，回到可重新建造状态。'],
+ ['停稳后维修','按缺失耐久每点 10 金，木材和矿物各按缺失量除以 10 向上取整。恢复耐久，充能另行计算。']
+], '损失 21 点时核对 210 金、3 木材、3 矿物。再测在外无法维修和毁坏后重建。','exploration_ship.move_with_collisions exploration_ship.impact exploration_ship.repair_cost exploration_ship.repair','ship_docking_test',{doc:docking,preview:'ship-docking/02-damaged.png',related:'port ship rescue'})
+add('rescue','飞船低电量救援','离港且电量不超过 10 E → 用抓钩拖回，或 B → 飞船 → 紧急救援',[
+ ['共享求救条件','船已建好、离开港口且电量不超过 10 E 时允许求救。飞船状态和爷爷相关话题都读取这个判断。'],
+ ['抓钩拖回','要求完好港口、可用泊位和抓钩小屋。拖动消耗主岛能源，货越重牵引越慢。'],
+ ['付费救回','基础 5,000 金，距离每 80 像素加 100 金，不足按一段。确认时重算价格，距离变化需重新报价。'],
+ ['回到港口','保留货物，转入正常卸货与充能。仍有电时，允许玩家选择继续航行。']
+], '12 月 13 日测试包记录 44 项图形模式检查通过。10.01 E 不能求救，10 E 和近零电量可以。救回保留货物和余电。','development_rules exploration_ship.stranded exploration_ship.charge_text exploration_ship.update_tow exploration_ship.emergency_rescue merchant_story.choose','ship_rescue_test merchant_test',{status:'已有验收记录',doc:docking,preview:'飞船救援-20261213/03-rescue-confirmation.png',record:'飞船救援-20261213/package-ui.log',related:'port grapple cargo elder',aliases:'没电 电量耗尽 拖船 求救'})
+group = '爷爷、叙事与交易'
+add('elder','风车帽爷爷 · 点选对话','新局右下角「聊聊」→ 三选一 → 读回复并接着聊',[
+ ['写好问答','按剧本拆为十章，每章三段、每段三个问题，共 90 条预写回复。移除自由输入，保留商店数量输入。'],
+ ['挑选章节','根据首次驻岛、回访、田况、能源、飞船、墙体和已读记录选章。首次驻岛优先从土地聊起。'],
+ ['把选择接到头像','按钮绑定原话题序号。点选后播放相应表情，记录选项，下一段将同一条线的话题放到前面。'],
+ ['让进度可恢复','保存章节、段落、选项和已读记录。收起或读档后接着聊，完成一章后记录已读。']
+], '12 月 13 日验收记录显示，图形模式 452 项检查通过，已用改动前的测试存档在解压包里继续对话并打开商店。','merchant_story.choose merchant_market._chat_topics merchant_market._reply merchant_story.answer merchant_story.snapshot merchant_story.restore','merchant_test',{status:'已有验收记录',doc:'design/风车帽爷爷到访剧本.md',preview:'爷爷点选对话-20261213/reply.png',record:'爷爷点选对话-20261213/验收.md',related:'visit portrait shop save package',aliases:'聊天 闲聊 对白 NPC 老人'})
+add('visit','驻岛引导、告别与回访','新局遇见爷爷 → 建成三种设施 → 告别 → 等待回访',[
+ ['跟踪建设','在建造成功时记录引擎室、能源工厂、抓钩小屋。顺序不限，同一设施不重复计数。'],
+ ['切换告别','三种均已建成后，等待挡住告别的操作界面关闭，再收起话题和播放告别。'],
+ ['调度回访','墙内等待 210 秒后再来，常规停留 75 秒。浏览商店时也计时，离开后关闭交易。']
+], '换建造顺序，中途存档，再检查告别与回访时机以及墙外限制。','main._update_merchant island_development.build merchant_arrival_greeting save_slots','merchant_test',{doc:'design/风车帽爷爷到访剧本.md',related:'power energy grapple elder shop'})
+add('shop','商店、购买与出售','爷爷在岛上时点「商店」→ 选买卖 → 输入份数 → 确认',[
+ ['建立报价','按商品绑定单价、计价单位和库存。旅行补给按包，其余按份计算。'],
+ ['限制数量','输入正整数后展示总价。超出金币或可售库存时禁用交易按钮。'],
+ ['再次校验','点击时再看商人是否还在、金额是否有效，才扣款或扣货并更新库存。']
+], '购买 7 矿物应花 245 金。核对零、空白、超余额和商人离开瞬间都不会多扣。','merchant_market._offer merchant_market._quote merchant_market._trade island_development.trade_buy island_development.trade_sell_crop','merchant_test',{preview:'爷爷点选对话-20261213/shop.png',related:'visit elder crops gather',aliases:'交易 商人 补给 种子'})
+add('portrait','爷爷肖像与表情','出现到访提示、选择话题或完成交易时切换表情',[
+ ['准备动作表','从已有角色图集中按动作名选择格子，区分待机、害羞、提醒、问候等动作。'],
+ ['绑定对话事件','回复逻辑同时传递台词和表情名。气泡负责排版，肖像绘制负责动作。'],
+ ['保留独立入口','分别处理聊天开合、到访和离开，避免商店数量输入受聊天调整影响。']
+], '从新局点第一章第三个话题，检查害羞反应、气泡边界和下一段顺序。','merchant_market._reply merchant_arrival_greeting merchant_dialogue_portrait.react merchant_dialogue_portrait._draw','merchant_portrait_preview merchant_test',{doc:'complex_ui/MERCHANT_PORTRAIT_BRIEF.md',preview:'爷爷点选对话-20261213/opening.png',related:'elder visit shop'})
+group = '画面、动画与天气'
+add('swing','抓钩摆动与飞出','小屋待机 → 发射 → 牵引或取消 → 回到挂点',[
+ ['从母版拆出钩头','按原图裁切框提取短绳、连接件和钩头，清掉底图对应区域。屋身、木臂、滑轮保留原图。'],
+ ['固定转轴','在裁切框内以 (976, 195) 为轴，周期 2.4 秒，最大摆角 14°。先画吊件，再由屋身遮挡。'],
+ ['切换飞行位置','待机在屋檐下绘制。发射时改用抓钩真实坐标，同一张贴图随钩头返回。']
+], '用主场景绘制入口比较待机、飞出、回收以及屋身保护区域。预览中的飞行采用半速。','main._grapple_body main._hook_sway_angle main._draw_hook_sprite main._queue_flying_hook','grapple_hut_preview',{art:'facilities/grapple_workshop_v2',doc:'complex_ui/GRAPPLE_HUT_SWING_BRIEF.md',preview:'grapple-flight/grapple-clouds.gif',related:'grapple merge'})
+add('wheel','动力室飞轮','引擎室建成 → 正常尺寸观察轮辐旋转',[
+ ['锁定能动区域','保留原轮圈、连接杆、轴帽和烟雾。只清理旧轮辐遮住的局部铜色像素，用邻近暗色补背衬。'],
+ ['按轴心生成轮辐','按母版颗粒生成旋转形状，排除被前景遮住的部分，缓存 128 个角度。'],
+ ['合成到实际建筑','主场景按每秒 2.8 弧度驱动轮辐。屋身仍取原图，烟雾继续由原逻辑单独绘制。']
+], '原验收对整栋与局部各采 80 帧，连接杆、烟雾及授权区域外差异均为 0 像素。','engine_room_animation.load_assets engine_room_animation._build_phase engine_room_animation.draw main._draw_building','engine_wheel_clean_preview engine_wheel_integration_test',{art:'facilities/engine_room_v2',doc:'complex_ui/ENGINE_ROOM_CLEAN_BRIEF.md',preview:'engine-wheel-clean/flywheel-detail.gif',record:'engine-wheel-clean/verification.json',status:'已有验收记录',related:'power smoke'})
+add('drip','能源工厂试剂滴落','建成能源工厂 → 观察试剂管中的液滴',[
+ ['定位局部区域','读取橙色工厂母版，指定游戏裁切框和液滴可见范围。管口套环保留在前景。'],
+ ['生成运动','按 1.8 秒周期计算成滴、下落和消失，用四像素步长绘制加速下落。'],
+ ['复用同一绘制函数','工厂界面和主场景都调用同一液滴绘制函数。工厂实际燃料结算由独立计时器负责。']
+], '对齐同一时刻的母版与实际输出，核对套环、管外区域和建筑其他部分。','energy_conversion_ui.draw_element energy_conversion_ui._draw_liquid main._draw_building','reagent_drip_preview energy_conversion_drop_preview',{art:'../ui/elements/energy_conversion_room_orange',doc:'complex_ui/REAGENT_DRIP_BRIEF.md',related:'energy fuel'})
+add('smoke','烟囱烟雾与飓风','对比普通风与飓风中的建筑烟囱',[
+ ['跟随原建筑','按不同建筑的烟囱位置确定发射点。管理小屋没有烟囱，直接跳过。'],
+ ['计算烟朵','四朵烟按相位错开。普通风时沿用原漂移，飓风时增加偏移、横向拉伸并提前消散。'],
+ ['接回画面','主场景按建筑状态绘制，布局与正常画面沿用建筑绘制逻辑。']
+], '同时间对照晴天和飓风，检查烟雾变化以及屋身、灯光、飞轮不变。','main._smoke_puff main._draw_chimney_smoke main._draw_building','cyclone_smoke_preview',{doc:'complex_ui/ISLAND_LAYOUT_SMOKE_BRIEF.md',related:'weather power wheel'})
+add('weather','天气、灾害与昼夜','主岛进入天气区 → 顶栏和地图更新 → 影响作物与环境',[
+ ['生成移动天气区','按世界位置、时间与天数生成区域。第 1 至 5 天近处降水区的灾害合计概率为 0.5%，之后为 52%。'],
+ ['选择当前天气','重叠区域按优先级选天气，再结合昼夜、预报与防护林计算作物生长和损伤。'],
+ ['分发反馈','将同一时刻的天气传给顶栏、天空地图、雨雪闪电、烟雾、环境声和配送机器人。']
+], '对比第 5 与第 6 天，来回越过降水边界，检查作物、声音与图标一致。','weather_system.precipitation weather_system.regions main._update_zones main._update_weather_hazards main._growth_multiplier','early_weather_test tree_weather_preview nature_audio_test',{related:'forest crops ambience smoke t-forecast',aliases:'晴天 阴天 下雨 下雪 飓风 雷暴 夜晚'})
+add('courier','配送机器人与核心门','采集、收获或卸货 → 机器人前往地块 → 返回核心室',[
+ ['接收取货目标','采集、收获和卸货完成时传入地块坐标，机器人更新当前目标。实际库存由原操作结算。'],
+ ['处理飞行与避险','根据主岛地块规划路线，取货后飞回。恶劣天气触发回家避险，暂不接新任务。'],
+ ['处理门口遮挡','按门口位置更新门的开合和机器人显露比例，结合建筑所在行决定绘制顺序。']
+], '连续采集、进门时切换天气、再回晴。检查机器人前后层级和库存没有重复增加。','island_courier.collect island_courier._advance_flight island_courier._update_door core_walnut','island_courier_test core_courier_depth_test',{doc:'complex_ui/COURIER_SHELTER_BRIEF.md',related:'core gather dock depth',aliases:'搬运 小人 快递'})
+add('terrain','地形母版与地块接缝','主岛或外岛生成 → 铺地 → 拼接相邻地块',[
+ ['选择原图','按草地、农田、沙地、矿石等类型加载母版，以 80 × 64 世界像素为逻辑格。树木地面沿用草地。'],
+ ['找相邻边','按占用格判断裸露边缘，保留外沿和土层，内部按相邻材质补接缝。'],
+ ['缓存与重画','将地形绘制命令按行缓存，移动镜头时复用。地形改变后更新缓存和遮挡。']
+], '近景和远景分别看横纵接缝、农田边缘和外轮廓。原地采集后地面应立即刷新。','pixel_terrain.load_sources pixel_terrain.draw_original pixel_terrain.draw_join terrain_mesh_cache.prepare','terrain_visual_test render_performance_test',{art:'terrain/grass_tile_concept_v1',doc:'STYLE_GUIDE.md',related:'world depth performance'})
+add('depth','建筑、树木与飞船遮挡','放大后观察前后两排地块及移动的飞船',[
+ ['区分地面与立体对象','地面按格铺设，树木、建筑和移动对象分别计算深度。'],
+ ['排入同一场景','根据世界位置和落脚行确定绘制顺序，让前排遮挡后排。机器人在门口时再处理局部遮挡。'],
+ ['独立绘制提示','地块标记和操作提示在世界层之上显示，保持可读。']
+], '沿同一行横移，再从建筑前后穿过。检查重叠关系、门洞与飞船状态。','main._row_depth main._queue_depth main._draw_depth_layers main._queue_player_decor','island_y_sort_test core_courier_depth_test',{doc:'complex_ui/ISLAND_Y_SORT_BRIEF.md',related:'courier shipart terrain'})
+add('growth','作物生长表现与风摆','播种后观察水稻或番茄由幼苗变成熟株',[
+ ['定位每个阶段','分别记录两张图集的五个裁切框。每个框完整保留植株，避免均分图集截断叶片。'],
+ ['接到生长进度','按农田进度选阶段，贴合地块基线绘制，播种和收获时刷新画面。'],
+ ['叠加风摆','作物渲染器从植株形状建立网格，把时间和风力传给着色器。']
+], '比较两种作物的各个阶段、根部位置和收获后空田。','main._draw_crop_plants crop_renderer.begin_frame crop_renderer._make_mesh crop_renderer.draw','terrain_visual_test production_tech_test',{art:'crops/tomato_growth_5stage_v2',doc:'../../game/shaders/crop_wind.gdshader',related:'crops farm weather'})
+add('shipart','飞船外观、货物与推进器','空载出港 → 装货 → 满载返港 → 卸货',[
+ ['准备船身绘制','飞船首次需要显示时加载推进器绘制组件，并建立独立画面供世界场景使用。'],
+ ['读取载重状态','用当前货重和有效容量区分三种外观。状态变化时把结果送给船身绘制组件。'],
+ ['叠加移动反馈','按移动方向和实际位移更新尾气。停泊或没有动力时停止，船体和状态信息分别绘制。']
+], '核对空载、未满、满载、返港恢复，以及切换驾驶视角前后的状态牌。','exploration_ship.ensure_visual exploration_ship.cargo_state exploration_ship.update_exhaust exploration_ship.draw_ship exploration_ship.draw_status','ship_states_test harbor_control_test',{doc:'../../game/art_templates/complex_ui/collector_thrusters.gd',related:'cargo pilot depth',aliases:'尾气 采集船'})
+add('wallart','墙块素材、连接与投影','驶近环墙 → 观察五种材料的接缝、阴影和缺口',[
+ ['映射材质','按到环心的距离确定材料层，将原木、碎石、砌块、水泥、合金分别接入墙面。'],
+ ['同步缺口','围墙绘制和碰撞都读取墙块状态。受损和击穿后更新显示范围。'],
+ ['分层绘制','先处理内侧阴影，再绘制世界墙面。天空地图单独表现环墙及缺口。']
+], '在直段、斜段和缺口处检查边缘连续性、阴影及地图对应关系。','ring_wall.layer ring_wall.draw_shadow ring_wall.draw_world ring_wall.draw_map','ring_wall_test wall_cloud_test ring_wall_depth_preview',{doc:'complex_ui/WALL_ART_INTEGRATION.md',related:'wall terrain depth'})
+group = '界面与音频'
+add('hud','顶栏、工具栏与操作入口','新局上方资源栏和左侧工具栏',[
+ ['建立界面','主场景创建天气背景、时间、资源统计和工具按钮，分别绑定点击入口。'],
+ ['同步状态','按游戏库存、能源、天数和工具选择更新文本与图标，面板打开时调整操作入口。'],
+ ['切换与取消','键盘快捷键和点击进入对应工具，复核关闭面板后能否继续操作地块。']
+], '检查最左列、顶部资源、收起和恢复操作，避免遮挡右下角聊天入口。','main._build_hud hud_backdrop main._update_hud main._unhandled_input','left_ui_test development_ui_test',{doc:'complex_ui/LEFT_UI_BRIEF.md',related:'menu techtree map save',aliases:'HUD UI 帮助 图标'})
+add('menu','开发面板与右键菜单','B 打开开发面板，或右键主岛某格',[
+ ['收集可用动作','按地形、建筑、受损情况和种植状态生成操作列表。港口、管理小屋、能源工厂有专属动作。'],
+ ['给出报价和限制','读取资源表、前置科技和目标状态，显示实际费用与不可用原因。'],
+ ['调用游戏操作','把选择传给原建造、修缮或农业函数，结束后刷新列表并让菜单保持在屏幕内。']
+], '分别选择边缘空地、农田和设施，核对按钮、错误提示、取消和实际扣费。','development_ui.render tile_action_menu.actions_for tile_action_menu.quote tile_action_menu.activate island_development.click','context_menu_test development_ui_test',{doc:'complex_ui/DEVELOPMENT_UI_BRIEF.md',related:'hud techtree farm repair'})
+add('techtree','科技树与研究扣费','T → 选择六个分类之一 → 查看前置 → 研究',[
+ ['登记科技节点','规则表记录名称、等级上限、首级报价、前置和效果。界面单独决定分类和节点位置。'],
+ ['绘制依赖','从前置关系生成连线和锁定状态，详情卡可以跳到其他分类的前置科技。'],
+ ['执行研究','核对等级、前置和资源，付款后提升一级并重新同步岛屿。生产类科技采用单独报价表。']
+], '跨分类跳转前置，比较报价与库存差额。检查资源不足、达到上限、存读档。','development_rules.research_cost technology_tree_ui.render island_development.research island_development.sync','technology_tree_ui_test production_tech_test',{doc:'complex_ui/TECH_UI_BRIEF.md',related:'t-engine t-hook t-ship_capacity t-layout t-gathering'})
+add('music','停靠与航行配乐','进入游戏 → 稳定停靠或航行 → 天气或移动状态改变',[
+ ['准备成品','停靠和航行音轨分别作为游戏资源载入，外部曲库保留同名成品与可编辑曲谱。'],
+ ['挑选曲目','根据实际位移和速度判断停靠或航行。雷暴、雪天和飓风时退出常规配乐。'],
+ ['控制切换','停靠等待 15 秒，航行等待 10 秒。状态改变时淡出重选，停靠曲播完后间隔 10 秒再播。']
+], '分别试听短暂停靠、持续航行、滑行和进入灾害区，确认没有重叠启动。','main._update_island_audio interaction_audio.update_music interaction_audio._on_music_finished','interaction_audio_test',{doc:'design/游戏声音审阅表.html',related:'ambience sounds drive',aliases:'音乐 BGM 曲谱'})
+add('ambience','天气、风声与雷声','驶入雨区、离开雷暴或减速停靠',[
+ ['绑定自然音轨','按天气选择底噪，近处雨滴独立播放。移动风跟随真实速度。'],
+ ['交叉过渡','新天气渐入，旧天气渐出。滑行仍能听到风，完全停下后减弱。'],
+ ['闪电和雷声分开','闪光后延迟播放雷声。如果中途离开雷暴区，取消待播雷声。']
+], '测试标题静音、雨区边界、雷暴中途离开和游戏结束后停止。','nature_audio.update_ambience nature_audio.lightning_flash nature_audio.reset main._update_island_audio','nature_audio_test',{doc:'design/游戏声音审阅表.html',related:'weather music sounds'})
+add('sounds','操作音、引擎与绞盘','点击操作、收获、建造、驾驶或拖动时触发',[
+ ['绑定反馈','一次性操作按事件取音效。拒绝和碰撞设置短间隔避免重复叠响。'],
+ ['区分持续动作','引擎和绞盘分别维护循环声，按实际运动和抓钩状态启停。'],
+ ['收尾','打开暂停界面或中断动作时收起循环声，面板开关另发出提示。']
+], '连续点击、反复切换工具、拖动中松开和打开地图，检查漏音或残留。','interaction_audio.play_cue interaction_audio.set_loop interaction_audio.quiet_loops main._physics_process','interaction_audio_test',{doc:'design/游戏声音审阅表.html',related:'music ambience grapple'})
+group = '存档、性能与交付'
+add('start','新局与主场景','打开 Godot 工程 → 运行主场景 → 开始新局',[
+ ['准备基础对象','主场景加载地形、作物和设施资源，建立开发、天气、商人、飞船和存档等对象。'],
+ ['创建起始岛','生成 5 × 5 地块、中央九块农田和带核心标记的储能室。让配送机器人回到核心，载入附近世界。'],
+ ['开始模拟','开始后按物理时间步更新发展、飞船、航行、天气和碰撞。画面和界面读取同一局游戏状态。']
+], '开新局后查看 25 格主岛、农田、爷爷对话与工具栏，试一次种植、存档和继续游戏。','main._ready main._initialize_world island_tiles.initial_tiles main._start_demo main._physics_process','smoke_test island_test',{doc:'../../game/main.tscn',related:'world hud visit save'})
+add('save','五个存档位与旧档兼容','F5 → 选槽位 → 确认保存或读取',[
+ ['生成快照','收集地块、作物、科技、世界状态、墙体、飞船、布局预设和对话进度。校验后才准备写入。'],
+ ['保护原档','将摘要和数据写入临时文件，完成后备份旧档再替换。替换失败时尝试恢复原件。'],
+ ['读回本局','检查哈希和字段范围，按兼容规则补齐旧版缺失状态，再恢复各系统和画面。']
+], '用独立测试档分别验证旧版续聊、满载返航、重开布局和缺口。另查无效数据及写入失败时原档可读。','save_slots.snapshot save_slots.validate save_slots.save_slot save_slots.read_packet save_slots.load_slot','ship_docking_test merchant_test island_layout_test ring_wall_test',{related:'elder cargo layout wall'})
+add('performance','大岛渲染与性能','压力测试构造 200 格主岛，正常游戏上限为 100 格',[
+ ['固定对照条件','冻结时间、镜头、作物和输入，保留优化前近景、远景、静止和移动四组画面。'],
+ ['减少重复绘制','按行缓存地面命令和纹理，跳过视野外的行，保留原图采样和遮挡顺序。'],
+ ['复核效果','先逐像素比较，再在相同场景采样帧耗时。记录设备、分辨率、航速、视野和采样时长。']
+], '原记录在 i7-13650HX、RTX 4060 Laptop、1152×648、三倍测试航速下采样约 20 秒，最慢一帧 13.851 毫秒。低配与长时间运行仍待验证。','terrain_mesh_cache.prepare terrain_mesh_cache.row_visible main._draw_islands scale_rules','large_island_performance_test render_performance_test',{doc:'complex_ui/PERFORMANCE_200_BRIEF.md',record:'large-island-performance.json',status:'部分已验证',related:'terrain depth merge'})
+add('package','Windows 离线测试包','工程根目录 → packaging/windows_offline.py → Windows Offline 导出',[
+ ['准备依赖','核对 Godot 导出模板、引擎许可、Lucide 许可和第三方素材声明，缺项时中止打包。'],
+ ['导出与归档','按预设导出 EXE 和 PCK，连同四份许可说明写入临时压缩包，写完后再替换目标 ZIP。'],
+ ['在解压目录复核','独立启动，检查新局、对话、交易和旧存档。交付可检查的版本，正式发布由作者决定。']
+], '12 月 13 日爷爷对话版有解压包续聊记录。该记录只覆盖当时的构建，后续代码需按实际导出版本复核。','save_slots','smoke_test merchant_test',{doc:'../../packaging/windows_offline.py',record:'爷爷点选对话-20261213/验收.md',status:'已有测试包',related:'start save performance elder',aliases:'打包 发布 导出 安装包'})
+add('process','单项需求怎样推进','作者给出目标 → 制作与接入 → 验证 → 作者审看',[
+ ['确定本次权限','只讨论时记录选项并标待决定。确认试做后按指定范围制作。定稿和发布分别由作者决定。'],
+ ['核对现状','按作者最新决定、对象细则、系统规则和项目通则核对代码、素材与存档，写清玩家能看到的结果。'],
+ ['搭建与接入','复用现有规则和母版，将玩法、界面、声音及保存接到真实入口。只改本次授权范围。'],
+ ['按原路径复核','从入口走到结算，检查失败、取消、旧档和不变区。作者反馈后沿暴露问题的路径复测。']
+], '交付版本、效果、实测范围和待裁决点。待办记录结果，额外想法单独讨论。','','',{doc:'../../项目圣经.md',status:'现行约定',related:'grapple elder cargo package'})
+group = '主线设计 · 待接入'
+function design(id,title,entry,steps,decision,related) {
+  add(id,title,entry,steps,decision,'','',{doc:story,related,status:'设计已定方向',design:true})
+}
+design('diary','父亲日记与隐藏入口','设计中的主线入口 · 当前工程未见完整日记流程',[
+ ['外层入口','像素浮岛外侧设仪器框。玩家先自行探索，超过约定时间仍未发现时由日记短暂划出提示。'],
+ ['第一篇日记','父亲的记录提供提示词，与内层浮岛中玩具的发现、解读和摆放关联。'],
+ ['推进下一篇','完成谜题才可继续阅读。日记记录孩子的变化，同时提供下一轮线索。']
+], '待决定入口藏在哪里、多久后提示、如何划出归位，以及第一道谜题的具体操作。','toys puzzle ending elder')
+design('toys','玩具出现、摆放与收藏','设计中的收集线 · 依托已采集过的空地和核心室',[
+ ['出现','随游戏时间，在已采集的空地上间隔出现日常玩具。现有采集结果可用于确定候选地块。'],
+ ['选择去向','收集后可摆在浮岛上，或收藏进核心室。摆放关联日记，收藏后可能出现互动或损坏。'],
+ ['处理地块毁坏','承载岛毁坏时玩具自行转移。需要与现有地块移除和断开清理逻辑分别核对。']
+], '玩具清单、出现顺序、转移目的地和原文物素材的去留仍待决定。','gather core repair puzzle recording')
+design('puzzle','玩具解谜与章节解锁','设计中的循环 · 提示词 → 玩具 → 解谜 → 新日记',[
+ ['读取线索','已解锁的日记给出提示词。找玩具、组合或摆放的具体操作尚待选择。'],
+ ['判定解谜','解谜成功是推进日记的条件。具体匹配规则与答错反馈尚未定稿。'],
+ ['回到叙事','新日记呈现父亲观察到的反应，给出下一道线索。']
+], '待决定谜题采用哪种操作、如何判定成功，以及如何提示再次尝试。','diary toys ending')
+design('recording','核心室互动与录音带','设计中的核心室 · 收藏玩具后出现新的互动',[
+ ['等待变化','玩具进入核心室后，经过一段时间出现互动，部分玩具会损坏。'],
+ ['发现声音','玩家还会发现录音带和录音机，听到孩子自己的声音。'],
+ ['保留原声意义','录音让玩家直接听见孩子，父亲日记另行呈现他的观察。']
+], '录音带内容、发现方式、播放入口和声音素材授权尚待确定。','toys core diary')
+design('ending','破墙结局与定格漫画','当前已有环墙与穿越记录，主线结局仍在设计中',[
+ ['关联撞墙反馈','将已有墙格损伤、地块损失和突破记录关联到父亲的日记。'],
+ ['判断结局时机','当前能记录整岛越过外沿。用于主线结局的确切触发判定仍待决定。'],
+ ['进入结局','按已确认方向呈现墙外物质、变换背景与定格漫画。日记恢复色彩，仪器框出现孩子的涂鸦。']
+], '待决定穿越判定，具体画面资源和动画尚待制作。','wall wallart diary puzzle')
+group = '科技研究'
+const applications = {
+ engine:['power','研究只开放建造名额。完成引擎室后，把每座的等级和健康度计入总推力。','island_development.engine_power'],
+ efficiency:['drive','每级机械耗能系数减少 0.15。比较同一岛屿相同操作的能量变化。','island_development.efficiency'],
+ storage:['water','先汇总基础容量与各储能室，再乘以科技倍率，限制现有能源不超过上限。','island_development.sync'],
+ bioenergy:['fuel','在工厂中选择作物。水稻每份按等级提供 8、15、25 E，番茄提供 20、35、55 E。','island_development.crop_energy'],
+ automatic:['energy','建好工厂，再选燃料。每 12 秒结算一次，满能和缺料都暂停。','island_development.process_fuel'],
+ mineral_energy:['fuel','能源面板开放矿物。每份按等级分别提供 36、60、90 E。','island_development.ore_energy'],
+ geothermal:['fuel','开放岩浆晶燃料。工厂选中后每份提供 120 E，实际补到上限为止。','island_development.fuel_energy'],
+ development:['gather','一、二级分别开放矿石与岩浆。三级地面采集翻倍，首次勘探金币从 8 减至 4。','island_development.gather'],
+ terraform:['trim','先检查删除目标后是否仍与核心连通，再扣费删除。','island_development.can_trim'],
+ layout:['layout','打开布局草稿。应用前检查核心、连通性、外围港口、外岛重叠与费用。','island_layout.apply'],
+ recycling:['recycle','有建筑先拆建筑。空地按加固投入与科技等级计算退回资源。','land_systems.refund'],
+ agri_automation:['farm_hut','建好管理小屋后再逐座升级。小屋等级决定 2、3、4 格管理半径。','island_development.farm_radius'],
+ forestry:['forest','在完好草地种树。成长和健康度影响周围农田保护，成熟后也可采伐。','land_systems.update_trees'],
+ gathering:['gather','按倍率增加地面产量，并用 3 秒除以倍率得到飞船采矿间隔。','island_development.gathering_multiplier exploration_ship.mining_interval'],
+ crop_yield:['crops','收获时按等级倍率计算作物和金币。每次收获仅返还一份对应种子。','island_development.crop_yield main._work_plot'],
+ reinforcement:['armor','每升一级给每格多开放 3 次加固，之后需另行付费逐格加固。','land_systems.reinforce_reason'],
+ shelter:['forest','同格覆盖取最强的树，生长与受损情况会降低保护。','island_development.forest_protection'],
+ forecast:['weather','对有利和不利的生长倍率分别修正。减灾与林木共同作用，伤害倍率最低 20%。','island_development.weather_growth island_development.weather_damage_factor'],
+ hook:['grapple','建造小屋后才有发射点。科技每次升级再加 96 像素射程并降低绞盘能耗。','island_development.sync island_development.hook_efficiency'],
+ docking:['merge','锁定外岛时按大小检查等级，大型需一级，超级需二级。同时检查主岛剩余容量。','main._target_lock_reason'],
+ radar:['map','未研究时范围 720 像素，之后依次为 1700、3000、5000。自动派船另受 2000 像素限制。','island_development.radar_range'],
+ harbor:['port','在外围空地建港口。停靠还需相邻侧没有其他地块。','island_development.build exploration_ship.berths'],
+ exploration:['ship','先准备完好港口、空泊位和造船材料。升级后开放对应规模矿岛。','exploration_ship.construct exploration_ship.deposits'],
+ ship_capacity:['cargo','从基础到十级的容量依次为 '+cargoTiers.join(' → ')+' 份。','exploration_ship.capacity exploration_ship.cargo_state']
+}
+for(const [key,rule] of Object.entries(tech)){
+ const [target,action,source] = applications[key]
+ const production = ['gathering','crop_yield'].includes(key)
+ add('t-'+key,rule.title,'T 科技树 → '+rule.category+' → '+rule.title+' · 最高 '+rule.max+' 级',[
+   ['设置科技效果',rule.effect+'。'],
+   ['核对研究报价',production?'逐级查生产科技费用表，材料按目标等级增加。':rule.max===1?'只研究一次，研究费与后续建造或使用费分开。':'每升一级，所需各项资源均为上一级的 3 倍。'],
+   ['接到「'+topics.get(target).title+'」',action]
+ ],'对照研究前后的库存、科技等级和实际效果。前置不足或满级时不能重复付款。','development_rules.research_cost technology_tree_ui island_development.research '+source,'technology_tree_ui_test '+topics.get(target).test.split(' ')[0],{needs:rule.needs,research:key,related:target+' techtree',aliases:rule.category})
+}
+const tree = document.getElementById('tree')
+const detail = document.getElementById('detail')
+const find = document.getElementById('find')
+const count = document.getElementById('count')
+const list = [...topics.values()]
+const groups = [...new Set(list.map(t=>t.group))]
+const currency = cost => Object.entries(cost).map(([key,n])=>n.toLocaleString('zh-CN')+' '+resources[key]).join(' · ')
+function fee(id,level){
+ const i = level-1
+ if(id==='gathering' || id==='crop_yield'){
+  const price={coins:productionGold[i]}, n=productionMaterials[i]
+  if(i>=1) price.wood=price.stone=n
+  if(i>=3) price.ore=Math.floor(n/2)
+  if(i>=6) price.magma=Math.floor(n/20)
+  return price
+ }
+ return Object.fromEntries(Object.entries(tech[id].cost).map(([k,n])=>[k,n*3**i]))
+}
+function jump(id,label=topics.get(id).title){
+ return '<a href="#'+id+'">'+label+'</a>'
+}
+function researchTree(needs) {
+ const rows = Object.entries(needs).map(([key,level])=>{
+  const rule=tech[key]
+  return '<li>'+jump('t-'+key,rule.title+' '+level+' 级')+'<small>'+rule.category+'</small>'+researchTree(rule.needs)+'</li>'
+ })
+ return rows.length?'<ul class="fork">'+rows.join('')+'</ul>':''
+}
+function requirements(t){
+ const {build,needs,research}=t
+ if(!needs&&!build) return ''
+ const all=new Map()
+ function visit(keys){
+  for(const [id,level] of Object.entries(keys)){
+   visit(tech[id].needs)
+   all.set(id,Math.max(level,all.get(id)||0))
+  }
+ }
+ visit(needs||{})
+ const total={}
+ for(const [id,level] of all){
+  for(let n=1;n<=level;n++) for(const [k,v] of Object.entries(fee(id,n))) total[k]=(total[k]||0)+v
+ }
+ const parts=[]
+ if(all.size){
+  const order=[...all].map(([id,level])=>jump('t-'+id,tech[id].title+' '+level+' 级'))
+  parts.push('<p>研究顺序示例　'+order.join(' → ')+'</p>')
+  if(all.size>1) parts.push('<details '+(all.size>3?'open':'')+'><summary>逐项查看前置关系</summary>'+researchTree(needs)+'</details>')
+  parts.push('<p class="price">从零研究以上科技共需 '+currency(total)+'</p>')
+ }else parts.push('<p>无前置科技。</p>')
+ if(build){
+  const place=build==='ship'?'另需已建好的完好港口和空泊位':build==='tree'?'完好的空草地':(build==='harbor'?'外围':'')+'完好且闲置的草地或沙地'
+  parts.push('<p>'+place+'。'+(build==='tree'?'种树':build==='farm'?'开垦':'建造')+'另需 '+currency(prices[build])+'。</p>')
+ }
+ if(research){
+  parts.push('<p>本项一级费用为 '+currency(fee(research,1))+'。</p>')
+  if(tech[research].max>1){
+   const rows=Array.from({length:tech[research].max},(_,i)=>'<li>第 '+(i+1)+' 级　'+currency(fee(research,i+1))+'</li>')
+   parts.push('<details><summary>各级单次研究费用</summary><ul class="fork">'+rows.join('')+'</ul></details>')
+  }
+ }
+ return parts.join('')
+}
+function link(url,caption){
+ return '<a href="'+url+'" target="_blank" rel="noopener">'+caption+'</a>'
+}
+function files(t){
+ if(!t.src&&!t.test) return ''
+ const scripts=new Map()
+ for(const item of t.src.split(' ').filter(Boolean)){
+   const [name,fn]=item.split('.')
+   if(!scripts.has(name)) scripts.set(name,[])
+   if(fn) scripts.get(name).push(fn+'()')
+ }
+ const rows=[...scripts].map(([name,fns])=>'<p>'+link('../../game/scripts/'+name+'.gd',name+'.gd')+'<code>'+fns.join('　')+'</code></p>')
+ const cases=t.test.split(' ').filter(Boolean).map(name=>link('../../game/tests/'+name+'.gd',name+'.gd'))
+ return '<details class="sources"><summary>查看实现位置与相关测试</summary>'+rows.join('')+'<p>相关脚本　'+cases.join(' ')+'</p><p class="meta">列出相关文件与函数名。测试是否通过，以验收记录为准。</p></details>'
+}
+function show(t){
+ const pre=requirements(t)
+ const steps=t.steps.map(([title,body])=>[title,'<p>'+body+'</p>'])
+ if(pre) steps.unshift([t.research?'研究前置与费用':'先备齐条件',pre])
+ steps.push([t.design?'还需决定':t.status==='已有验收记录'||t.id==='performance'?'已有验收记录':t.id==='process'?'交付与归档':t.id==='package'?'已有测试范围':'怎样检查','<p>'+t.check+'</p>'])
+ const flow=steps.map(([title,html],i)=>'<li><span class="num" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><h2>'+title+'</h2>'+html+'</li>').join('')
+ const art=t.art?'../../game/assets/pixel_v2/'+t.art+'.png':''
+ const refs=[]
+ if(t.doc) refs.push(link(t.doc,t.design?'查看故事线设计':t.doc.split('/').pop().endsWith('.gd')?'绘制组件':t.id==='package'?'打包脚本':'相关文档'))
+ if(art) refs.push(link(art,'原始素材'))
+ if(t.preview) refs.push(link('../../artifacts/game/'+t.preview,'查看实机预览'))
+ if(t.record) refs.push(link('../../artifacts/game/'+t.record,'查看验收记录'))
+ const heading='<div class="hero"><div><div class="path">空中旅人　/　'+t.group+'</div><div class="name"><h1>'+t.title+'</h1><span class="tag '+(t.design||t.id==='performance'?'warn':'')+'">'+(t.status||'已接入')+'</span></div><p>'+t.entry+'</p></div>'+(art?'<img src="'+art+'" alt="'+t.title+'素材">':'')+'</div>'
+ detail.innerHTML=heading+'<section class="treebox" aria-label="'+(t.design?'设计流程':'搭建流程')+'"><ol class="flow">'+flow+'</ol>'+(t.note?'<div class="note">'+t.note+'</div>':'')+'<div class="ref">'+refs.join('')+'</div>'+files(t)+'</section><nav class="rel" aria-label="关联项目"><h2>接着看</h2>'+t.related.split(' ').map(id=>jump(id,topics.get(id).title+' ›')).join('')+'</nav>'
+ document.title=t.title+' · 空中旅人搭建流程树'
+}
+const clean = s=>s.toLowerCase().replace(/\s+/g,'')
+function rank(t,q){
+ if(!q) return 1
+ if(clean(t.title)===q||t.id===q) return 5
+ if(clean(t.title).includes(q)) return 4
+ if(clean([t.aliases,t.id,t.src,t.test].join(' ')).includes(q)) return 3
+ if(clean(t.group).includes(q)) return 2
+ if(clean([t.entry,...t.steps.flat(),t.check,t.doc].join(' ')).includes(q)) return 1
+ return 0
+}
+function filter(){
+ const q=clean(find.value).split(/[\\/]/).pop().replace(/\.gd$/,'')
+ const results=list.filter(t=>rank(t,q))
+ const selected=topics.get(location.hash.slice(1))||topics.get('grapple')
+ const open=new Set([...tree.querySelectorAll('details[open]')].map(el=>el.dataset.group))
+ const best=q?results.slice().sort((a,b)=>rank(b,q)-rank(a,q))[0]:selected
+ count.textContent=q?results.length+' 项匹配':groups.length+' 个分支 · '+list.length+' 项'
+ tree.innerHTML=groups.map(g=>{
+   const items=results.filter(t=>t.group===g)
+   if(!items.length) return ''
+   const expanded=q||best?.group===g||open.has(g)&&!tree.dataset.query
+   const rows=items.map(t=>'<li>'+jump(t.id)+'</li>').join('')
+   return '<details data-group="'+g+'" '+(expanded?'open':'')+'><summary>'+g+'<small>'+items.length+'</small></summary><ul>'+rows+'</ul></details>'
+ }).join('')||'<p>没有找到匹配项目。试试“抓钩”“能源”或“日记”。</p>'
+ tree.dataset.query=q
+ if(!best){
+   detail.innerHTML='<p>没有匹配的项目，清空搜索可返回目录。</p>'
+   return
+ }
+ const active=tree.querySelector('a[href="#'+best.id+'"]')
+ active.setAttribute('aria-current','page')
+ const pos=active.getBoundingClientRect(),box=tree.getBoundingClientRect()
+ if(pos.bottom>box.bottom||pos.top<box.top) tree.scrollTop+=pos.top-box.top-tree.clientHeight/3
+ show(best)
+}
+function navigate(){
+ if(location.hash==='#catalog'){find.focus();return}
+ find.value=''
+ filter()
+ if(matchMedia('(max-width:750px)').matches) detail.scrollIntoView()
+ else window.scrollTo(0,0)
+}
+find.addEventListener('input',filter)
+find.addEventListener('keydown',event=>{
+ if(event.key==='Enter') tree.querySelector('[aria-current]')?.click()
+})
+document.addEventListener('click',event=>{
+ const a=event.target.closest('a[href^="#"]')
+ if(!a||a.hash==='#catalog'||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return
+ if(a.hash===location.hash){event.preventDefault();navigate()}
+})
+window.addEventListener('hashchange',navigate)
+filter()
+if(location.hash&&location.hash!=='#catalog'&&matchMedia('(max-width:750px)').matches) detail.scrollIntoView()
+</script>
+</body>
+</html>

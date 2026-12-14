@@ -1,0 +1,92 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "resolution": [
+    1152,
+    648
+  ],
+  "results": [
+    {
+      "average_ms": 10.1296,
+      "estimated_fps": 98.7205812667825,
+      "farms": 6,
+      "max_ms": 13.437,
+      "median_ms": 9.497,
+      "profile": "full",
+      "tiles": 25
+    },
+    {
+      "average_ms": 35.956,
+      "estimated_fps": 27.811769941039,
+      "farms": 21,
+      "max_ms": 43.568,
+      "median_ms": 34.378,
+      "profile": "full",
+      "tiles": 64
+    },
+    {
+      "average_ms": 37.605,
+      "estimated_fps": 26.5922084829145,
+      "farms": 28,
+      "max_ms": 39.618,
+      "median_ms": 37.239,
+      "profile": "full",
+      "tiles": 81
+    },
+    {
+      "average_ms": 52.8938,
+      "estimated_fps": 18.9058074859435,
+      "farms": 36,
+      "max_ms": 60.828,
+      "median_ms": 51.661,
+      "profile": "full",
+      "tiles": 100
+    },
+    {
+      "average_ms": 5.9078,
+      "estimated_fps": 169.267747723349,
+      "farms": 0,
+      "max_ms": 6.852,
+      "median_ms": 5.858,
+      "profile": "terrain",
+      "tiles": 100
+    },
+    {
+      "average_ms": 58.4592,
+      "estimated_fps": 17.1059473957906,
+      "farms": 39,
+      "max_ms": 65.381,
+      "median_ms": 56.619,
+      "profile": "farms",
+      "tiles": 100
+    },
+    {
+      "average_ms": 7.5492,
+      "estimated_fps": 132.464367085254,
+      "farms": 0,
+      "max_ms": 8.351,
+      "median_ms": 7.348,
+      "profile": "trees",
+      "tiles": 100
+    },
+    {
+      "average_ms": 6.0848,
+      "estimated_fps": 164.34393899553,
+      "farms": 0,
+      "max_ms": 6.885,
+      "median_ms": 5.871,
+      "profile": "facilities",
+      "tiles": 100
+    },
+    {
+      "average_ms": 82.7588,
+      "estimated_fps": 12.0833071528345,
+      "farms": 36,
+      "max_ms": 151.27,
+      "median_ms": 52.257,
+      "profile": "full",
+      "tiles": 100
+    }
+  ],
+  "samples": 5
+}

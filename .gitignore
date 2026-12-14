@@ -4,5 +4,9 @@ artifacts/
 asset-library/
 docs/*
 !docs/guides/
-tools/
+!docs/项目整体概述-*.html
+tools/**/__pycache__/
+tools/**/node_modules/
+/【当前游戏在用】美术图片/
+/【未用于当前游戏】美术图片/
 

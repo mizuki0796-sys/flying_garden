@@ -1,0 +1,37 @@
+[
+  {
+    "from": "index.html",
+    "to": "archive/mechanics/index.html",
+    "sha256": "8aa05ba79a9c135604a0b60226db7a11454c5bd00b0452db0dc53cf51e1ddd89"
+  },
+  {
+    "from": "现有机制修改表-2026-10-26.html",
+    "to": "archive/mechanics/现有机制修改表-2026-10-26.html",
+    "sha256": "452c26a81483e136bf2d01ac0de2139af8092f5c9e8c7381169fe2166d7791dd"
+  },
+  {
+    "from": "current-mechanics-review.html",
+    "to": "archive/mechanics/current-mechanics-review.html",
+    "sha256": "a6cea55a2a9951f685fc5e9b600743349b7728a5fea75dd383b4c799fe6c6112"
+  },
+  {
+    "from": "mechanics-review-2026-10-23.html",
+    "to": "archive/mechanics/mechanics-review-2026-10-23.html",
+    "sha256": "0237aa2d38b66ba66c9563c2110e1af9f753b6e4d4b0f055960fdf5f2f4a8d56"
+  },
+  {
+    "from": "flying_garden-01-浮岛移动与镜头-设计补全-v0.1.html",
+    "to": "archive/design/flying_garden-01-浮岛移动与镜头-设计补全-v0.1.html",
+    "sha256": "946f81f806c3508bc41f79f7a19b5bdb6713e974311260598e138613f88d2da9"
+  },
+  {
+    "from": "UI元素修改意见表.html",
+    "to": "reviews/ui/UI元素修改意见表.html",
+    "sha256": "263e6f07cf7a5cfebf7e906b927df139de90a6e199ebc8ba36f8c619fd03fc51"
+  },
+  {
+    "from": "mechanics-review-template.html",
+    "to": "templates/mechanics-review-template.html",
+    "sha256": "aed59d67296da427cba6f2e29245b9c3f3b3616779a543f9f081bc5328ac9411"
+  }
+]

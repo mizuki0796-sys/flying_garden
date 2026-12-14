@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《空中旅人》项目整体概述</title>
+<style>
+  :root {
+    --bg: #f2f7f1;
+    --card: #ffffff;
+    --ink: #22302a;
+    --muted: #6b7a70;
+    --green: #2f7d4f;
+    --green-soft: #e7f3ea;
+    --green-border: #cfe6d6;
+    --sky: #5b9bd5;
+    --sky-soft: #eaf3fb;
+    --amber: #d9773a;
+    --amber-soft: #fdf0e5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    padding: 32px 20px 56px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  header.hero {
+    background: linear-gradient(135deg, #2f7d4f, #3f9562);
+    color: #fff;
+    border-radius: 18px;
+    padding: 34px 34px 30px;
+    margin-bottom: 26px;
+  }
+  header.hero .kicker {
+    font-size: 13px; letter-spacing: 2px; opacity: .85; margin-bottom: 8px;
+  }
+  header.hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 10px; }
+  header.hero .sub { font-size: 15px; opacity: .95; }
+  header.hero .tags { margin-top: 16px; }
+  header.hero .tag {
+    display: inline-block; background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px; padding: 3px 14px; font-size: 13px; margin-right: 8px;
+  }
+
+  section { margin-bottom: 26px; }
+  .card {
+    background: var(--card); border: 1px solid var(--green-border);
+    border-radius: 16px; padding: 24px 26px;
+  }
+  .card h2 {
+    font-size: 18px; font-weight: 700; color: var(--green);
+    margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
+  }
+  .card h2 .no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 8px; background: var(--green-soft);
+    color: var(--green); font-size: 14px; flex-shrink: 0;
+  }
+  .card .lead { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .metric { background: var(--green-soft); border-radius: 12px; padding: 14px 16px; }
+  .metric .l { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .metric .v { font-size: 19px; font-weight: 700; color: var(--green); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--green-border); vertical-align: top; }
+  th { background: var(--green-soft); color: var(--green); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .note {
+    background: var(--sky-soft); border-left: 4px solid var(--sky);
+    border-radius: 8px; padding: 14px 16px; font-size: 14px; margin-bottom: 16px;
+  }
+  .note b { color: #2c6aa0; }
+  .warn {
+    background: var(--amber-soft); border-left: 4px solid var(--amber);
+    border-radius: 8px; padding: 14px 16px; font-size: 14px; margin-bottom: 16px;
+  }
+  .warn b { color: var(--amber); }
+
+  .layer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .layer .lv { border: 1px solid var(--green-border); border-radius: 12px; padding: 16px; }
+  .layer .lv .t { font-weight: 700; color: var(--green); font-size: 14px; margin-bottom: 4px; }
+  .layer .lv .d { font-size: 13px; color: var(--muted); }
+  .lv.outer { background: var(--sky-soft); border-color: #cfe2f2; }
+  .lv.mid { background: var(--amber-soft); border-color: #f2dcc6; }
+  .lv.inner { background: var(--green-soft); }
+
+  ul.tick { list-style: none; }
+  ul.tick li { padding: 8px 0 8px 4px; border-bottom: 1px dashed var(--green-border); display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
+  ul.tick li:last-child { border-bottom: none; }
+  ul.tick input[type="checkbox"] { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+  ul.tick li.done span { color: var(--muted); text-decoration: line-through; }
+
+  .summary {
+    background: var(--green); color: #fff; border-radius: 16px; padding: 22px 26px; font-size: 15px;
+  }
+  .summary b { font-weight: 700; }
+
+  @media (max-width: 640px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .layer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">PROJECT OVERVIEW · 2026-12-13</div>
+    <h1>《空中旅人》项目整体概述</h1>
+    <div class="sub">Godot 4.7 空岛经营游戏 · 嵌套叙事 · 自闭症题材 · 原创像素风</div>
+    <div class="tags">
+      <span class="tag">玩法底子扎实</span>
+      <span class="tag">叙事概念 9.5</span>
+      <span class="tag">代码改造待启动</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2><span class="no">1</span>项目身份</h2>
+    <p class="lead">一句话：玩法系统基本做完，叙事刚完成概念定稿，代码改造尚未启动。</p>
+    <div class="metrics">
+      <div class="metric"><div class="l">引擎</div><div class="v">Godot 4.7</div></div>
+      <div class="metric"><div class="l">类型</div><div class="v">空岛经营</div></div>
+      <div class="metric"><div class="l">体量</div><div class="v">中型</div></div>
+      <div class="metric"><div class="l">阶段</div><div class="v">叙事定稿</div></div>
+    </div>
+    <div class="note"><b>定位：</b>原创 2D 精细像素风（星露谷质感），鲜绿草地 + 米色 UI + 浅蓝天空。玩家带着自己的浮岛旅行，撞穿围墙走向主线完结。</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="no">2</span>原有工程底盘</h2>
+    <p class="lead">这是项目已经存在、且最值钱的底子——工程纪律远超一般个人项目。</p>
+    <table>
+      <tr><th style="width:110px">维度</th><th>现状</th></tr>
+      <tr><td><b>代码</b></td><td>38 个脚本 / 9974 行，其中 main.gd 单文件 2988 行（占 30%）</td></tr>
+      <tr><td><b>测试</b></td><td>59 个脚本 / 7858 行，逼近生产代码体量，每个机制都有可复现命令</td></tr>
+      <tr><td><b>资产</b></td><td>60MB 像素素材，13 张源图带 SHA-256 校验、归档命名、母版可追溯</td></tr>
+      <tr><td><b>系统</b></td><td>环墙撞击、岛屿剪裁、飞船对接、十级科技、天气灾害、爷爷叙事</td></tr>
+      <tr><td><b>纪律</b></td><td>项目圣经、AGENTS.md 开工入口、测试即文档、git 里程碑留痕</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2><span class="no">3</span>嵌套叙事（本轮核心变化）</h2>
+    <p class="lead">本项目的灵魂：一个父亲进入自闭症儿子的意识世界，玩家每一步都在拯救一个孩子和一个父亲。</p>
+
+    <div class="note"><b>一句话立意：</b>自闭症不可能会被治疗好；围墙的突破不是消除病症，而是「拯救一个孩子和一个父亲」——把孩子从封闭世界接出来，也把父亲从无力感里接出来。落点是人，不是被消除的症状。</div>
+
+    <div class="layer">
+      <div class="lv outer"><div class="t">外层 · 现实</div><div class="d">医院白色调仪器框 + 按钮，父亲的每日医疗日记（暗淡 → 逐渐有色彩）</div></div>
+      <div class="lv mid"><div class="t">中层 · 界面</div><div class="d">隐藏式日记、录音带、解密提示——不主动弹出，让玩家自己发现</div></div>
+      <div class="lv inner"><div class="t">内层 · 游戏</div><div class="d">像素浮岛 = 自闭症孩子头脑的抽象影射：浮岛、围墙、玩具、核心室</div></div>
+    </div>
+
+    <p style="font-weight:700;color:var(--green);margin:6px 0 10px;">机制 → 情感映射</p>
+    <table>
+      <tr><th style="width:38%">游戏机制</th><th>情感含义</th></tr>
+      <tr><td>撞墙受损</td><td>儿子好转，日记语气变激动</td></tr>
+      <tr><td>地块崩落 / 岛屿毁灭</td><td>转变的代价——每靠近突破一次，都要交出一些东西</td></tr>
+      <tr><td>各国文物 → 日常玩具</td><td>记忆锚点，随机浮现、可陈列、可损坏、岛毁自行转移</td></tr>
+      <tr><td>录音带（儿子声音）</td><td>儿子的主体性——第一手、不被父亲解读的声音</td></tr>
+      <tr><td>日记靠解密推进</td><td>父子故事由玩家亲手揭开，不是自动播放</td></tr>
+      <tr><td>撞穿围墙 → 世界变色 / 笔记变彩 / 仪器框涂鸦</td><td>结局：孩子实现极大转变，父子各自闭环</td></tr>
+    </table>
+
+    <p style="font-weight:700;color:var(--amber);margin:16px 0 10px;">立意红线（不可破）</p>
+    <ul class="tick">
+      <li><span>① 自闭症不会被治好，禁用「治愈/痊愈/恢复正常」</span></li>
+      <li><span>② 落点在「人」，不是「被消除的症状」</span></li>
+      <li><span>③ 儿子的声音不可被父亲定义，留白给玩家自己感受</span></li>
+      <li><span>④ 无教程、无递故事，开局只有一句「我们都是从混沌中来，向着美好走去」</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="no">4</span>当前状态（诚实的落差）</h2>
+    <p class="lead">叙事概念已经够到代表作门槛，但工程落地一行都还没动。</p>
+    <table>
+      <tr><th style="width:110px">项</th><th>状态</th></tr>
+      <tr><td><b>叙事文档</b></td><td>已定稿 → docs/guides/design/嵌套叙事故事线设计-2026-12-12.html</td></tr>
+      <tr><td><b>代码</b></td><td>一行未动（已决定代码交给他人改）</td></tr>
+      <tr><td><b>存档</b></td><td>玩具/日记/录音进度需入档，旧档必须兼容</td></tr>
+    </table>
+
+    <p style="font-weight:700;color:var(--amber);margin:16px 0 10px;">冲突待改清单（可勾选跟踪）</p>
+    <ul class="tick" id="conflicts">
+      <li><input type="checkbox"><span>爷爷系统（958 行）→ 改为父亲化身、固定话术、无智能体</span></li>
+      <li><input type="checkbox"><span>现有教程 → 删除，改为开局一句话</span></li>
+      <li><input type="checkbox"><span>各国文物素材 → 改为日常玩具</span></li>
+      <li><input type="checkbox"><span>外层医院仪器框 + 隐藏式日记（含保底划出）</span></li>
+      <li><input type="checkbox"><span>玩具系统：收集/陈列/核心室/损坏/岛毁转移</span></li>
+      <li><input type="checkbox"><span>解密系统 + 日记推进链</span></li>
+      <li><input type="checkbox"><span>录音带 / 录音机（儿子声音）</span></li>
+      <li><input type="checkbox"><span>结局 CG + 世界变色 + 笔记变彩 + 仪器框涂鸦</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="no">5</span>核心判断</h2>
+    <table>
+      <tr><th style="width:130px">维度</th><th>结论</th></tr>
+      <tr><td><b>体量</b></td><td>中型独立游戏，但系统复杂度偏大型（错配）</td></tr>
+      <tr><td><b>叙事概念</b></td><td>9.5 分，已到「代表作」级</td></tr>
+      <tr><td><b>最好预期</b></td><td>自闭症题材的标杆作品（口碑级，非商业爆款）</td></tr>
+      <tr><td><b>最大风险</b></td><td>系统太多、精力摊薄，会把天花板拖垮</td></tr>
+      <tr><td><b>下一步</b></td><td>做减法——系统去留清单，砍到只剩叙事刚需</td></tr>
+    </table>
+    <div class="warn" style="margin-top:16px;margin-bottom:0;"><b>核心判断：</b>这是一个「玩法底子扎实、叙事概念罕见、但两者还没接上」的项目。概念已经够到代表作门槛，剩下的全部风险集中在一个决定上——<b>砍不砍</b>。</div>
+  </section>
+
+  <div class="summary">
+    <b>一句话总结：</b>一台能跑 25 小时的引擎，一个 9.5 分的叙事胚子，中间缺的只是「把内容填进系统、并把系统砍到刚好」这一步。做减法，代表作够得着；继续堆，就只是又一个没做完的独立游戏坟场。
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var key = 'flying-garden-overview-checklist';
+    var boxes = document.querySelectorAll('#conflicts input[type="checkbox"]');
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    boxes.forEach(function (b, i) {
+      b.checked = !!saved[i];
+      if (b.checked) b.parentElement.classList.add('done');
+      b.addEventListener('change', function () {
+        saved[i] = b.checked;
+        if (b.checked) b.parentElement.classList.add('done');
+        else b.parentElement.classList.remove('done');
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>flying_garden · 游戏机制需求表</title>
+  <style>
+    :root {
+      --sky: #a9d9df;
+      --sky-deep: #78b7c3;
+      --cream: #fff5dc;
+      --cream-2: #f4dfb2;
+      --paper: #fffaf0;
+      --soil: #6f4935;
+      --soil-soft: #a97650;
+      --grass: #5f9d57;
+      --grass-dark: #3f7243;
+      --sun: #f4bb42;
+      --storm: #765f9b;
+      --ink: #382a24;
+      --muted: #79685f;
+      --line: rgba(74, 49, 37, .2);
+      --danger: #b95549;
+      --shadow: 0 10px 30px rgba(68, 53, 42, .12);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 9% 9%, rgba(255,255,255,.6) 0 3%, transparent 3.2%),
+        radial-gradient(circle at 92% 18%, rgba(255,255,255,.42) 0 4%, transparent 4.2%),
+        linear-gradient(180deg, var(--sky) 0 34%, #d7ead5 100%);
+      background-attachment: fixed;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 12px 22px;
+      color: #fffdf4;
+      background: rgba(50, 92, 68, .96);
+      border-bottom: 4px solid #294f39;
+      box-shadow: 0 5px 18px rgba(35, 57, 45, .24);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 270px;
+    }
+
+    .brand-mark {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: var(--sun);
+      border: 3px solid #fff3c4;
+      border-radius: 14px 14px 18px 18px;
+      box-shadow: 0 4px 0 #2a513a;
+      transform: rotate(-2deg);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: .02em;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+    }
+
+    .top-progress {
+      flex: 1;
+      min-width: 160px;
+      max-width: 440px;
+    }
+
+    .progress-copy {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      color: rgba(255,255,255,.82);
+    }
+
+    .progress-track {
+      height: 9px;
+      overflow: hidden;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #f4bb42, #ffe69b);
+      border-radius: inherit;
+      transition: width .25s ease;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 2px solid rgba(56,42,36,.72);
+      border-radius: 10px;
+      color: var(--ink);
+      background: var(--cream-2);
+      box-shadow: 0 3px 0 rgba(44,35,29,.34);
+      transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+    }
+
+    .btn:hover { background: #ffebbd; transform: translateY(-1px); }
+    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(44,35,29,.34); }
+    .btn.primary { color: white; background: var(--grass); border-color: var(--grass-dark); }
+    .btn.primary:hover { background: #70ac63; }
+    .btn.ghost { color: #fff; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.32); box-shadow: none; }
+    .btn.danger { color: #fff; background: var(--danger); border-color: #843d37; }
+    .btn.small { min-height: 32px; padding: 5px 9px; font-size: 12px; }
+
+    .app-shell {
+      width: min(1500px, 100%);
+      min-height: calc(100vh - 76px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 94px;
+      align-self: start;
+      max-height: calc(100vh - 112px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: rgba(255,250,239,.94);
+      border: 3px solid var(--soil);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow), 0 5px 0 rgba(80, 51, 35, .18);
+    }
+
+    .sidebar-head {
+      padding: 15px;
+      background: linear-gradient(180deg, #fff3cf, #f4dfb2);
+      border-bottom: 2px solid var(--line);
+    }
+
+    .sidebar-head h2 { margin: 0 0 10px; font-size: 16px; }
+
+    .search-row { display: grid; grid-template-columns: 1fr 112px; gap: 8px; }
+
+    .field-control,
+    .search-input,
+    select,
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      color: var(--ink);
+      background: #fffdf7;
+      border: 2px solid #c9ad82;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color .12s ease, box-shadow .12s ease;
+    }
+
+    .search-input, select, input[type="text"] { min-height: 40px; padding: 8px 10px; }
+
+    textarea {
+      min-height: 132px;
+      padding: 11px 12px;
+      resize: vertical;
+    }
+
+    textarea:focus, select:focus, input:focus {
+      border-color: var(--grass);
+      box-shadow: 0 0 0 3px rgba(95,157,87,.16);
+    }
+
+    .mechanic-list {
+      overflow-y: auto;
+      padding: 8px;
+      scrollbar-color: #b69570 transparent;
+    }
+
+    .group-title {
+      margin: 11px 8px 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .mechanic-item {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 35px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 5px;
+      padding: 10px;
+      text-align: left;
+      color: var(--ink);
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 11px;
+      transition: background .12s ease, border-color .12s ease, transform .12s ease;
+    }
+
+    .mechanic-item:hover { background: #f6e8c8; transform: translateX(2px); }
+    .mechanic-item.active { background: #f7d987; border-color: #996f3f; }
+
+    .mechanic-id {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      color: #fff;
+      background: var(--grass-dark);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .mechanic-name { overflow: hidden; font-size: 13px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #b7a99f;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.72);
+    }
+    .dot.started { background: var(--sun); }
+    .dot.ready { background: #5b9eb4; }
+    .dot.done { background: var(--grass); }
+
+    .sidebar-foot {
+      padding: 12px;
+      background: #f5e4bf;
+      border-top: 2px solid var(--line);
+    }
+
+    .sidebar-foot .btn { width: 100%; }
+
+    .main { min-width: 0; }
+
+    .hero,
+    .card {
+      background: rgba(255,250,240,.96);
+      border: 3px solid var(--soil);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow), 0 5px 0 rgba(80, 51, 35, .16);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 24px;
+      background: linear-gradient(135deg, #fff4d4 0 72%, #d5e7b7 72% 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 28px;
+      bottom: -36px;
+      width: 180px;
+      height: 90px;
+      background: #73aa5d;
+      border: 5px solid #4a7548;
+      border-radius: 50%;
+      opacity: .34;
+      pointer-events: none;
+    }
+
+    .eyebrow { margin: 0 0 5px; color: var(--grass-dark); font-size: 12px; font-weight: 900; letter-spacing: .12em; }
+    .hero h2 { position: relative; z-index: 1; margin: 0; font-size: clamp(25px, 3vw, 38px); line-height: 1.18; }
+    .hero p { position: relative; z-index: 1; max-width: 740px; margin: 8px 0 0; color: var(--muted); }
+
+    .hero-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 5px 10px;
+      color: #5d493d;
+      background: rgba(255,255,255,.68);
+      border: 1px solid rgba(87, 60, 43, .22);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .project-overview { margin-top: 16px; }
+
+    details.card > summary {
+      padding: 15px 18px;
+      cursor: pointer;
+      font-weight: 850;
+      list-style: none;
+    }
+    details.card > summary::-webkit-details-marker { display: none; }
+    details.card > summary::before { content: "＋"; display: inline-block; width: 22px; color: var(--grass-dark); }
+    details.card[open] > summary::before { content: "－"; }
+    .overview-body { padding: 0 18px 18px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .field label span { color: #9b8779; font-size: 11px; font-weight: 500; }
+
+    .mechanic-form { margin-top: 16px; }
+
+    .form-toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #f2dfb7;
+      border-bottom: 2px solid var(--line);
+      border-radius: 13px 13px 0 0;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .status-select { width: 116px; }
+    .priority-select { width: 105px; }
+
+    .current-state {
+      margin: 18px;
+      padding: 14px 15px;
+      background: #eef5dd;
+      border: 2px dashed #8aa16a;
+      border-radius: 12px;
+    }
+
+    .current-state strong { display: block; margin-bottom: 4px; color: var(--grass-dark); }
+    .current-state p { margin: 0; color: #57634a; white-space: pre-wrap; }
+
+    .sections { padding: 0 18px 18px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 12px;
+      padding-bottom: 8px;
+      font-size: 16px;
+      border-bottom: 2px solid rgba(111,73,53,.16);
+    }
+
+    .section-index {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      color: #fff;
+      background: var(--soil-soft);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 18px;
+      background: #f2dfb7;
+      border-top: 2px solid var(--line);
+      border-radius: 0 0 13px 13px;
+      flex-wrap: wrap;
+    }
+
+    .save-state { color: var(--muted); font-size: 12px; }
+
+    .shortcut-note {
+      margin: 14px 3px 32px;
+      color: rgba(58, 42, 34, .64);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      max-width: min(380px, calc(100vw - 40px));
+      padding: 12px 15px;
+      color: #fff;
+      background: #315f43;
+      border: 2px solid #dff2d6;
+      border-radius: 11px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state { padding: 50px 22px; color: var(--muted); text-align: center; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1050px) {
+      .topbar { align-items: flex-start; flex-wrap: wrap; }
+      .brand { min-width: 230px; }
+      .top-progress { order: 3; width: 100%; max-width: none; }
+      .app-shell { grid-template-columns: 280px minmax(0, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { position: static; padding: 12px; }
+      .brand { width: 100%; }
+      .top-actions { width: 100%; justify-content: flex-start; }
+      .app-shell { display: block; padding: 10px; }
+      .sidebar { position: static; max-height: none; margin-bottom: 12px; }
+      .mechanic-list { max-height: 330px; }
+      .hero, .card { border-width: 2px; }
+      .hero { padding: 18px; }
+      .form-toolbar, .form-footer { align-items: stretch; flex-direction: column; }
+      .toolbar-group { width: 100%; }
+      .toolbar-group .btn { flex: 1; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .sidebar, .top-actions, .form-toolbar button, .form-footer, .shortcut-note { display: none !important; }
+      .app-shell { display: block; width: 100%; padding: 0; }
+      .hero, .card { border: 1px solid #777; box-shadow: none; }
+      textarea, input, select { border: 1px solid #aaa; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">FG</div>
+      <div>
+        <h1>flying_garden</h1>
+        <p>游戏机制需求工作台 · 单文件离线版</p>
+      </div>
+    </div>
+
+    <div class="top-progress" aria-label="填写进度">
+      <div class="progress-copy"><span id="progressText">正在载入机制……</span><span id="saveIndicator">本地自动保存</span></div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost small" id="exportMarkdownBtn" type="button">导出 Markdown</button>
+      <button class="btn ghost small" id="exportJsonBtn" type="button">导出 JSON</button>
+      <button class="btn ghost small" id="importBtn" type="button">导入</button>
+      <button class="btn ghost small" id="printBtn" type="button">打印</button>
+      <input id="importInput" class="sr-only" type="file" accept="application/json,.json">
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="游戏机制目录">
+      <div class="sidebar-head">
+        <h2>机制目录 <span id="visibleCount" class="pill">17 项</span></h2>
+        <div class="search-row">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜索机制或内容" aria-label="搜索机制">
+          <select id="filterSelect" aria-label="按状态筛选">
+            <option value="全部">全部状态</option>
+            <option value="原型">原型</option>
+            <option value="未实现">未实现</option>
+            <option value="后置">后置</option>
+            <option value="可运行">可运行</option>
+          </select>
+        </div>
+      </div>
+      <nav id="mechanicList" class="mechanic-list"></nav>
+      <div class="sidebar-foot">
+        <button id="addMechanicBtn" class="btn small" type="button">＋ 添加自定义机制</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <p class="eyebrow">MECHANIC REQUIREMENTS</p>
+        <h2>把想法逐项变成可实现的规则</h2>
+        <p>左侧选择一个机制，只填写当前要讨论的内容。页面会自动保存；完成后可复制“给 Codex 的实施说明”，让修改范围保持单一而明确。</p>
+        <div class="hero-meta">
+          <span class="pill">Godot 4.7</span>
+          <span class="pill">本地保存</span>
+          <span class="pill">JSON / Markdown 导出</span>
+          <span class="pill">不上传数据</span>
+        </div>
+      </section>
+
+      <details class="card project-overview">
+        <summary>项目总要求（对所有机制生效）</summary>
+        <div class="overview-body form-grid">
+          <div class="field">
+            <label for="metaAudience">目标玩家 <span>年龄、经验、游玩场景</span></label>
+            <textarea id="metaAudience" data-meta="audience" placeholder="例如：对理财概念陌生的轻度玩家；单局 10–15 分钟。"></textarea>
+          </div>
+          <div class="field">
+            <label for="metaCoreExperience">核心体验 <span>一句话描述</span></label>
+            <textarea id="metaCoreExperience" data-meta="coreExperience" placeholder="例如：驾驶自己的浮岛，在风险天气中经营农田并建立正向现金流。"></textarea>
+          </div>
+          <div class="field">
+            <label for="metaPlatforms">目标平台与输入 <span>当前默认 Windows 键鼠</span></label>
+            <textarea id="metaPlatforms" data-meta="platforms" placeholder="Windows / Web / 移动端；键鼠、手柄或触屏要求。"></textarea>
+          </div>
+          <div class="field">
+            <label for="metaArtDirection">统一美术与 UI 原则 <span>参考但不复制</span></label>
+            <textarea id="metaArtDirection" data-meta="artDirection" placeholder="例如：低分辨率像素风，参考 Micro Macro Farm 的信息层级，使用原创素材。"></textarea>
+          </div>
+          <div class="field full">
+            <label for="metaGlobalConstraints">全局约束与不可改动项 <span>性能、版本、版权、内容边界</span></label>
+            <textarea id="metaGlobalConstraints" data-meta="globalConstraints" placeholder="例如：统一使用 Godot 4.7；正式素材必须有明确可商用授权。"></textarea>
+          </div>
+        </div>
+      </details>
+
+      <section id="mechanicForm" class="card mechanic-form"></section>
+      <p class="shortcut-note">快捷键：Ctrl/⌘ + S 立即保存 · Ctrl/⌘ + Enter 复制当前机制实施说明</p>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "flying_garden_mechanic_requirements_v1";
+    const coreFields = ["intent", "request", "rules", "acceptance"];
+
+    const fieldDefaults = () => ({
+      intent: "",
+      request: "",
+      inputFlow: "",
+      rules: "",
+      numbers: "",
+      uiVisual: "",
+      feedback: "",
+      edgeCases: "",
+      acceptance: "",
+      dependencies: "",
+      questions: "",
+      references: ""
+    });
+
+    const defaultMechanics = [
+      { id: "01", group: "A · 核心操控", name: "浮岛移动与镜头", status: "原型", priority: "P0", workflow: "draft", current: "已有 WASD / 方向键移动、速度平滑和屏幕边界限制。镜头固定，浮岛在单屏范围内移动。", goal: "确定移动响应、惯性、镜头跟随、边界和不同输入设备的规则。" },
+      { id: "02", group: "A · 核心操控", name: "能源系统", status: "原型", priority: "P0", workflow: "draft", current: "移动持续消耗能源；停止移动后自动恢复；能源耗尽时降低移动速度。", goal: "让能源成为路线与经营决策，而不只是等待恢复的限制。" },
+      { id: "03", group: "A · 核心操控", name: "抓钩采集", status: "原型", priority: "P0", workflow: "draft", current: "支持鼠标方向发射、命中物资、按负重降低回收速度、回收到岛后结算金币。右键可提前收回。", goal: "确定瞄准方式、距离、负重、落空惩罚、可抓取对象和操作反馈。" },
+      { id: "04", group: "B · 经营循环", name: "农田与作物", status: "原型", priority: "P0", workflow: "draft", current: "已有 3×3 农田；种植消耗 1 份种子；作物会成长、成熟，点击收获可获得金币并返还种子。", goal: "确定地块容量、作物类型、成长阶段、收获方式和基础收益。" },
+      { id: "05", group: "B · 经营循环", name: "环境区域", status: "原型", priority: "P0", workflow: "draft", current: "阳光、雨水、风暴区域在场景中移动；浮岛进入后分别改变作物生长倍率。", goal: "确定区域移动逻辑、可预判性，以及各天气的风险收益。" },
+      { id: "06", group: "B · 经营循环", name: "碰撞、耐久与损失", status: "原型", priority: "P1", workflow: "draft", current: "撞击荒岛会损失能源和金币，并把浮岛弹开；暂未加入耐久、地块损毁和维修系统。", goal: "确定碰撞预警、损失类型、维修方式和失败保护。" },
+      { id: "07", group: "C · 岛屿扩张", name: "岛屿合并", status: "未实现", priority: "P1", workflow: "draft", current: "Demo 尚未实现。此前方向为拖拽或接触触发、网格吸附，并保留双方地块与设施。", goal: "完成两座岛从识别、预览、确认到合并结果的完整流程。" },
+      { id: "08", group: "C · 岛屿扩张", name: "产业协同", status: "未实现", priority: "P1", workflow: "draft", current: "尚未实现。计划让相邻作物、设施或岛屿类型形成产量、速度或售价增益。", goal: "建立玩家能看懂、能比较、能主动规划的协同组合。" },
+      { id: "09", group: "D · 经济系统", name: "商品生产链", status: "未实现", priority: "P1", workflow: "draft", current: "目前只有作物直接兑换金币，尚无机器、配方、加工时间、库存和销售流程。", goal: "至少完成一条种植、加工、库存、销售的生产链。" },
+      { id: "10", group: "D · 经济系统", name: "经济与理财规则", status: "原型", priority: "P0", workflow: "draft", current: "已有金币收入、碰撞维修费与简单目标；尚无成本结构、现金流、风险、利息或市场变化。", goal: "让不同选择产生可比较的收益、成本和风险结果。" },
+      { id: "11", group: "D · 经济系统", name: "理财提示与复盘", status: "未实现", priority: "P1", workflow: "draft", current: "目前只有操作提示，没有机会成本、风险、复利等概念解释，也没有单局复盘。", goal: "在不打断操作的前提下解释决策，并在结算时展示因果。" },
+      { id: "12", group: "E · 体验表达", name: "UI 与交互", status: "原型", priority: "P0", workflow: "draft", current: "已有金币、能源、种子、时间、目标栏、观察卡、提示和底部工具栏；布局参考 Micro Macro Farm 的清晰层级，美术为原创。", goal: "确定最终信息架构、交互层级、弹窗规则、适配尺寸和视觉语言。" },
+      { id: "13", group: "E · 体验表达", name: "任务、升级与解锁", status: "原型", priority: "P1", workflow: "draft", current: "Demo 只有达到 200 金币、收获 2 次、回收 3 件物资的测试目标，尚无正式等级和解锁树。", goal: "建立短期目标、阶段奖励、内容解锁和长期成长节奏。" },
+      { id: "14", group: "F · 工程支撑", name: "数据配置", status: "后置", priority: "P1", workflow: "draft", current: "主要参数仍写在 main.gd 中；尚未拆分为 Godot Resource 或外部数据表。", goal: "让作物、物资、天气和经济参数可以独立配置与平衡。" },
+      { id: "15", group: "F · 工程支撑", name: "存档与设置", status: "后置", priority: "P2", workflow: "draft", current: "尚未实现存档、音量、语言、窗口模式与键位设置。", goal: "保证游戏进度和用户设置能可靠保存与恢复。" },
+      { id: "16", group: "E · 体验表达", name: "音效、动画与打磨", status: "后置", priority: "P2", workflow: "draft", current: "已有基础绘制与提示，没有音乐、音效、粒子、屏幕震动和完整动画。", goal: "为每个核心行为建立一致、可调节的视听反馈。" },
+      { id: "17", group: "F · 工程支撑", name: "测试与导出", status: "可运行", priority: "P1", workflow: "started", current: "使用 Godot 4.7.2；已有 12 项无界面自动测试，覆盖 UI、种植、成长、收获、抓钩、移动与能源。尚未制作正式发布包。", goal: "明确目标平台、性能标准、回归测试与可分发测试包流程。" }
+    ].map(item => ({ ...item, requirements: fieldDefaults() }));
+
+    const fieldGroups = [
+      {
+        title: "体验与具体诉求",
+        fields: [
+          ["intent", "玩家体验目标", "玩家使用这个机制时应该感受到什么？它解决什么问题？", "例如：移动需要轻松可控，但要保留一点驾驶浮岛的重量感。"],
+          ["request", "具体诉求", "请把你真正想要的效果写在这里，这是实施时的最高优先级。", "可以用自然语言描述；想到什么就先写什么，我会后续帮你整理成规则。"]
+        ]
+      },
+      {
+        title: "操作、规则与数值",
+        fields: [
+          ["inputFlow", "操作流程", "输入方式、操作步骤、取消方式、移动端或手柄要求。", "例如：按住左键显示轨迹，松开发射；右键取消。"],
+          ["rules", "机制规则", "触发条件、过程、结果、限制条件，以及与其他系统的关系。", "例如：抓钩命中后必须回到岛边才结算；飞行途中不重复命中。"],
+          ["numbers", "关键数值", "速度、距离、时间、消耗、收益、概率、上限等。暂时不确定可写范围。", "例如：最大距离 300–360 px；空钩耗能 3；重物回收速度降低 30%。"]
+        ]
+      },
+      {
+        title: "画面、声音与异常情况",
+        fields: [
+          ["uiVisual", "UI 与视觉表现", "画面位置、图标、颜色、动画、信息显示时机和参考方向。", "例如：瞄准线使用浅色虚线，目标可命中时变成金色描边。"],
+          ["feedback", "音效与操作反馈", "成功、失败、危险、资源变化时如何让玩家感知。", "例如：命中时短促金属声；回收重物时绳索拉紧并轻微震动。"],
+          ["edgeCases", "失败与边界情况", "资源不足、目标消失、操作冲突、极端数值和防卡死方案。", "例如：能源不足时不能发射，但允许免费收回已发出的抓钩。"]
+        ]
+      },
+      {
+        title: "验收、依赖与待决定项",
+        fields: [
+          ["acceptance", "验收标准", "怎样才算这一项改完？尽量写成可以试玩或测试的结果。", "例如：连续发射 20 次无卡死；命中、落空、取消三种情况都有明确反馈。"],
+          ["dependencies", "依赖与不可影响项", "依赖哪些机制？哪些已有行为不能被这次修改破坏？", "例如：依赖能源系统；不能改变农田点击区域。"],
+          ["questions", "不清楚 / 需要一起想的问题", "把暂时拿不准的内容留在这里，我会逐条给方案。", "例如：抓钩是否需要自动摆动？重物途中能否被风暴影响？"],
+          ["references", "参考与附件", "游戏名、截图说明、链接、文件路径或其他参考。", "例如：Micro Macro Farm 的顶部资源栏；黄金矿工的抓钩回收节奏。"]
+        ]
+      }
+    ];
+
+    const clone = value => JSON.parse(JSON.stringify(value));
+
+    function loadState() {
+      const fallback = {
+        meta: {
+          audience: "",
+          coreExperience: "驾驶可成长的浮岛，在天气风险与经营选择中建立稳定现金流。",
+          platforms: "Godot 4.7；当前以 Windows 键鼠为第一测试平台。",
+          artDirection: "低分辨率舒适像素风；参考 Micro Macro Farm 的信息层级，但使用原创或明确授权素材。",
+          globalConstraints: "正式素材必须具备清晰可商用授权；每轮只修改一个机制。"
+        },
+        items: clone(defaultMechanics)
+      };
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const saved = JSON.parse(raw);
+        const savedMap = new Map((saved.items || []).map(item => [item.id, item]));
+        fallback.items = defaultMechanics.map(base => {
+          const found = savedMap.get(base.id);
+          if (!found) return clone(base);
+          return {
+            ...clone(base),
+            ...found,
+            requirements: { ...fieldDefaults(), ...(found.requirements || {}) }
+          };
+        });
+        const custom = (saved.items || []).filter(item => !defaultMechanics.some(base => base.id === item.id));
+        fallback.items.push(...custom.map(item => ({ ...item, requirements: { ...fieldDefaults(), ...(item.requirements || {}) } })));
+        fallback.meta = { ...fallback.meta, ...(saved.meta || {}) };
+        return fallback;
+      } catch (error) {
+        console.warn("无法读取本地保存，已载入默认目录。", error);
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+    let activeId = location.hash.replace("#", "") || state.items[0].id;
+    if (!state.items.some(item => item.id === activeId)) activeId = state.items[0].id;
+    let saveTimer = null;
+    let toastTimer = null;
+
+    const elements = {
+      list: document.getElementById("mechanicList"),
+      form: document.getElementById("mechanicForm"),
+      search: document.getElementById("searchInput"),
+      filter: document.getElementById("filterSelect"),
+      progressText: document.getElementById("progressText"),
+      progressFill: document.getElementById("progressFill"),
+      saveIndicator: document.getElementById("saveIndicator"),
+      visibleCount: document.getElementById("visibleCount"),
+      toast: document.getElementById("toast"),
+      importInput: document.getElementById("importInput")
+    };
+
+    const escapeHtml = value => String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+
+    function getActive() {
+      return state.items.find(item => item.id === activeId) || state.items[0];
+    }
+
+    function workflowClass(item) {
+      if (item.workflow === "done") return "done";
+      if (item.workflow === "ready") return "ready";
+      const started = Object.values(item.requirements || {}).some(value => String(value).trim());
+      return started || item.workflow === "started" ? "started" : "";
+    }
+
+    function completionFor(item) {
+      const filled = coreFields.filter(key => String(item.requirements?.[key] || "").trim()).length;
+      return Math.round(filled / coreFields.length * 100);
+    }
+
+    function renderList() {
+      const query = elements.search.value.trim().toLowerCase();
+      const filter = elements.filter.value;
+      const visible = state.items.filter(item => {
+        const haystack = [item.id, item.name, item.current, item.goal, ...Object.values(item.requirements || {})].join(" ").toLowerCase();
+        return (!query || haystack.includes(query)) && (filter === "全部" || item.status === filter);
+      });
+
+      elements.visibleCount.textContent = `${visible.length} 项`;
+      if (!visible.length) {
+        elements.list.innerHTML = '<div class="empty-state">没有符合条件的机制。</div>';
+        return;
+      }
+
+      const groups = new Map();
+      visible.forEach(item => {
+        if (!groups.has(item.group)) groups.set(item.group, []);
+        groups.get(item.group).push(item);
+      });
+
+      elements.list.innerHTML = [...groups.entries()].map(([group, items]) => `
+        <div class="group-title">${escapeHtml(group)}</div>
+        ${items.map(item => `
+          <button class="mechanic-item ${item.id === activeId ? "active" : ""}" type="button" data-open-id="${escapeHtml(item.id)}" title="填写进度 ${completionFor(item)}%">
+            <span class="mechanic-id">${escapeHtml(item.id)}</span>
+            <span class="mechanic-name">${escapeHtml(item.name)}</span>
+            <span class="dot ${workflowClass(item)}" aria-label="${escapeHtml(item.workflow)}"></span>
+          </button>
+        `).join("")}
+      `).join("");
+
+      elements.list.querySelectorAll("[data-open-id]").forEach(button => {
+        button.addEventListener("click", () => openMechanic(button.dataset.openId));
+      });
+    }
+
+    function renderForm() {
+      const item = getActive();
+      if (!item) return;
+      const index = state.items.findIndex(entry => entry.id === item.id);
+      const canDelete = String(item.id).startsWith("C");
+      elements.form.innerHTML = `
+        <div class="form-toolbar">
+          <div class="toolbar-group">
+            <span class="mechanic-id">${escapeHtml(item.id)}</span>
+            <strong>${escapeHtml(item.name)}</strong>
+            <select class="status-select" data-prop="status" aria-label="开发状态">
+              ${["原型", "未实现", "后置", "可运行"].map(value => `<option ${item.status === value ? "selected" : ""}>${value}</option>`).join("")}
+            </select>
+            <select class="priority-select" data-prop="priority" aria-label="优先级">
+              ${["P0", "P1", "P2", "P3"].map(value => `<option ${item.priority === value ? "selected" : ""}>${value}</option>`).join("")}
+            </select>
+          </div>
+          <div class="toolbar-group">
+            ${canDelete ? '<button class="btn danger small" id="deleteMechanicBtn" type="button">删除自定义项</button>' : ""}
+            <button class="btn small" id="copyPromptBtn" type="button">复制给 Codex</button>
+            <button class="btn primary small" id="toggleReadyBtn" type="button">${item.workflow === "ready" ? "取消待实施" : item.workflow === "done" ? "已完成" : "标记为待实施"}</button>
+          </div>
+        </div>
+
+        <div class="current-state">
+          <strong>当前已有实现</strong>
+          <p>${escapeHtml(item.current)}</p>
+        </div>
+
+        <div class="sections">
+          <div class="field full">
+            <label for="mechanicName">机制名称 <span>可以改名</span></label>
+            <input id="mechanicName" type="text" data-prop="name" value="${escapeHtml(item.name)}">
+          </div>
+          <div class="field full" style="margin-top:14px">
+            <label for="mechanicGoal">目录中的初始目标 <span>可按你的想法修订</span></label>
+            <textarea id="mechanicGoal" data-prop="goal">${escapeHtml(item.goal)}</textarea>
+          </div>
+
+          ${fieldGroups.map((group, groupIndex) => `
+            <h3 class="section-title"><span class="section-index">${groupIndex + 1}</span>${escapeHtml(group.title)}</h3>
+            <div class="form-grid">
+              ${group.fields.map(([key, label, help, placeholder], fieldIndex) => `
+                <div class="field ${(key === "request" || key === "rules" || key === "acceptance") ? "full" : ""}">
+                  <label for="field-${key}">${escapeHtml(label)} <span>${escapeHtml(help)}</span></label>
+                  <textarea id="field-${key}" data-field="${key}" placeholder="${escapeHtml(placeholder)}">${escapeHtml(item.requirements?.[key] || "")}</textarea>
+                </div>
+              `).join("")}
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="form-footer">
+          <div class="toolbar-group">
+            <button class="btn small" id="prevBtn" type="button" ${index <= 0 ? "disabled" : ""}>← 上一项</button>
+            <button class="btn small" id="nextBtn" type="button" ${index >= state.items.length - 1 ? "disabled" : ""}>下一项 →</button>
+          </div>
+          <span class="save-state">核心要求填写进度：${completionFor(item)}% · 所有内容自动保存在当前浏览器</span>
+        </div>
+      `;
+
+      elements.form.querySelectorAll("[data-prop]").forEach(control => {
+        control.addEventListener("input", () => {
+          item[control.dataset.prop] = control.value;
+          scheduleSave();
+          renderList();
+          updateProgress();
+        });
+      });
+
+      elements.form.querySelectorAll("[data-field]").forEach(control => {
+        control.addEventListener("input", () => {
+          item.requirements[control.dataset.field] = control.value;
+          if (item.workflow === "draft") item.workflow = "started";
+          scheduleSave();
+          renderList();
+          updateProgress();
+          const stateLabel = elements.form.querySelector(".save-state");
+          if (stateLabel) stateLabel.textContent = `核心要求填写进度：${completionFor(item)}% · 所有内容自动保存在当前浏览器`;
+        });
+      });
+
+      document.getElementById("copyPromptBtn").addEventListener("click", () => copyText(buildImplementationPrompt(item), "当前机制实施说明已复制。"));
+      document.getElementById("toggleReadyBtn").addEventListener("click", () => {
+        if (item.workflow === "done") return;
+        item.workflow = item.workflow === "ready" ? "started" : "ready";
+        saveNow();
+        renderAll();
+        showToast(item.workflow === "ready" ? "已标记为待实施。" : "已取消待实施标记。");
+      });
+      document.getElementById("prevBtn").addEventListener("click", () => openMechanic(state.items[index - 1]?.id));
+      document.getElementById("nextBtn").addEventListener("click", () => openMechanic(state.items[index + 1]?.id));
+      if (canDelete) document.getElementById("deleteMechanicBtn").addEventListener("click", deleteActiveCustom);
+    }
+
+    function openMechanic(id) {
+      if (!state.items.some(item => item.id === id)) return;
+      activeId = id;
+      history.replaceState(null, "", `#${id}`);
+      renderList();
+      renderForm();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scheduleSave() {
+      elements.saveIndicator.textContent = "正在保存……";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveNow, 450);
+    }
+
+    function saveNow() {
+      clearTimeout(saveTimer);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        elements.saveIndicator.textContent = `已保存 ${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
+      } catch (error) {
+        elements.saveIndicator.textContent = "浏览器禁止本地保存，请导出 JSON";
+        console.warn(error);
+      }
+    }
+
+    function updateProgress() {
+      const ready = state.items.filter(item => item.workflow === "ready" || item.workflow === "done").length;
+      const done = state.items.filter(item => item.workflow === "done").length;
+      const average = state.items.length ? Math.round(state.items.reduce((sum, item) => sum + completionFor(item), 0) / state.items.length) : 0;
+      elements.progressText.textContent = `${state.items.length} 项机制 · ${ready} 项待实施/完成 · 平均填写 ${average}%`;
+      elements.progressFill.style.width = `${average}%`;
+    }
+
+    function renderMeta() {
+      document.querySelectorAll("[data-meta]").forEach(control => {
+        control.value = state.meta[control.dataset.meta] || "";
+        control.oninput = () => {
+          state.meta[control.dataset.meta] = control.value;
+          scheduleSave();
+        };
+      });
+    }
+
+    function renderAll() {
+      renderList();
+      renderForm();
+      renderMeta();
+      updateProgress();
+    }
+
+    function buildImplementationPrompt(item) {
+      const r = item.requirements || {};
+      const meta = state.meta;
+      return [
+        `项目：flying_garden（Godot 4.7）`,
+        `本轮只修改机制 #${item.id}「${item.name}」，不要顺带重构其他机制。`,
+        "",
+        `【当前已有实现】\n${item.current || "无"}`,
+        `【本项初始目标】\n${item.goal || "未填写"}`,
+        `【玩家体验目标】\n${r.intent || "未填写"}`,
+        `【具体诉求】\n${r.request || "未填写"}`,
+        `【操作流程】\n${r.inputFlow || "未填写"}`,
+        `【机制规则】\n${r.rules || "未填写"}`,
+        `【关键数值】\n${r.numbers || "未填写"}`,
+        `【UI 与视觉】\n${r.uiVisual || "未填写"}`,
+        `【音效与反馈】\n${r.feedback || "未填写"}`,
+        `【失败与边界情况】\n${r.edgeCases || "未填写"}`,
+        `【验收标准】\n${r.acceptance || "未填写"}`,
+        `【依赖与不可影响项】\n${r.dependencies || "未填写"}`,
+        `【尚未决定的问题】\n${r.questions || "无"}`,
+        `【参考】\n${r.references || "无"}`,
+        "",
+        `全局约束：${meta.globalConstraints || "无"}`,
+        "请先指出仍会实质影响方案的未决问题；如果没有，就实现、运行测试并给出试玩结果。"
+      ].join("\n\n");
+    }
+
+    function exportJson() {
+      saveNow();
+      downloadFile(`flying_garden-机制需求-${dateStamp()}.json`, JSON.stringify(state, null, 2), "application/json");
+      showToast("JSON 已导出，可用于备份或换浏览器继续填写。");
+    }
+
+    function exportMarkdown() {
+      saveNow();
+      const lines = [
+        "# flying_garden 游戏机制需求",
+        "",
+        `导出时间：${new Date().toLocaleString("zh-CN")}`,
+        "",
+        "## 项目总要求",
+        "",
+        `- 目标玩家：${state.meta.audience || "未填写"}`,
+        `- 核心体验：${state.meta.coreExperience || "未填写"}`,
+        `- 平台与输入：${state.meta.platforms || "未填写"}`,
+        `- 美术与 UI：${state.meta.artDirection || "未填写"}`,
+        `- 全局约束：${state.meta.globalConstraints || "未填写"}`,
+        ""
+      ];
+
+      state.items.forEach(item => {
+        const r = item.requirements || {};
+        lines.push(
+          `## ${item.id} ${item.name}`,
+          "",
+          `- 状态：${item.status} / ${item.priority} / ${item.workflow}`,
+          `- 当前实现：${item.current}`,
+          `- 初始目标：${item.goal}`,
+          "",
+          `### 玩家体验目标\n\n${r.intent || "未填写"}`,
+          `### 具体诉求\n\n${r.request || "未填写"}`,
+          `### 操作流程\n\n${r.inputFlow || "未填写"}`,
+          `### 机制规则\n\n${r.rules || "未填写"}`,
+          `### 关键数值\n\n${r.numbers || "未填写"}`,
+          `### UI 与视觉\n\n${r.uiVisual || "未填写"}`,
+          `### 音效与反馈\n\n${r.feedback || "未填写"}`,
+          `### 失败与边界\n\n${r.edgeCases || "未填写"}`,
+          `### 验收标准\n\n${r.acceptance || "未填写"}`,
+          `### 依赖与不可影响项\n\n${r.dependencies || "未填写"}`,
+          `### 待决定问题\n\n${r.questions || "无"}`,
+          `### 参考\n\n${r.references || "无"}`,
+          ""
+        );
+      });
+
+      downloadFile(`flying_garden-机制需求-${dateStamp()}.md`, lines.join("\n"), "text/markdown;charset=utf-8");
+      showToast("Markdown 需求文档已导出。");
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    function dateStamp() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    async function copyText(text, message) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      showToast(message);
+    }
+
+    function importJson(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const incoming = JSON.parse(reader.result);
+          if (!incoming || !Array.isArray(incoming.items)) throw new Error("文件中缺少 items 数组");
+          state = {
+            meta: { ...state.meta, ...(incoming.meta || {}) },
+            items: incoming.items.map(item => ({ ...item, requirements: { ...fieldDefaults(), ...(item.requirements || {}) } }))
+          };
+          activeId = state.items[0]?.id || "01";
+          saveNow();
+          renderAll();
+          showToast("需求数据已导入。原浏览器数据已被导入内容替换。");
+        } catch (error) {
+          showToast(`导入失败：${error.message}`);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function addCustomMechanic() {
+      let number = 1;
+      while (state.items.some(item => item.id === `C${String(number).padStart(2, "0")}`)) number += 1;
+      const id = `C${String(number).padStart(2, "0")}`;
+      state.items.push({
+        id,
+        group: "G · 自定义机制",
+        name: "新机制",
+        status: "未实现",
+        priority: "P2",
+        workflow: "draft",
+        current: "这是你添加的自定义机制，目前没有实现。",
+        goal: "请填写这项机制希望达到的目标。",
+        requirements: fieldDefaults()
+      });
+      activeId = id;
+      saveNow();
+      renderAll();
+      history.replaceState(null, "", `#${id}`);
+      showToast("已添加自定义机制。");
+    }
+
+    function deleteActiveCustom() {
+      const item = getActive();
+      if (!item || !String(item.id).startsWith("C")) return;
+      if (!confirm(`确定删除自定义机制「${item.name}」吗？该操作无法通过页面撤销。`)) return;
+      const index = state.items.findIndex(entry => entry.id === item.id);
+      state.items.splice(index, 1);
+      activeId = state.items[Math.max(0, index - 1)]?.id || state.items[0]?.id;
+      saveNow();
+      renderAll();
+      showToast("自定义机制已删除。");
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      elements.toast.textContent = message;
+      elements.toast.classList.add("show");
+      toastTimer = setTimeout(() => elements.toast.classList.remove("show"), 2600);
+    }
+
+    elements.search.addEventListener("input", renderList);
+    elements.filter.addEventListener("change", renderList);
+    document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
+    document.getElementById("exportMarkdownBtn").addEventListener("click", exportMarkdown);
+    document.getElementById("importBtn").addEventListener("click", () => elements.importInput.click());
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("addMechanicBtn").addEventListener("click", addCustomMechanic);
+    elements.importInput.addEventListener("change", event => {
+      const file = event.target.files?.[0];
+      if (file) importJson(file);
+      event.target.value = "";
+    });
+
+    document.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        saveNow();
+        showToast("已立即保存到浏览器。");
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        copyText(buildImplementationPrompt(getActive()), "当前机制实施说明已复制。");
+      }
+    });
+
+    window.addEventListener("beforeunload", saveNow);
+    renderAll();
+  </script>
+</body>
+</html>

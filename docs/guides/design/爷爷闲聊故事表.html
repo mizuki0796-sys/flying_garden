@@ -41,7 +41,7 @@ td button { display:block; margin-top:14px; font-size:13px }
 <main>
 <header>
 <h1>爷爷闲聊故事表</h1>
-<p>一行一件事。可以只写故事原话，等哪天想让爷爷讲了，再选「可以讲」。</p>
+<p>一行一件事。选「可以讲」后可导出给编剧参考。游戏只使用写进章节的点选对话。</p>
 </header>
 <div class="tools">
 <button id="add">＋ 写一则故事</button>
@@ -154,7 +154,7 @@ byId("publish").onclick = () => {
   const notes = stories.filter(s => s.permission === "可以讲" && s.story.trim())
     .map(s => [s.title.trim(),s.story.trim()].filter(Boolean).join("\n"));
   download("elder_public_notes.txt",notes.join("\n\n"),"text/plain;charset=utf-8");
-  say("已导出 "+notes.length+" 则可讲故事。发布时放入 game/data，再导出游戏。");
+  say("已导出 "+notes.length+" 则可讲故事。选定的故事需要编入爷爷的章节对话才会出现在游戏里。");
 };
 byId("restore").onclick = () => byId("file").click();
 byId("file").onchange = async event => {

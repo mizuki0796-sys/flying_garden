@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空中旅人 · 项目待办</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.65 "Microsoft YaHei UI", "PingFang SC", sans-serif; color: #213c39; background: #f3f5ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 850px; margin: auto; padding: 40px 24px 64px; }
+    header { padding: 28px 32px; color: #f6faf1; background: #214c45; border-radius: 16px; }
+    header p { margin: 0; color: #dceadf; font-size: .9rem; }
+    header a { display: inline-block; margin-top: 10px; color: #f6faf1; }
+    h1 { margin: 2px 0 8px; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.3; }
+    section { margin-top: 28px; }
+    h2 { margin: 0 0 10px; font-size: 1.1rem; }
+    details { margin-bottom: 8px; border: 1px solid #d1dbd0; border-radius: 10px; background: #fffefa; }
+    summary { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; width: 7px; height: 7px; flex: none; margin-left: auto; border: solid #54706b; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    details[open] > summary::after { transform: rotate(225deg); }
+    :focus-visible { outline: 3px solid #306b8c; outline-offset: 2px; }
+    .status { flex: none; padding: 2px 9px; border-radius: 5px; background: #e4ede8; color: #284d3f; font-size: .8rem; }
+    .decision { color: #70480e; background: #f9eaca; }
+    .check { color: #355475; background: #e7eef8; }
+    details p { margin: 0; padding: 0 20px 14px; }
+    a { color: #245f55; text-underline-offset: 3px; }
+    .compose { margin: 0 16px 14px; background: #f5f8f2; }
+    .compose > summary { padding: 8px 12px; color: #245f55; font-weight: 600; }
+    .compose form { display: grid; gap: 10px; padding: 4px 12px 14px; }
+    .compose label { display: grid; gap: 3px; font-size: .9rem; }
+    .compose [hidden] { display: none; }
+    .compose :is(select, textarea, button) { font: inherit; border-radius: 6px; }
+    .compose :is(select, textarea) { padding: 6px 9px; border: 1px solid #abbcae; background: white; color: inherit; }
+    .compose select { justify-self: start; }
+    .compose textarea { width: 100%; resize: vertical; }
+    .compose button { justify-self: start; padding: 7px 14px; border: 0; background: #245f55; color: white; cursor: pointer; }
+    .compose output { font-size: .9rem; }
+    .compose output:empty { display: none; }
+    @media (max-width: 540px) { main { padding: 18px 12px 36px; } header { padding: 20px; } summary { gap: 8px; padding: 14px 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>空中旅人</p>
+      <h1>项目待办</h1>
+      <p>最近更新 <time datetime="2026-12-14">2026 年 12 月 14 日</time></p>
+      <a href="项目搭建流程树.html">按项目查看搭建流程 →</a>
+    </header>
+
+    <section>
+      <h2>最近讨论</h2>
+      <details open id="主场景拆分">
+        <summary><span class="status decision">待决定</span><strong>拆分 main.gd 时，各系统如何协作，先拆哪一个？</strong></summary>
+        <p>12 月 14 日，作者选定方案方向。主状态机管理整局流程，各玩法系统管理自己的状态。每个行为状态单独写成一个脚本，负责进入、运行和退出。</p>
+        <p>目标是让各系统能独立开发、优化和排查问题，方便接入新系统，并尽量限制故障的影响范围。系统间的接口和拆分顺序待讨论，尚未开始重构。</p>
+        <p><a href="../../game/scripts/main.gd">主场景脚本</a> · <a href="../../game/scripts/exploration_ship.gd">飞船脚本</a></p>
+      </details>
+      <details open>
+        <summary><span class="status decision">待决定</span><strong>爷爷旧发布工程还需要单独打包吗？</strong></summary>
+        <p>12 月 13 日核对，新版点选对话已独立打包，不依赖旧工程。新旧两个 ZIP 均通过完整性检查。建议保留旧版 ZIP 和改动前的备份，暂不重新打包自由聊天版。</p>
+        <p>旧工程仍占 1.27 GiB，其中模型约 1.04 GiB。旧版验包脚本还要读取其中的测试文件。是否保留随时修改、重新打包旧版的能力，留待作者决定。</p>
+        <p><a href="临时目录清理报告.html#legacy">查看旧工程的处理条件和代价</a></p>
+      </details>
+      <details>
+        <summary><span class="status decision">待讨论</span><strong>旅伴何时送出第一件纪念品？</strong></summary>
+        <p>与旅伴相识、留下纪念品是已写入简介的游戏方向。这次核对还没找到从获得到保存、重看的完整流程。由谁赠送、何时制作，留待作者决定。</p>
+        <p><a href="../../README.md">游戏简介</a></p>
+      </details>
+    </section>
+
+    <section>
+      <h2>已发现的问题</h2>
+      <details>
+        <summary><span class="status">暂缓</span><strong>统一飞船货舱的满级说明</strong></summary>
+        <p>12 月 10 日讨论后，货舱沿用现有容量，基础 240 份、三级 1000 份、十级 10000 份。游戏说明中仍有一处写着“最高 1000 份”，暂缓修订。</p>
+        <p><a href="../../game/README.md">游戏说明</a> · <a href="mechanics/SHIP_DOCKING.md">货舱容量表</a></p>
+      </details>
+    </section>
+
+    <section>
+      <h2>进行中</h2>
+      <details id="工程同步">
+        <summary><span class="status check">同步中</span><strong>将游戏工程与迭代资料分开保存到 GitHub</strong></summary>
+        <p>12 月 14 日，作者选定同仓库分目录的方案。主分支用 game/ 存放游戏，工具与记录另放。大体积资料分批上传到 codex/iteration-archive，完成后核对两条分支的提交。</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>发布前验证</h2>
+      <details>
+        <summary><span class="status check">待验证</span><strong>低配电脑和长时间游玩的表现</strong></summary>
+        <p>Windows 离线包已有。200 格大岛在 i7-13650HX、RTX 4060 Laptop、1152×648 下测过 20 秒，最慢一帧 13.851 毫秒。低配机器和长时间航行仍缺实测记录。</p>
+        <p><a href="complex_ui/PERFORMANCE_200_BRIEF.md">设备与测试结果</a></p>
+      </details>
+    </section>
+    <section>
+      <h2>已结束事项</h2>
+      <details>
+        <summary><span class="status">已完成</span><strong>按项目查看搭建流程树</strong></summary>
+        <p>12 月 13 日从项目总览细化到单项查询。按名称、操作或脚本搜索，查看前置条件、实现步骤和验收依据。未接入的主线设计单列。</p>
+        <p><a href="项目搭建流程树.html">打开流程树</a> · <a href="项目搭建流程树.html#cargo">飞船货舱</a> · <a href="项目搭建流程树.html#elder">爷爷对话</a> · <a href="项目搭建流程树.html#process">单项需求怎样推进</a></p>
+      </details>
+      <details open id="飞船救援">
+        <summary><span class="status">已完成</span><strong>离港飞船剩余电量 ≤ 10 点即可求救</strong></summary>
+        <p>12 月 13 日按作者决定调整。还有电时可以继续驾驶或召回，也可选用抓钩或付费救援。价格不变，保留货物和余电。已同步雷达、爷爷提示和拖带存档校验。</p>
+        <p>已验证 10.01 点无法求救、10 点可以求救，以及接近零电量时的救援。Windows 测试包的 44 项图形模式救援检查通过。</p>
+        <p><a href="../../artifacts/game/飞船救援-20261213/02-radar-ship.png">雷达实机图</a> · <a href="../../artifacts/game/飞船救援-20261213/03-rescue-confirmation.png">救援确认</a> · <a href="mechanics/SHIP_DOCKING.md">救援规则</a> · <a href="../../artifacts/空中旅人-Windows-x64-offline.zip">Windows 测试包</a></p>
+      </details>
+      <details open id="爷爷对话">
+        <summary><span class="status">已完成</span><strong>爷爷只保留点选话题</strong></summary>
+        <p>12 月 13 日移除自由输入、发送按钮和主工程的 AI 模型。十章预写对话共 90 条回答，驻岛引导、交易、告别和回访保持原样。实机测试 452 项通过，解压新版后用改动前的测试存档验证了续聊。</p>
+        <p><a href="../../artifacts/game/爷爷点选对话-20261213/opening.png">开局实机图</a> · <a href="../../artifacts/game/爷爷点选对话-20261213/reply.png">点选后</a> · <a href="../../artifacts/空中旅人-Windows-x64-offline.zip">Windows 测试包（83.6 MiB）</a> · <a href="design/风车帽爷爷到访剧本.md">剧本</a></p>
+      </details>
+      <details open id="临时目录">
+        <summary><span class="status">已完成</span><strong>确认临时目录里哪些文件还在用</strong></summary>
+        <p>12 月 13 日完成第三轮。临时目录由 6.77 GiB 降至 2.37 GiB。三轮共移除 2,566 个临时文件，扣除补入归档的内容，估算节省 4.32 GiB。</p>
+        <p><a href="临时目录清理报告.html">查看清理明细、剩余项目分层与处理代价</a></p>
+      </details>
+    </section>
+  </main>
+  <template id="compose-template">
+    <details class="compose">
+      <summary>和 Codex 说</summary>
+      <form>
+        <label>希望怎么处理
+          <select name="intent">
+            <option>先聊聊</option>
+            <option>请按要求修改</option>
+          </select>
+        </label>
+        <label>你的想法
+          <textarea name="note" rows="3" required placeholder="想改哪里，或者想先问什么？"></textarea>
+        </label>
+        <button type="submit">复制指令</button>
+        <output aria-live="polite"></output>
+        <label hidden>手动复制指令
+          <textarea name="manual" rows="4" readonly></textarea>
+        </label>
+      </form>
+    </details>
+  </template>
+  <script>
+    const template = document.querySelector('#compose-template');
+    for (const item of document.querySelectorAll('main section > details')) {
+      const title = item.querySelector('summary strong').textContent.trim();
+      const controls = template.content.cloneNode(true);
+      const form = controls.querySelector('form');
+      const { intent, note, manual } = form.elements;
+      const result = form.querySelector('output');
+      form.addEventListener('input', () => {
+        note.setCustomValidity('');
+        result.textContent = '';
+        manual.parentElement.hidden = true;
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!note.value.trim()) {
+          note.setCustomValidity('请写下想讨论或修改的内容。');
+          note.reportValidity();
+          return;
+        }
+        const command = ['《空中旅人》项目待办 · ' + title, intent.value, note.value.trim()].join('\n');
+        try {
+          await navigator.clipboard.writeText(command);
+          manual.parentElement.hidden = true;
+          result.textContent = '已复制，粘贴到本项目的 Codex 聊天即可。';
+        } catch {
+          manual.value = command;
+          manual.parentElement.hidden = false;
+          manual.select();
+          result.textContent = '指令已选中，按 Ctrl+C 复制，再粘贴到本项目的 Codex 聊天。';
+        }
+      });
+      item.append(controls);
+    }
+  </script>
+</body>
+</html>

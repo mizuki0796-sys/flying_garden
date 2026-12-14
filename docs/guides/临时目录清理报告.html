@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>空中旅人 · 临时目录清理报告</title>
+<style>
+:root{font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#223a35;background:#f4f5ef;color-scheme:light}*{box-sizing:border-box}body{margin:0}main{max-width:940px;margin:auto;padding:30px 20px 70px}header{background:#214c45;color:white;padding:24px 30px;border-radius:12px}header p{color:#e1ece4;margin:0}h1{font-size:clamp(1.7rem,5vw,2.25rem);margin:3px 0 12px}h2{font-size:1.35rem;margin:30px 0 8px}h3{margin:0;font-size:1.05rem}small{font-weight:500;color:#47635c;white-space:nowrap;margin-left:.4em}p{margin:8px 0}a{color:#205e52;text-underline-offset:3px}nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0}article,.panel{padding:16px 20px;background:#fffefa;border:1px solid #d6dfd3;border-radius:10px;margin:10px 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:.94rem;margin:10px 0}dt{font-weight:bold}dd{margin:0}summary{cursor:pointer;color:#245f55}table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:6px 9px;border-bottom:1px solid #dde3d9}th{font-size:.87rem;color:#435951}.scroll{overflow:auto;max-height:22rem}.scroll thead{position:sticky;top:0;background:#f4f5ef}.scroll td:nth-child(n+2){white-space:nowrap}.ratings{font-size:.87rem;color:#475c56}code{overflow-wrap:anywhere;font-size:.91em}time{font-variant-numeric:tabular-nums}footer{margin-top:24px}a:focus-visible,summary:focus-visible{outline:3px solid #397a89} @media(max-width:600px){main{padding:15px 10px 40px}header,article,.panel{padding:14px}td,th{padding:5px 4px}.deletions{font-size:.87rem}.deletions td:nth-child(2){white-space:nowrap}dl{display:block}dd{margin:0 0 4px}}
+</style></head><body><main>
+<header><p>空中旅人　·　<time datetime="2026-12-13">2026 年 12 月 13 日</time></p><h1>临时目录清理报告</h1><p>临时目录从 <strong>6.77 GiB 降至 2.37 GiB</strong>。三轮共移除 2,566 个临时文件，现有 6,174 个文件。扣除补入归档的内容，按文件大小估算共节省 4.32 GiB。</p></header>
+<nav aria-label="报告导航"><a href="项目待办.html#临时目录">返回项目待办</a><a href="#done">已清理</a><a href="#tier1">保留现有路径</a><a href="#tier2">有归档条件再处理</a><a href="#tier3">可以后置</a></nav>
+<section id="done"><h2>已清理</h2><div class="panel"><table class="deletions"><thead><tr><th>删除内容</th><th>数量</th><th>文件体积</th><th>核对依据</th></tr></thead><tbody>
+<tr><td>下载用的完整模型</td><td>1</td><td>1.04 GiB</td><td>与主项目打包使用的模型逐字节相同，保留件 SHA-256 符合打包脚本的固定值。</td></tr>
+<tr><td>模型下载分片</td><td>43</td><td>681.6 MiB</td><td>按文件名中的起始偏移，逐字节核对正式模型里的对应区间。</td></tr>
+<tr><td>未完成的模型下载</td><td>1</td><td>691.9 MiB</td><td>整份临时下载与正式模型前缀逐字节相同。</td></tr>
+<tr><td>Windows 导出模板中转副本</td><td>1</td><td>104.2 MiB</td><td>与已安装的 windows_release_x86_64.exe 的 SHA-256 相同。</td></tr>
+<tr><td>旧玩家包解压副本</td><td>35</td><td>1.22 GiB</td><td>35 个相对路径和内容全部与保留的旧版 ZIP 一致。已验证验包脚本按需还原全部文件，已有目录也能继续使用。</td></tr>
+<tr><td>六个测试浏览器配置的渲染和磁盘缓存</td><td>252</td><td>52.9 MiB</td><td>只清理临时测试配置内可重建的缓存文件，保留填写数据、下载件和配置。</td></tr>
+<tr><td>二次复核 · 已归档的完整帧组及文档页图</td><td>948</td><td>212.1 MiB</td><td>逐文件验证独立归档副本的 SHA-256，再切换素材索引的文件链接。四组视频的字幕 JSON 一并复制到归档，原字幕仍保留。未清理缺帧的组。</td></tr>
+<tr><td>二次复核 · 故事表测试浏览器缓存</td><td>118</td><td>8.8 MiB</td><td>两个嵌套测试配置的着色器、代码和网络缓存；保留填写表、备份 JSON 和浏览器存储。</td></tr>
+<tr><td>二次复核 · Godot 可重建缓存</td><td>199</td><td>33.6 MiB</td><td>限测试目录的着色器缓存和编辑器文档缓存。保留存档、日志和性能专项的缓存环境；下次使用时可能重新编译。</td></tr>
+<tr><td>12 月 13 日 · 连续帧、航行采样图和零散预览</td><td>968</td><td>417.4 MiB</td><td>749 张已有相同归档，另补齐 219 张图和 1 份字幕。先核对 SHA-256 和连续帧号，再切换索引。补入归档共 87.6 MiB，本轮净减少约 329.9 MiB。</td></tr>
+</tbody></table><p>12 月 13 日后续变更。新版爷爷只用点选对话，主工程已移除模型。旧版模型在 <code>.codex_tmp/elder-dialogue-publish/artifacts/elder-windows/offline/grandpa.gguf</code> 和 <code>artifacts/FlyingGarden-Windows-x64-offline.zip</code> 里各保留一份。旧验包脚本使用旧工程的测试文件，解压旧版 ZIP 需要约 1.22 GiB 临时空间。</p>
+<details><summary>查看三轮统计口径</summary><p>按文件长度计算，原有 7,272,540,546 字节。三轮移除 4,732,295,189 字节，验包脚本增加 284 字节，临时目录现有 2,540,245,641 字节。另在归档目录新增 91,828,469 字节，含 219 张图和 5 份字幕。净节省为估算值，未计入 HTML 文件大小变化和磁盘分配差异。</p></details></div></section>
+<section><h2>12 月 13 日复核</h2><p>从桌面待办打开报告和素材索引，在浏览器里逐张解码了 1,930 张归档图。机器人出入门 204 帧、第二版仓门 282 帧、爷爷出场 144 帧和核心场景 96 帧都保留了连续编号。驾驶检查脚本要读取的 14 张图保留在原路径。</p></section>
+<section><h2>12 月 10 日复核</h2><p>首轮结束后重新枚举剩余 8,407 个文件，先按大小分组，再对相同非零大小的候选计算 SHA-256。临时目录内部有 706 组相同内容。连续帧中的停顿、性能对照图和独立工程依赖各自需要对应的路径和文件名。另与临时目录外的美术归档单独比对。这里的统计范围是项目的 .codex_tmp。</p></section>
+<section><h2>剩余内容如何取舍</h2><p>影响按误删的后果评估，难度看核验步骤和依赖数量，代价看重建需要的磁盘、复测与人工工作。下方容量互不重复。展开可查本次盘点的全部 491 个顶层条目。</p>
+<p><b>下一个最值得决定的事项</b>是爷爷旧发布工程是否还要独立打包。它单独占 1.27 GiB，其中模型约 1.04 GiB。最初找到的 1,744 个同内容文件中，已清理 1,697 个。余下 47 个涉及驾驶诊断输入、草地预览、性能对照、音效基线和墙体工作树。</p></section>
+<section id="tier1"><h2>第一层 · 保留现有路径 <small>473.3 MiB</small></h2><p>移除会影响仍可调用的制作工具、工作树或正式对照基准。</p><article id="wall">
+  <h3>墙体工作树 <small>88.1 MiB</small></h3>
+  <p class="ratings">影响 <b>高</b>　处理难度 <b>中</b>　处理代价 <b>高</b></p>
+  <p>wall-branch 是 Git 登记的工作树，里面有 43 个未提交的 .import 改动。直接清理会丢失这次导入状态。</p>
+  <dl><dt>处理条件</dt><dd>先比对这 43 项与主线实际导入结果，确定保留哪些改动；归档或提交后，再用 Git 正常移除工作树。</dd><dt>代价依据</dt><dd>要重新导入素材并复核墙体画面。</dd></dl>
+  <details><summary>查看 1 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>wall-branch/</code></td><td>477</td><td>88.1 MiB</td></tr></tbody></table></div></details>
+</article>
+<article id="tools">
+  <h3>预览工具链 <small>338.4 MiB</small></h3>
+  <p class="ratings">影响 <b>高</b>　处理难度 <b>中</b>　处理代价 <b>中</b></p>
+  <p>飞轮和推进器预览会调用这里的 Godot 4.7.2；布局动画脚本同时使用这里的 FFmpeg。</p>
+  <dl><dt>处理条件</dt><dd>迁移时先替换脚本中的实际工具路径，再用新路径各生成一次预览。</dd><dt>代价依据</dt><dd>需要重跑图形预览；引擎目录还保留可离线安装的 ZIP。</dd></dl>
+  <details><summary>查看 2 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>godot-4.7.2/</code></td><td>3</td><td>254.7 MiB</td></tr>
+<tr><td><code>video-tools/</code></td><td>21</td><td>83.7 MiB</td></tr></tbody></table></div></details>
+</article>
+<article id="pixel">
+  <h3>200 格性能原始基准 <small>46.8 MiB</small></h3>
+  <p class="ratings">影响 <b>高</b>　处理难度 <b>中</b>　处理代价 <b>高</b></p>
+  <p>性能任务单引用 native-exact 下四张冻结原图和冷启动采样。四张原图仍在。</p>
+  <dl><dt>处理条件</dt><dd>如需搬迁，把原图、采样和任务单引用一起迁移，逐张校验。</dd><dt>代价依据</dt><dd>现在重跑测到的是新环境；历史基准一旦丢失，无法用新测试补回。</dd></dl>
+  <details><summary>查看 2 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>perf200-pixels/</code></td><td>72</td><td>46.2 MiB</td></tr>
+<tr><td><code>perf200-speed-cold.json</code></td><td>1</td><td>606.4 KiB</td></tr></tbody></table></div></details>
+</article>
+
+
+
+
+
+
+
+
+</section>
+<section id="tier2"><h2>第二层 · 有归档条件再处理 <small>1.85 GiB</small></h2><p>有可回收空间；先满足每项列出的条件，保住发布能力、历史差异和作者记录。</p>
+
+
+<article id="legacy">
+  <h3>爷爷旧发布工程 <small>1.27 GiB</small></h3>
+  <p class="ratings">影响 <b>高</b>　处理难度 <b>中</b>　处理代价 <b>高</b></p>
+  <p>elder-dialogue-publish 有自己的 .git 和离线打包材料。工作区干净，当前提交 f60885c 与本机记录的远端分支一致。它仍可单独用作旧版工程。</p>
+  <dl><dt>处理条件</dt><dd>先定是否保留旧版独立打包能力。若退役，核完 Git 引用、忽略文件、模型和运行库，再验证能从保留件重建。</dd><dt>代价依据</dt><dd>目录约 1.27 GiB，是下一项空间收益最大的候选；重建需要旧版工具和离线套件。</dd></dl>
+  <details><summary>查看 1 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>elder-dialogue-publish/</code></td><td>2,684</td><td>1.27 GiB</td></tr></tbody></table></div></details>
+</article>
+<article id="kit">
+  <h3>离线包验收与导出环境 <small>195.4 MiB</small></h3>
+  <p class="ratings">影响 <b>中</b>　处理难度 <b>中</b>　处理代价 <b>中</b></p>
+  <p>elder-dist 剩余安装好的 Windows 导出模板、推理运行库、排查脚本、截图和日志。pipe.gd 直接引用这里的 llama 可执行文件。</p>
+  <dl><dt>处理条件</dt><dd>按工具、脚本和验收原件分开归档。复核旧版导出、对话探针及离线包恢复后，再退役旧环境。</dd><dt>代价依据</dt><dd>移错工具会中断复现；历史试玩画面和日志的原始上下文可能丢失。</dd></dl>
+  <details><summary>查看 1 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>elder-dist/</code></td><td>98</td><td>195.4 MiB</td></tr></tbody></table></div></details>
+</article>
+<article id="art">
+  <h3>制作帧、录屏和画面排查 <small>13.9 MiB</small></h3>
+  <p class="ratings">影响 <b>中</b>　处理难度 <b>中</b>　处理代价 <b>中</b></p>
+  <p>整组预览帧已归档。此处保留驾驶诊断所需的 14 张图、采样数据、脚本、字幕及草地预览。部分空目录用作再次采集的输出位置。</p>
+  <dl><dt>处理条件</dt><dd>如要移动其他输入，先验证驾驶诊断脚本能从新路径读图，并确认草地预览可以重建。</dd><dt>代价依据</dt><dd>主要代价是重跑采样和校对旧版画面。</dd></dl>
+  <details><summary>查看 12 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>drive_long/</code></td><td>4</td><td>6.8 MiB</td></tr>
+<tr><td><code>drive_inspect/</code></td><td>28</td><td>5.9 MiB</td></tr>
+<tr><td><code>lawn-wind-frames/</code></td><td>15</td><td>575.8 KiB</td></tr>
+<tr><td><code>doc_read/</code></td><td>1</td><td>338.1 KiB</td></tr>
+<tr><td><code>mechanism_list/</code></td><td>1</td><td>287.0 KiB</td></tr>
+<tr><td><code>lawn-growth-slices/</code></td><td>2</td><td>2.3 KiB</td></tr>
+<tr><td><code>core-video/</code></td><td>5</td><td>1.5 KiB</td></tr>
+<tr><td><code>core-courier-frames/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>core-courier-integrated-frames/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>core-door-pixel-frames/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>core-door-v2-frames/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-peek-frames/</code></td><td>0</td><td>0 B</td></tr></tbody></table></div></details>
+</article>
+<article id="sound">
+  <h3>音乐包与音效基线 <small>313.3 MiB</small></h3>
+  <p class="ratings">影响 <b>中</b>　处理难度 <b>中</b>　处理代价 <b>中</b></p>
+  <p>4 个音乐 PCK 的哈希各不相同，也都不同于当前两个发布目录 PCK。旧音效工程与基线 ZIP 共有 367 个同名文件，其中 66 个内容不同，展开目录另有 139 个文件。</p>
+  <dl><dt>处理条件</dt><dd>先确认需要留作对照的音乐版本，审阅导入差异和测试存档，再决定归档粒度。</dd><dt>代价依据</dt><dd>约 316 MiB 涉及多个版本，需要试听、导入或导出比对。</dd></dl>
+  <details><summary>查看 2 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>flight-music-runtime/</code></td><td>8</td><td>169.0 MiB</td></tr>
+<tr><td><code>sound-tests/</code></td><td>538</td><td>144.3 MiB</td></tr></tbody></table></div></details>
+</article>
+<article id="git">
+  <h3>历史 Git 上传中转稿 <small>41.1 MiB</small></h3>
+  <p class="ratings">影响 <b>中</b>　处理难度 <b>中</b>　处理代价 <b>中</b></p>
+  <p>旧上传目录内 source.tar 和展开目录各有 71 个文件，逐个比对发现 30 个内容不同，包括脚本。</p>
+  <dl><dt>处理条件</dt><dd>将差异与对应 Git 提交比对；确认额外内容已经保存，再归档中转目录。</dd><dt>代价依据</dt><dd>需要核对历史提交。直接按同名清理可能失去旧稿。</dd></dl>
+  <details><summary>查看 1 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>github-upload-563272b/</code></td><td>72</td><td>41.1 MiB</td></tr></tbody></table></div></details>
+</article>
+<article id="review">
+  <h3>填写过的审阅表与浏览器记录 <small>28.5 MiB</small></h3>
+  <p class="ratings">影响 <b>中</b>　处理难度 <b>中</b>　处理代价 <b>中</b></p>
+  <p>故事表核验目录同时留有已填写 HTML 和故事备份 JSON。部分测试浏览器目录还包含本地状态，能否从已导出的记录重建有待确认。</p>
+  <dl><dt>处理条件</dt><dd>先核对已填写 HTML、JSON 和浏览器草稿。已清理六个顶层测试配置和故事表的两个嵌套配置中的可重建缓存。</dd><dt>代价依据</dt><dd>已填写的意见需要逐份对照；误删草稿可能要重新填写。</dd></dl>
+  <details><summary>查看 17 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>mechanics-review-browser-J5Nu4V/</code></td><td>438</td><td>11.8 MiB</td></tr>
+<tr><td><code>story-form-check/</code></td><td>307</td><td>3.6 MiB</td></tr>
+<tr><td><code>mechanics-review-browser-3uyZu7/</code></td><td>167</td><td>2.6 MiB</td></tr>
+<tr><td><code>mechanics-review-browser-DcpNae/</code></td><td>167</td><td>2.6 MiB</td></tr>
+<tr><td><code>ui-review-browser-eVhdsj/</code></td><td>163</td><td>2.5 MiB</td></tr>
+<tr><td><code>combat-review-browser-zI2m9c/</code></td><td>163</td><td>2.5 MiB</td></tr>
+<tr><td><code>proposal-browser-6Wwp1O/</code></td><td>163</td><td>2.5 MiB</td></tr>
+<tr><td><code>combat-review-downloads/</code></td><td>1</td><td>142.5 KiB</td></tr>
+<tr><td><code>combat-review-filled-test.html</code></td><td>1</td><td>142.5 KiB</td></tr>
+<tr><td><code>chrome-mechanics-review/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>combat-review-browser-nm3mUr/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>mechanics-review-browser-Iik5Pr/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>mechanics-review-browser-c4vMew/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>mechanics-review-browser-ceM4SK/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>mechanics-review-browser-j2Yd76/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>proposal-browser-uqOuoL/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>ui-review-browser-cKD1X5/</code></td><td>0</td><td>0 B</td></tr></tbody></table></div></details>
+</article>
+
+
+</section>
+<section id="tier3"><h2>第三层 · 可以后置 <small>58.4 MiB</small></h2><p>收益较小，或仍需逐批确认用途；保留记录，遇到对应任务时一起处理。</p>
+
+
+
+
+
+
+
+
+<article id="perf">
+  <h3>附加性能采样与诊断 <small>53.6 MiB</small></h3>
+  <p class="ratings">影响 <b>中</b>　处理难度 <b>中</b>　处理代价 <b>低至中</b></p>
+  <p>包括候选参数、诊断脚本、原始采样及 perf-review-user。关键冻结基准已单列。</p>
+  <dl><dt>处理条件</dt><dd>先找正式报告引用的采样和能够区分两个版本的记录，再挑出重复输出。</dd><dt>代价依据</dt><dd>主要花在逐批比对采样条件；部分原始测量只能重新采样。</dd></dl>
+  <details><summary>查看 38 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>perf-review-user/</code></td><td>64</td><td>49.3 MiB</td></tr>
+<tr><td><code>perf200-physics-core.json</code></td><td>1</td><td>1.4 MiB</td></tr>
+<tr><td><code>perf200-speed-warm.json</code></td><td>1</td><td>935.5 KiB</td></tr>
+<tr><td><code>perf200-exact-core.json</code></td><td>1</td><td>430.9 KiB</td></tr>
+<tr><td><code>perf200-exact-timed.json</code></td><td>1</td><td>288.0 KiB</td></tr>
+<tr><td><code>perf200-timed.json</code></td><td>1</td><td>207.5 KiB</td></tr>
+<tr><td><code>perf200-native-fast/</code></td><td>6</td><td>162.5 KiB</td></tr>
+<tr><td><code>perf200-native-exact/</code></td><td>5</td><td>162.4 KiB</td></tr>
+<tr><td><code>perf200-native/</code></td><td>7</td><td>161.4 KiB</td></tr>
+<tr><td><code>perf200-probe/</code></td><td>5</td><td>137.8 KiB</td></tr>
+<tr><td><code>perf_diag_main.gd</code></td><td>1</td><td>131.7 KiB</td></tr>
+<tr><td><code>nature-perf-frames.json</code></td><td>1</td><td>82.1 KiB</td></tr>
+<tr><td><code>perf200-rows-check.json</code></td><td>1</td><td>27.5 KiB</td></tr>
+<tr><td><code>perf-elements-frames.json</code></td><td>1</td><td>22.7 KiB</td></tr>
+<tr><td><code>perf200-fast-check.json</code></td><td>1</td><td>21.0 KiB</td></tr>
+<tr><td><code>perf200-rows.json</code></td><td>1</td><td>15.6 KiB</td></tr>
+<tr><td><code>perf-drive-parts.json</code></td><td>1</td><td>12.4 KiB</td></tr>
+<tr><td><code>perf200-native-check.json</code></td><td>1</td><td>11.9 KiB</td></tr>
+<tr><td><code>perf_drive_parts.gd</code></td><td>1</td><td>7.0 KiB</td></tr>
+<tr><td><code>perf_diag_run.gd</code></td><td>1</td><td>6.9 KiB</td></tr>
+<tr><td><code>perf_review_run.gd</code></td><td>1</td><td>6.7 KiB</td></tr>
+<tr><td><code>perf_200_speed.gd</code></td><td>1</td><td>5.5 KiB</td></tr>
+<tr><td><code>perf200-physics-timing.gd</code></td><td>1</td><td>5.4 KiB</td></tr>
+<tr><td><code>perf_200_physics_core.gd</code></td><td>1</td><td>4.8 KiB</td></tr>
+<tr><td><code>perf_200_exact_core.gd</code></td><td>1</td><td>4.8 KiB</td></tr>
+<tr><td><code>perf_200_timed.gd</code></td><td>1</td><td>4.7 KiB</td></tr>
+<tr><td><code>perf_200_exact_timed.gd</code></td><td>1</td><td>4.7 KiB</td></tr>
+<tr><td><code>perf200-current.json</code></td><td>1</td><td>4.5 KiB</td></tr>
+<tr><td><code>perf_200_case.gd</code></td><td>1</td><td>4.0 KiB</td></tr>
+<tr><td><code>perf200-ground.json</code></td><td>1</td><td>2.5 KiB</td></tr>
+<tr><td><code>perf_release_camera.gd</code></td><td>1</td><td>2.5 KiB</td></tr>
+<tr><td><code>perf_diag_fixture.gd</code></td><td>1</td><td>2.2 KiB</td></tr>
+<tr><td><code>perf200-visual.gd</code></td><td>1</td><td>1.7 KiB</td></tr>
+<tr><td><code>perf200-single.json</code></td><td>1</td><td>1.6 KiB</td></tr>
+<tr><td><code>perf200-exact-timing.gd</code></td><td>1</td><td>1.4 KiB</td></tr>
+<tr><td><code>perf200-visual.py</code></td><td>1</td><td>1.2 KiB</td></tr>
+<tr><td><code>perf200-current-check.json</code></td><td>1</td><td>853 B</td></tr>
+<tr><td><code>perf200-audio-probe.gd</code></td><td>1</td><td>485 B</td></tr></tbody></table></div></details>
+</article>
+<article id="logs">
+  <h3>顶层运行日志与进程记录 <small>138.1 KiB</small></h3>
+  <p class="ratings">影响 <b>低</b>　处理难度 <b>低</b>　处理代价 <b>低</b></p>
+  <p>多次回归留下同类命名的成功、失败和修复前后日志。</p>
+  <dl><dt>处理条件</dt><dd>以可追溯的验收记录为准逐批核对。已被验收单点名或是某次失败唯一证据的继续保留。</dd><dt>代价依据</dt><dd>占用较少，筛选收益有限。</dd></dl>
+  <details><summary>查看 274 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>branch-elder-import.log</code></td><td>1</td><td>21.1 KiB</td></tr>
+<tr><td><code>wall-branch-import.log</code></td><td>1</td><td>13.1 KiB</td></tr>
+<tr><td><code>ring-import.log</code></td><td>1</td><td>4.3 KiB</td></tr>
+<tr><td><code>legacy-wall-test.log</code></td><td>1</td><td>3.7 KiB</td></tr>
+<tr><td><code>idle-package.log</code></td><td>1</td><td>3.0 KiB</td></tr>
+<tr><td><code>idle-slots.log</code></td><td>1</td><td>3.0 KiB</td></tr>
+<tr><td><code>wall-import.log</code></td><td>1</td><td>2.9 KiB</td></tr>
+<tr><td><code>mechanics_update_test-inertia.log</code></td><td>1</td><td>2.9 KiB</td></tr>
+<tr><td><code>mosaic-import.log</code></td><td>1</td><td>2.7 KiB</td></tr>
+<tr><td><code>smoke_test-final-inertia.log</code></td><td>1</td><td>2.4 KiB</td></tr>
+<tr><td><code>smoke_test-inertia.log</code></td><td>1</td><td>2.4 KiB</td></tr>
+<tr><td><code>occlusion-render_performance_test.log</code></td><td>1</td><td>2.3 KiB</td></tr>
+<tr><td><code>sync-smoke_test.out.log</code></td><td>1</td><td>2.3 KiB</td></tr>
+<tr><td><code>nov11-smoke_test.log</code></td><td>1</td><td>2.2 KiB</td></tr>
+<tr><td><code>smoke_test-final.log</code></td><td>1</td><td>2.2 KiB</td></tr>
+<tr><td><code>wall-branch-smoke.log</code></td><td>1</td><td>2.2 KiB</td></tr>
+<tr><td><code>wall-smoke_test.log</code></td><td>1</td><td>2.2 KiB</td></tr>
+<tr><td><code>import-clouds-v2.log</code></td><td>1</td><td>2.2 KiB</td></tr>
+<tr><td><code>walnut-import.log</code></td><td>1</td><td>2.1 KiB</td></tr>
+<tr><td><code>merchant-import.log</code></td><td>1</td><td>2.0 KiB</td></tr>
+<tr><td><code>thick_wall_test-core.log</code></td><td>1</td><td>2.0 KiB</td></tr>
+<tr><td><code>depth-import.log</code></td><td>1</td><td>2.0 KiB</td></tr>
+<tr><td><code>large_map_test-core.log</code></td><td>1</td><td>2.0 KiB</td></tr>
+<tr><td><code>wall-large_map_test.log</code></td><td>1</td><td>2.0 KiB</td></tr>
+<tr><td><code>smoke_test-core.log</code></td><td>1</td><td>1.9 KiB</td></tr>
+<tr><td><code>import-clouds.log</code></td><td>1</td><td>1.8 KiB</td></tr>
+<tr><td><code>merchant-ui-import.log</code></td><td>1</td><td>1.4 KiB</td></tr>
+<tr><td><code>interaction-fixes-console.log</code></td><td>1</td><td>1.4 KiB</td></tr>
+<tr><td><code>development_test.log</code></td><td>1</td><td>1.2 KiB</td></tr>
+<tr><td><code>revision_test.log</code></td><td>1</td><td>963 B</td></tr>
+<tr><td><code>mechanics_update_test.log</code></td><td>1</td><td>900 B</td></tr>
+<tr><td><code>occlusion-render.log</code></td><td>1</td><td>876 B</td></tr>
+<tr><td><code>inertia_test-inertia.log</code></td><td>1</td><td>662 B</td></tr>
+<tr><td><code>occlusion-ship_rescue_test.log</code></td><td>1</td><td>469 B</td></tr>
+<tr><td><code>rescue-probe.log</code></td><td>1</td><td>442 B</td></tr>
+<tr><td><code>rescue-baseline.log</code></td><td>1</td><td>413 B</td></tr>
+<tr><td><code>occlusion-terrain_visual_test.log</code></td><td>1</td><td>408 B</td></tr>
+<tr><td><code>idle-probe.log</code></td><td>1</td><td>389 B</td></tr>
+<tr><td><code>ship_docking_test.log</code></td><td>1</td><td>389 B</td></tr>
+<tr><td><code>farm-hut-preview.log</code></td><td>1</td><td>382 B</td></tr>
+<tr><td><code>fixes-ship_rescue_test.log</code></td><td>1</td><td>362 B</td></tr>
+<tr><td><code>ship_rescue-final.log</code></td><td>1</td><td>362 B</td></tr>
+<tr><td><code>ship_rescue_test-core.log</code></td><td>1</td><td>362 B</td></tr>
+<tr><td><code>view-ship_rescue.log</code></td><td>1</td><td>362 B</td></tr>
+<tr><td><code>mechanics_update_test-current.log</code></td><td>1</td><td>357 B</td></tr>
+<tr><td><code>mechanics_update_test-final-inertia.log</code></td><td>1</td><td>357 B</td></tr>
+<tr><td><code>mechanics_update_test-sides.log</code></td><td>1</td><td>357 B</td></tr>
+<tr><td><code>ring-game-test.log</code></td><td>1</td><td>350 B</td></tr>
+<tr><td><code>ring_wall_test-final.log</code></td><td>1</td><td>350 B</td></tr>
+<tr><td><code>mechanics-preview.log</code></td><td>1</td><td>346 B</td></tr>
+<tr><td><code>inertia-preview.log</code></td><td>1</td><td>334 B</td></tr>
+<tr><td><code>wall-impact.log</code></td><td>1</td><td>291 B</td></tr>
+<tr><td><code>navigation_test-final-inertia.log</code></td><td>1</td><td>289 B</td></tr>
+<tr><td><code>occlusion-navigation_test.log</code></td><td>1</td><td>273 B</td></tr>
+<tr><td><code>occlusion-farm_damage_marker_preview.log</code></td><td>1</td><td>271 B</td></tr>
+<tr><td><code>power-animation.log</code></td><td>1</td><td>261 B</td></tr>
+<tr><td><code>tomato-density-preview.log</code></td><td>1</td><td>258 B</td></tr>
+<tr><td><code>rice-density-preview.log</code></td><td>1</td><td>256 B</td></tr>
+<tr><td><code>occlusion-grapple_hut_preview.log</code></td><td>1</td><td>255 B</td></tr>
+<tr><td><code>engine-wheel-preview.log</code></td><td>1</td><td>254 B</td></tr>
+<tr><td><code>wall_cloud_test.log</code></td><td>1</td><td>252 B</td></tr>
+<tr><td><code>merchant-gap-preview.log</code></td><td>1</td><td>247 B</td></tr>
+<tr><td><code>engine-v3-preview.log</code></td><td>1</td><td>244 B</td></tr>
+<tr><td><code>cloud_parallax_test.log</code></td><td>1</td><td>241 B</td></tr>
+<tr><td><code>sync-mechanics_update_test.out.log</code></td><td>1</td><td>238 B</td></tr>
+<tr><td><code>tree-weather-preview.log</code></td><td>1</td><td>237 B</td></tr>
+<tr><td><code>harbor_control_test-current.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>harbor_control_test-inertia.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>harbor_control_test-sides.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>mechanics_update-final.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>mechanics_update_test-core.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>revision_test-final-inertia.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>revision_test-inertia.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>wall-mechanics_update_test.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>weather-range-mechanics_update.log</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>harbor_sides_test-sides.log</code></td><td>1</td><td>232 B</td></tr>
+<tr><td><code>ship_docking_test-current.log</code></td><td>1</td><td>232 B</td></tr>
+<tr><td><code>ship_docking_test-final-inertia.log</code></td><td>1</td><td>232 B</td></tr>
+<tr><td><code>ship_docking_test-inertia.log</code></td><td>1</td><td>232 B</td></tr>
+<tr><td><code>ship_docking_test-sides.log</code></td><td>1</td><td>232 B</td></tr>
+<tr><td><code>ship_rescue_test-current.log</code></td><td>1</td><td>231 B</td></tr>
+<tr><td><code>ship_rescue_test-final-inertia.log</code></td><td>1</td><td>231 B</td></tr>
+<tr><td><code>ship_rescue_test-inertia.log</code></td><td>1</td><td>231 B</td></tr>
+<tr><td><code>ship_rescue_test-sides.log</code></td><td>1</td><td>231 B</td></tr>
+<tr><td><code>ship_states_test-current.log</code></td><td>1</td><td>231 B</td></tr>
+<tr><td><code>ship_states_test-inertia.log</code></td><td>1</td><td>231 B</td></tr>
+<tr><td><code>core-courier-graphics.log</code></td><td>1</td><td>227 B</td></tr>
+<tr><td><code>core-courier-no-rest-graphics.log</code></td><td>1</td><td>227 B</td></tr>
+<tr><td><code>flicker-core_courier_depth_test.log</code></td><td>1</td><td>227 B</td></tr>
+<tr><td><code>inertia_test-final-inertia.log</code></td><td>1</td><td>227 B</td></tr>
+<tr><td><code>inertia_test-sides.log</code></td><td>1</td><td>227 B</td></tr>
+<tr><td><code>merchant-action-render.log</code></td><td>1</td><td>226 B</td></tr>
+<tr><td><code>wall-visual.log</code></td><td>1</td><td>221 B</td></tr>
+<tr><td><code>fixes-harbor-preview.log</code></td><td>1</td><td>218 B</td></tr>
+<tr><td><code>harbor_control_test-render.log</code></td><td>1</td><td>218 B</td></tr>
+<tr><td><code>merchant-hud-render.log</code></td><td>1</td><td>218 B</td></tr>
+<tr><td><code>merchant-quantity-render.log</code></td><td>1</td><td>218 B</td></tr>
+<tr><td><code>merchant-type-render.log</code></td><td>1</td><td>218 B</td></tr>
+<tr><td><code>merchant-ui-render.log</code></td><td>1</td><td>218 B</td></tr>
+<tr><td><code>story-render.log</code></td><td>1</td><td>218 B</td></tr>
+<tr><td><code>ship_docking_test-render.log</code></td><td>1</td><td>216 B</td></tr>
+<tr><td><code>mosaic-render.log</code></td><td>1</td><td>215 B</td></tr>
+<tr><td><code>flicker-depth.log</code></td><td>1</td><td>213 B</td></tr>
+<tr><td><code>left-view-preview.log</code></td><td>1</td><td>211 B</td></tr>
+<tr><td><code>merchant-top-preview.log</code></td><td>1</td><td>211 B</td></tr>
+<tr><td><code>mosaic-left.log</code></td><td>1</td><td>211 B</td></tr>
+<tr><td><code>soft-hud.log</code></td><td>1</td><td>211 B</td></tr>
+<tr><td><code>flicker-island_y_sort_test.log</code></td><td>1</td><td>206 B</td></tr>
+<tr><td><code>island_y_sort_test-render.log</code></td><td>1</td><td>206 B</td></tr>
+<tr><td><code>occlusion-island_y_sort_test.log</code></td><td>1</td><td>206 B</td></tr>
+<tr><td><code>island-final.log</code></td><td>1</td><td>198 B</td></tr>
+<tr><td><code>island_test-core.log</code></td><td>1</td><td>198 B</td></tr>
+<tr><td><code>power-wheel-ingame.log</code></td><td>1</td><td>183 B</td></tr>
+<tr><td><code>core-courier-door.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>current_core_menu.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>depth-after.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>depth-before.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>lawn-preview-1.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>lawn-preview-2.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>lawn-preview-3.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>merchant-peek-animation.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>merchant-peek.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>ring_wall_depth_preview.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>walnut-door-v2.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>walnut-pixel-door.log</code></td><td>1</td><td>180 B</td></tr>
+<tr><td><code>terrain_visual_test-core.log</code></td><td>1</td><td>177 B</td></tr>
+<tr><td><code>navigation_test-core.log</code></td><td>1</td><td>166 B</td></tr>
+<tr><td><code>navigation_test-final.log</code></td><td>1</td><td>166 B</td></tr>
+<tr><td><code>wall-navigation_test.log</code></td><td>1</td><td>166 B</td></tr>
+<tr><td><code>weather-range-navigation.log</code></td><td>1</td><td>166 B</td></tr>
+<tr><td><code>nov11-early_weather_test.log</code></td><td>1</td><td>154 B</td></tr>
+<tr><td><code>weather-range-early_weather.log</code></td><td>1</td><td>154 B</td></tr>
+<tr><td><code>mechanics-preview-errors.log</code></td><td>1</td><td>125 B</td></tr>
+<tr><td><code>sync-fresh-load.out.log</code></td><td>1</td><td>122 B</td></tr>
+<tr><td><code>sync-fresh-load.engine.log</code></td><td>1</td><td>119 B</td></tr>
+<tr><td><code>fixes-interaction_fixes_test.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>interaction-fixes.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>interaction_fixes-final.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>interaction_fixes_test-core.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>merchant-hud-development_test.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>quantity-development_test.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>story-development_test.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>sync-management_test.out.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>weather-range-development.log</code></td><td>1</td><td>115 B</td></tr>
+<tr><td><code>camera-613-context_menu.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>context_menu-final.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>context_menu_test-core.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>development-final.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>development_test-core.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>nov11-development_test.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>scale_limits-final.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>scale_limits_test-core.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>view-context_menu.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>view-left-context_menu.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>walnut-context_menu_test.log</code></td><td>1</td><td>114 B</td></tr>
+<tr><td><code>production_tech-final.log</code></td><td>1</td><td>113 B</td></tr>
+<tr><td><code>production_tech_test-core.log</code></td><td>1</td><td>113 B</td></tr>
+<tr><td><code>production_tech_test.log</code></td><td>1</td><td>113 B</td></tr>
+<tr><td><code>sync-island_layout_test.out.log</code></td><td>1</td><td>113 B</td></tr>
+<tr><td><code>sync-technology_tree_ui_test.out.log</code></td><td>1</td><td>113 B</td></tr>
+<tr><td><code>walnut-production_tech_test.log</code></td><td>1</td><td>113 B</td></tr>
+<tr><td><code>camera-613-management.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>management_test-core.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>merchant-hud-management_test.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>merchant-top-management.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>quantity-management_test.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>story-management_test.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>sync-island_layout_test.err.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>sync-management_test.err.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>sync-mechanics_update_test.err.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>sync-smoke_test.err.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>sync-technology_tree_ui_test.err.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>view-left-management.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>view-management.log</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>development_ui_test-core.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>fixes-harbor_control_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>guide-merchant.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>harbor_control_test-core.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>merchant-final.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>merchant-hud-check.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>merchant-hud-merchant_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>merchant-hud-revision_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>merchant-top-merchant.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>merchant-ui-test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>merchant_test-core.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>quantity-merchant_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>quantity-revision_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>revision-final.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>revision_test-core.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>shop-merchant_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>story-check.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>story-merchant_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>story-revision_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>wall-merchant_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>walnut-revision_test.log</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>fixes-thick_wall_test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>island_layout-final.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>island_layout_test-core.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>merchant-hud-thick_wall_test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>quantity-thick_wall_test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>recoil-thick_wall.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>shop-thick_wall_test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>story-thick_wall_test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>technology_tree_ui_test-core.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>thick_wall-final.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>thick_wall_test-final.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>wall-branch-island_layout.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>wall-branch-thick_wall.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>wall-cloud-thick_wall_test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>wall-test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>wall-thick_wall_test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>walnut-island_layout_test.log</code></td><td>1</td><td>110 B</td></tr>
+<tr><td><code>fixes-docking.log</code></td><td>1</td><td>109 B</td></tr>
+<tr><td><code>harbor_sides_test-core.log</code></td><td>1</td><td>109 B</td></tr>
+<tr><td><code>ship_docking-final.log</code></td><td>1</td><td>109 B</td></tr>
+<tr><td><code>ship_docking_test-core.log</code></td><td>1</td><td>109 B</td></tr>
+<tr><td><code>wall-ship_docking_test.log</code></td><td>1</td><td>109 B</td></tr>
+<tr><td><code>camera-613-player_zoom.log</code></td><td>1</td><td>108 B</td></tr>
+<tr><td><code>fixes-ship_states_test.log</code></td><td>1</td><td>108 B</td></tr>
+<tr><td><code>player_zoom_test-core.log</code></td><td>1</td><td>108 B</td></tr>
+<tr><td><code>ship_states-final.log</code></td><td>1</td><td>108 B</td></tr>
+<tr><td><code>ship_states_test-core.log</code></td><td>1</td><td>108 B</td></tr>
+<tr><td><code>ship_states_test.log</code></td><td>1</td><td>108 B</td></tr>
+<tr><td><code>view-left-player_zoom.log</code></td><td>1</td><td>108 B</td></tr>
+<tr><td><code>view-player_zoom.log</code></td><td>1</td><td>108 B</td></tr>
+<tr><td><code>fixes-inertia_test.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>inertia-final.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>inertia_test-core.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>inertia_test-final.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>left_ui_test-core.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>merchant-hud-left_ui_test.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>merchant-top-left_ui.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>quantity-left_ui_test.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>recoil-inertia.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>shop-left_ui_test.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>story-left_ui_test.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>wall-branch-inertia.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>wall-inertia_test.log</code></td><td>1</td><td>104 B</td></tr>
+<tr><td><code>depth-regression.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>island_y_sort-final.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>island_y_sort_test-core.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>island_y_sort_test.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>nov11-ring_wall_test.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>occlusion-headless.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>recoil-ring_wall.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>ring_wall-final.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>ring_wall_test-core.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>wall-branch-ring_wall.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>wall-cloud-ring_wall_test.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>wall-hp-regression.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>walnut-island_y_sort_test.log</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>merchant-bake.log</code></td><td>1</td><td>98 B</td></tr>
+<tr><td><code>courier-no-rest-weather.log</code></td><td>1</td><td>95 B</td></tr>
+<tr><td><code>courier-weather-test.log</code></td><td>1</td><td>95 B</td></tr>
+<tr><td><code>island_courier_test-no-rest.log</code></td><td>1</td><td>95 B</td></tr>
+<tr><td><code>walnut-island_courier_test.log</code></td><td>1</td><td>95 B</td></tr>
+<tr><td><code>core_courier_depth_test-no-rest.log</code></td><td>1</td><td>73 B</td></tr>
+<tr><td><code>extract-walnut.log</code></td><td>1</td><td>73 B</td></tr>
+<tr><td><code>lawnwind-check.log</code></td><td>1</td><td>73 B</td></tr>
+<tr><td><code>wall-cloud-check.log</code></td><td>1</td><td>73 B</td></tr>
+<tr><td><code>wall-cloud-parse.log</code></td><td>1</td><td>73 B</td></tr>
+<tr><td><code>wheel-clean-parse.log</code></td><td>1</td><td>73 B</td></tr>
+<tr><td><code>ship-sort-test.log</code></td><td>1</td><td>72 B</td></tr>
+<tr><td><code>engine-preview.pid</code></td><td>1</td><td>5 B</td></tr>
+<tr><td><code>engine-v3-errors.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>engine-wheel-errors.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>farm-hut-preview-errors.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>power-animation-errors.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>power-wheel-ingame-errors.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>rice-density-errors.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>sync-fresh-load.err.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>tomato-density-errors.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>wall-impact.err.log</code></td><td>1</td><td>0 B</td></tr>
+<tr><td><code>wall-visual.err.log</code></td><td>1</td><td>0 B</td></tr></tbody></table></div></details>
+</article>
+<article id="other">
+  <h3>其余测试环境、存档、脚本与零散文件 <small>4.7 MiB</small></h3>
+  <p class="ratings">影响 <b>待逐项确认</b>　处理难度 <b>中</b>　处理代价 <b>按用途核定</b></p>
+  <p>包括独立测试存档、复现脚本和工具输出。已统计所有顶层条目及文件数，单项用途的核对仍不完整。</p>
+  <dl><dt>处理条件</dt><dd>有具体需求时，按下方实际路径检查调用者、保留副本和重建方法。</dd><dt>代价依据</dt><dd>测试输出可重跑，历史已填写内容、特定存档和手工脚本可能只有一份。</dd></dl>
+  <details><summary>查看 140 个顶层条目</summary><div class="scroll"><table><thead><tr><th>相对于 .codex_tmp 的路径</th><th>文件数</th><th>体积</th></tr></thead><tbody><tr><td><code>godot-local/</code></td><td>1</td><td>3.1 MiB</td></tr>
+<tr><td><code>ship-docking-saves/</code></td><td>9</td><td>656.5 KiB</td></tr>
+<tr><td><code>merge-package.json</code></td><td>1</td><td>296.6 KiB</td></tr>
+<tr><td><code>mechanics-test-saves/</code></td><td>10</td><td>77.9 KiB</td></tr>
+<tr><td><code>merchant-guide-test-saves/</code></td><td>6</td><td>48.5 KiB</td></tr>
+<tr><td><code>ship-states-saves/</code></td><td>6</td><td>46.9 KiB</td></tr>
+<tr><td><code>navigation-test-saves/</code></td><td>4</td><td>36.8 KiB</td></tr>
+<tr><td><code>build_mechanics_proposals.py</code></td><td>1</td><td>35.2 KiB</td></tr>
+<tr><td><code>ship_before_fixes.gd</code></td><td>1</td><td>32.6 KiB</td></tr>
+<tr><td><code>build_combat_review.py</code></td><td>1</td><td>25.6 KiB</td></tr>
+<tr><td><code>farm-marker-user/</code></td><td>6</td><td>22.1 KiB</td></tr>
+<tr><td><code>mechanics-review-template.html</code></td><td>1</td><td>21.7 KiB</td></tr>
+<tr><td><code>layout-test-saves/</code></td><td>2</td><td>20.5 KiB</td></tr>
+<tr><td><code>layout-appdata/</code></td><td>6</td><td>19.2 KiB</td></tr>
+<tr><td><code>godot-user/</code></td><td>6</td><td>18.6 KiB</td></tr>
+<tr><td><code>wall-appdata/</code></td><td>5</td><td>18.3 KiB</td></tr>
+<tr><td><code>branch-elder-import/</code></td><td>1</td><td>17.4 KiB</td></tr>
+<tr><td><code>harbor-control-saves/</code></td><td>2</td><td>17.2 KiB</td></tr>
+<tr><td><code>wall-test-saves/</code></td><td>2</td><td>16.8 KiB</td></tr>
+<tr><td><code>ring-wall-test-saves/</code></td><td>2</td><td>16.3 KiB</td></tr>
+<tr><td><code>ship-rescue-saves/</code></td><td>2</td><td>16.2 KiB</td></tr>
+<tr><td><code>make_nov11_review.py</code></td><td>1</td><td>15.4 KiB</td></tr>
+<tr><td><code>production-tech-saves/</code></td><td>3</td><td>13.3 KiB</td></tr>
+<tr><td><code>make_interaction_foley.py</code></td><td>1</td><td>11.4 KiB</td></tr>
+<tr><td><code>guide-moves.json</code></td><td>1</td><td>10.5 KiB</td></tr>
+<tr><td><code>energy-ui/</code></td><td>9</td><td>9.9 KiB</td></tr>
+<tr><td><code>inertia-saves/</code></td><td>2</td><td>9.3 KiB</td></tr>
+<tr><td><code>check-combat-review.cjs</code></td><td>1</td><td>7.3 KiB</td></tr>
+<tr><td><code>harbor-sides-saves/</code></td><td>2</td><td>6.8 KiB</td></tr>
+<tr><td><code>rescue_baseline.gd</code></td><td>1</td><td>6.5 KiB</td></tr>
+<tr><td><code>rescue_probe.gd</code></td><td>1</td><td>6.4 KiB</td></tr>
+<tr><td><code>make_nature_audio.py</code></td><td>1</td><td>6.1 KiB</td></tr>
+<tr><td><code>tech-ui-concept/</code></td><td>1</td><td>6.0 KiB</td></tr>
+<tr><td><code>elder-hints-test/</code></td><td>2</td><td>5.6 KiB</td></tr>
+<tr><td><code>github-integrated-commits.json</code></td><td>1</td><td>5.1 KiB</td></tr>
+<tr><td><code>check_proposals.cjs</code></td><td>1</td><td>4.9 KiB</td></tr>
+<tr><td><code>exact-readme</code></td><td>1</td><td>4.6 KiB</td></tr>
+<tr><td><code>elder-constraints-check.cjs</code></td><td>1</td><td>4.6 KiB</td></tr>
+<tr><td><code>elder-feature-tests/</code></td><td>3</td><td>4.2 KiB</td></tr>
+<tr><td><code>merge-verified-commits.json</code></td><td>1</td><td>4.1 KiB</td></tr>
+<tr><td><code>test_current_review.cjs</code></td><td>1</td><td>3.9 KiB</td></tr>
+<tr><td><code>backup-before-landing.ps1</code></td><td>1</td><td>3.4 KiB</td></tr>
+<tr><td><code>flight_audio_probe.gd</code></td><td>1</td><td>3.0 KiB</td></tr>
+<tr><td><code>package-wall-branch.py</code></td><td>1</td><td>3.0 KiB</td></tr>
+<tr><td><code>branch-check-elder_offline/</code></td><td>1</td><td>3.0 KiB</td></tr>
+<tr><td><code>combat-user/</code></td><td>4</td><td>2.9 KiB</td></tr>
+<tr><td><code>farm_hut_asset_preview.gd</code></td><td>1</td><td>2.5 KiB</td></tr>
+<tr><td><code>project_chat_files.txt</code></td><td>1</td><td>2.1 KiB</td></tr>
+<tr><td><code>tomato_density_preview.gd</code></td><td>1</td><td>1.9 KiB</td></tr>
+<tr><td><code>import_verified_commits.py</code></td><td>1</td><td>1.9 KiB</td></tr>
+<tr><td><code>rice_density_preview.gd</code></td><td>1</td><td>1.9 KiB</td></tr>
+<tr><td><code>import_merge_commits.py</code></td><td>1</td><td>1.9 KiB</td></tr>
+<tr><td><code>lawn_gallery_build.py</code></td><td>1</td><td>1.8 KiB</td></tr>
+<tr><td><code>interaction_audio_preview.gd</code></td><td>1</td><td>1.8 KiB</td></tr>
+<tr><td><code>resident-check/</code></td><td>10</td><td>1.3 KiB</td></tr>
+<tr><td><code>sync_merge_refs.py</code></td><td>1</td><td>1.3 KiB</td></tr>
+<tr><td><code>idle_farm_slots.gd</code></td><td>1</td><td>1.1 KiB</td></tr>
+<tr><td><code>cloud_game_live.gd</code></td><td>1</td><td>1.1 KiB</td></tr>
+<tr><td><code>prepare_merge.py</code></td><td>1</td><td>982 B</td></tr>
+<tr><td><code>chat_sample.py</code></td><td>1</td><td>973 B</td></tr>
+<tr><td><code>power_wheel_ingame.gd</code></td><td>1</td><td>887 B</td></tr>
+<tr><td><code>power_animation_capture.gd</code></td><td>1</td><td>824 B</td></tr>
+<tr><td><code>verify_game_name.gd</code></td><td>1</td><td>747 B</td></tr>
+<tr><td><code>clouds_only_preview.gd</code></td><td>1</td><td>744 B</td></tr>
+<tr><td><code>fixes-appdata/</code></td><td>5</td><td>676 B</td></tr>
+<tr><td><code>current_core_menu_capture.gd</code></td><td>1</td><td>668 B</td></tr>
+<tr><td><code>power_animation_canvas.gd</code></td><td>1</td><td>655 B</td></tr>
+<tr><td><code>flicker_video.py</code></td><td>1</td><td>643 B</td></tr>
+<tr><td><code>chat_scope.py</code></td><td>1</td><td>616 B</td></tr>
+<tr><td><code>flicker_depth.gd</code></td><td>1</td><td>602 B</td></tr>
+<tr><td><code>sky-map-resources/</code></td><td>3</td><td>548 B</td></tr>
+<tr><td><code>merge-validation/</code></td><td>5</td><td>543 B</td></tr>
+<tr><td><code>flicker_metrics.py</code></td><td>1</td><td>511 B</td></tr>
+<tr><td><code>idle_farm_probe.gd</code></td><td>1</td><td>472 B</td></tr>
+<tr><td><code>flicker_crop.py</code></td><td>1</td><td>407 B</td></tr>
+<tr><td><code>flicker_excerpt.py</code></td><td>1</td><td>369 B</td></tr>
+<tr><td><code>island-history-island_test/</code></td><td>1</td><td>339 B</td></tr>
+<tr><td><code>extract-walnut.gd</code></td><td>1</td><td>243 B</td></tr>
+<tr><td><code>island-history-mechanics/</code></td><td>1</td><td>234 B</td></tr>
+<tr><td><code>nature-integration-check/</code></td><td>2</td><td>170 B</td></tr>
+<tr><td><code>guide-layout-validation.json</code></td><td>1</td><td>131 B</td></tr>
+<tr><td><code>review-management/</code></td><td>1</td><td>112 B</td></tr>
+<tr><td><code>branch-check-merchant/</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>elder-feature-merchant/</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>elder-hint-merchant/</code></td><td>1</td><td>111 B</td></tr>
+<tr><td><code>island-history-ship_docking_test/</code></td><td>1</td><td>109 B</td></tr>
+<tr><td><code>review-ship_docking/</code></td><td>1</td><td>109 B</td></tr>
+<tr><td><code>review-ring_wall/</code></td><td>1</td><td>99 B</td></tr>
+<tr><td><code>Godot/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>cloud-demo-user/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>dialogue-tests/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-baseline-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-docking-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-harbor-preview-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-harbor_control_test-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-inertia_test-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-interaction_fixes_test-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-preview-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-probe-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-ship_rescue_test-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-ship_states_test-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>fixes-thick_wall_test-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>flicker-user-core_courier_depth_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>flicker-user-island_y_sort_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>idle-farm-user/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-hud-check/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-hud-development_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-hud-left_ui_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-hud-management_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-hud-merchant_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-hud-render/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-hud-revision_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>merchant-hud-thick_wall_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>occlusion-appdata/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>quantity-development_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>quantity-left_ui_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>quantity-management_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>quantity-merchant_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>quantity-revision_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>quantity-thick_wall_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>score-ring_wall_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>score-smoke_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>story-development_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>story-left_ui_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>story-management_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>story-merchant_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>story-revision_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>story-thick_wall_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-cloud-ring_wall_test-user/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-cloud-thick_wall_test-user/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-cloud-user/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-regression-inertia_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-regression-large_map_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-regression-mechanics_update_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-regression-merchant_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-regression-navigation_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-regression-ship_docking_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-regression-smoke_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>wall-regression-thick_wall_test/</code></td><td>0</td><td>0 B</td></tr>
+<tr><td><code>walnut-test-data/</code></td><td>0</td><td>0 B</td></tr></tbody></table></div></details>
+</article></section>
+<footer><p>核对来源　<a href="../../packaging/windows_offline.py">正式打包脚本</a> · <a href="complex_ui/PERFORMANCE_200_BRIEF.md">性能任务单</a> · <a href="../../artifacts/reports/美术素材总索引.html">美术素材索引</a> · <a href="../../game/art_templates/complex_ui/preview_layout_smoke.ps1">动画预览脚本</a></p><a href="项目待办.html#临时目录">返回待办，继续讨论这项清理</a></footer></main></body></html>

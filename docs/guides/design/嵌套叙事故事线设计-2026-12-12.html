@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空中旅人 · 嵌套叙事故事线设计</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.7 "Microsoft YaHei UI", "PingFang SC", sans-serif; color: #213c39; background: #f3f5ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 900px; margin: auto; padding: 40px 24px 72px; }
+    header { padding: 30px 34px; color: #f6faf1; background: #214c45; border-radius: 16px; }
+    header p { margin: 0; color: #dceadf; font-size: .9rem; }
+    h1 { margin: 4px 0 10px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.3; }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; padding-bottom: 8px; border-bottom: 2px solid #cddbd0; }
+    h3 { margin: 0 0 6px; font-size: 1rem; }
+    section { margin-top: 32px; }
+    p { margin: 0 0 10px; }
+    .lead { font-size: 1.05rem; color: #2f5149; }
+    .card { border: 1px solid #d1dbd0; border-left: 4px solid #3f7d63; border-radius: 12px; background: #fffefa; padding: 14px 20px; margin-bottom: 10px; }
+    .card.core { border-left-color: #245f55; }
+    .card .no { display: inline-block; min-width: 1.8em; color: #245f55; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 5px; font-size: .78rem; vertical-align: 2px; margin-left: 8px; }
+    .b-ok { color: #275a3f; background: #e2f0e6; }
+    .b-open { color: #70480e; background: #f9eaca; }
+    .b-conflict { color: #7a3329; background: #fae4df; }
+    .b-core { color: #245f55; background: #dcece5; }
+    table { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: .94rem; }
+    th, td { text-align: left; padding: 9px 11px; border: 1px solid #d5ded3; vertical-align: top; }
+    th { background: #e8efe7; color: #214c45; font-weight: 600; }
+    tbody tr:nth-child(even) { background: #fbfcf8; }
+    code { font-family: Consolas, monospace; background: #eef3eb; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+    a { color: #245f55; text-underline-offset: 3px; }
+    details { border: 1px solid #d1dbd0; border-radius: 10px; background: #fffefa; margin-bottom: 8px; }
+    summary { padding: 13px 18px; cursor: pointer; font-weight: 600; color: #214c45; }
+    details p { padding: 0 18px 14px; margin: 0; }
+    .layers { display: grid; gap: 10px; margin: 8px 0 4px; }
+    .layer { border-radius: 12px; padding: 14px 18px; }
+    .layer.l1 { background: #e4efe9; border: 1px solid #b9d3c2; }
+    .layer.l2 { background: #eef3ec; border: 1px solid #cfdccb; margin-left: 28px; }
+    .layer.l3 { background: #f7f5ea; border: 1px solid #ddd8bf; margin-left: 56px; }
+    .layer .tag { font-size: .78rem; color: #557268; letter-spacing: .05em; margin-bottom: 4px; }
+    ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    .note { background: #f5f8f2; border: 1px dashed #b9cdb9; border-radius: 10px; padding: 12px 16px; font-size: .93rem; }
+    .q { background: #fff; border: 1px solid #d1dbd0; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+    footer { margin-top: 36px; font-size: .85rem; color: #5d756c; text-align: center; }
+    @media (max-width: 560px) { main { padding: 20px 14px 48px; } header { padding: 22px; } .layer.l2 { margin-left: 10px; } .layer.l3 { margin-left: 20px; } table { font-size: .85rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>空中旅人 · 叙事设计</p>
+    <h1>嵌套叙事故事线设计</h1>
+    <p>确立日期 2026 年 12 月 12 日 · 状态：设计基线，尚未实施代码与素材变更</p>
+  </header>
+
+  <section>
+    <h2>一句话核心</h2>
+    <p class="lead">玩家操作的像素浮岛游戏，是自闭症孩子头脑中的影射世界；屏幕外是一位医学研究员父亲，借精神投影仪进入孩子的意识，用每日医疗日记记录孩子在现实中的每一点变化。撞穿围墙，就是孩子在现实中完成一次极大的转变。</p>
+    <p>这是一份<strong>嵌套叙事</strong>（游戏中游戏）的设计基线：内层是现有可玩的像素游戏，外层是新加的父亲日记边框，两层通过一个核心规则咬合——<strong>玩家在内层的每个动作，都会在外层日记里留下对应的人类反应</strong>。</p>
+    <div class="note"><strong>立意基调（作者定调）：</strong>自闭症不会被"治好"。围墙的突破、日记里的好转，指的都是孩子状态与父子关系的转变，不是消除病症。玩家的每一步，都是在<strong>拯救一个孩子和一个父亲</strong>——把孩子从封闭的内心世界里接出来，也把父亲从无力的执念里接出来。<strong>而转变需要付出极大的代价</strong>：撞墙损坏的地块、崩落的岛屿，正是这份代价的实体化。</div>
+    <div class="note">本文件只确立故事线与映射规则。原文「来自往昔不同国家与文明的幸存者被困在墙内、留下各国文化纪念品」的立意整体废止，由下述玩具与日记体系取代。收集玩法保留，立意更换。</div>
+  </section>
+
+  <section>
+    <h2>三层嵌套结构</h2>
+    <div class="layers">
+      <div class="layer l1">
+        <div class="tag">外层 · 现实</div>
+        <h3>父亲的实验室</h3>
+        <p>真实身份是医学研究员父亲。孩子有严重自闭症，父亲一直在想办法治疗，目前研究的是最先进的精神投影仪器。这一层的载体是<strong>外边框 + 每日医疗日记</strong>，画风同样是可爱的像素风。</p>
+      </div>
+      <div class="layer l2">
+        <div class="tag">中层 · 连接</div>
+        <h3>精神投影仪</h3>
+        <p>父亲借仪器进入孩子的意识。它解释了为什么玩家能看到并操作内层世界，也是外层日记与内层行为之间所有因果的通道。</p>
+      </div>
+      <div class="layer l3">
+        <div class="tag">内层 · 孩子头脑</div>
+        <h3>像素浮岛世界（现有游戏本体）</h3>
+        <p>抽象化表达自闭症孩子的情绪与思维状态：浮岛、农田、围墙、撞击、玩具，都是孩子情绪与思绪的具象映射。玩家在这里的每一次操作，都会在父亲日记里落下一笔。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>作者已确认的故事线（10 条）</h2>
+    <div class="card core"><span class="no">1</span><strong>嵌套设定</strong><span class="badge b-core">核心</span>
+      <p>游戏进行嵌套：玩家的真实身份是一位医学研究员父亲，孩子有严重自闭症，父亲一直想办法治疗儿子，目前在研究最先进的精神投影仪器，是可爱的像素画风。</p>
+    </div>
+    <div class="card core"><span class="no">2</span><strong>内层世界的性质</strong><span class="badge b-core">核心</span>
+      <p>像素游戏（即当前游戏项目）是一个自闭症小孩的头脑影射，抽象化表达自闭症小孩的情绪和思维状态。</p>
+    </div>
+    <div class="card"><span class="no">3</span><strong>外层边框：父亲的日记</strong>
+      <p>游戏外边框再加一层，放置父亲的每日医疗日记，记录孩子的变化。</p>
+    </div>
+    <div class="card"><span class="no">4</span><strong>文物改为玩具</strong>
+      <p>此前设计的各国文物全部改为日常孩子常玩的玩具，会随着整体游戏时间的推进，在之前采集过的空地上随机、依次、按时间间隔出现。</p>
+    </div>
+    <div class="card"><span class="no">5</span><strong>收集与陈列</strong>
+      <p>玩家可以收集玩具，再陈列在自己的浮岛上，或者收藏进自己的核心室。</p>
+    </div>
+    <div class="card"><span class="no">6</span><strong>玩具解密</strong>
+      <p>收藏的玩具可以用来解密，提示词会出现在父亲的日记里。</p>
+    </div>
+    <div class="card"><span class="no">7</span><strong>玩具与现实的映射</strong>
+      <p>玩具摆在自己浮岛上，对应的儿子在现实中会有相关反应，父亲会记录在每日日记上体现出来，也会给出相关治理以及玩具出现的原因。</p>
+    </div>
+    <div class="card"><span class="no">8</span><strong>围墙与病情</strong>
+      <p>围墙每次被撞击损坏，儿子的自闭症都会好转，日记里的话都会变得激动和高兴。</p>
+    </div>
+    <div class="card core"><span class="no">9</span><strong>结局：撞穿围墙</strong><span class="badge b-core">主线终点</span>
+      <p>撞穿围墙，对应现实中的儿子实现了一个极大的转变，播放定格的漫画框式 CG 动画，游戏主线完结。</p>
+    </div>
+    <div class="card"><span class="no">10</span><strong>玩具岛毁灭时自行转移</strong><span class="badge b-ok">已确认</span>
+      <p>玩具所在岛屿遭到毁灭时，玩具会自行转移走，不会随地块一起消失，只换一个地方出现。</p>
+    </div>
+    <div class="card core"><span class="no">11</span><strong>立意基调：拯救，不是治愈</strong><span class="badge b-core">核心</span>
+      <p>自闭症不可能会被治疗好。围墙受损与突破带来的"好转""极大转变"，指孩子状态与父子关系的改善，不是病症被消除。玩家的每一步，都是在拯救一个孩子和一个父亲。</p>
+    </div>
+    <div class="card core"><span class="no">12</span><strong>开局：无教程，一句话</strong><span class="badge b-core">核心</span>
+      <p>没有教程。开局只有一句话：<strong>"我们都是从混沌中来，向着美好走去。"</strong> 玩家不被教怎么操作，直接被交到这句叙事里。</p>
+      <p>这句话同时是内层世界的开场、父亲对孩子说的话、也是整个嵌套叙事的题眼：从混沌（孩子的封闭世界 / 父亲的无力）走向美好（父子重建连接）。原 README 中"完整教程仍待接入"的计划随之取消，改为无教程。</p>
+    </div>
+    <div class="card core"><span class="no">13</span><strong>转变的代价</strong><span class="badge b-core">核心</span>
+      <p>很明显，儿子要做出转变，需要付出极大的代价。撞墙带来的地块损坏、岛屿崩落、核心受威胁，在叙事上不是单纯的惩罚机制，而是"转变必须付出代价"的实体化——每一次靠近突破，孩子和父亲都要交出一些东西。</p>
+    </div>
+    <div class="card"><span class="no">14</span><strong>外框视觉：医院仪器风</strong><span class="badge b-ok">作者建议</span>
+      <p>游戏外围一圈采用<strong>医院白色调的仪器框</strong>，搭配按钮一类的设备感控件，让外层看起来像一台 medical 精神投影仪的界面，而不是装饰性画框。</p>
+    </div>
+    <div class="card core"><span class="no">15</span><strong>隐藏式叙事：父亲与日记由玩家发现</strong><span class="badge b-core">核心</span>
+      <p>父亲、笔记等内容<strong>不直接摆在玩家面前，而是藏起来，让玩家自己去发现</strong>。外层框架提供的是线索与入口，不是说明书。</p>
+      <p>这与第 12 条"无教程"是同一条逻辑：开局不教操作，叙事也不主动递到手上——玩家在探索中自己撞见父亲的存在、翻到日记，理解才真正发生。具体藏匿与发现方式见待决定 Q5。</p>
+    </div>
+    <div class="card core"><span class="no">16</span><strong>日记靠解密推进</strong><span class="badge b-core">核心</span>
+      <p>儿子与父亲的交互会在日记中充分呈现，但<strong>日记内容不会自动向后走——玩家必须解密，才能读到下一篇</strong>。解密由此从收集支线升格为主线推进器：玩家的解谜进度，直接决定父子故事被揭开多少。</p>
+      <p>形成闭环：已解锁的日记给出提示词 → 玩家据此找玩具、做解读与摆放 → 解密成功 → 解锁下一篇日记与父亲对儿子新反应的记录 → 新提示词。玩具、日记、父子关系三者绑在同一条推进链上。注意：玩家仍需先"发现"日记入口，发现机制见第 17 条。</p>
+    </div>
+    <div class="card core"><span class="no">17</span><strong>日记的保底发现机制</strong><span class="badge b-core">核心</span>
+      <p>隐藏式叙事不能让玩家永远找不到。规则：<strong>前期玩家若没发现日记，玩到一定时间后，日记会自己划出来，让玩家发现，并归位。</strong></p>
+      <p>这是为"可发现性"设的保底——它保证每个玩家最终都会接上叙事主线，只是早晚取决于自己。前期靠探索自己撞见（保留"我发现的"那种惊喜），后期由时间兜底（不让任何玩家卡在故事之外）。"划出来"与"归位"的具体动画和归位位置待设计。</p>
+    </div>
+    <div class="card core"><span class="no">18</span><strong>核心室的回应：互动、损坏与儿子的声音</strong><span class="badge b-core">核心</span>
+      <p>玩具被收藏进核心室后，<strong>过一段时间会出现互动</strong>，有的玩具会有损坏。玩家也会<strong>找到录音带和录音机</strong>，里面是<strong>儿子自己的声音</strong>——比如喊"爸爸妈妈"。</p>
+      <p>这是儿子主体性的落地：在此之前，所有关于儿子的信息都经过父亲日记的转述；录音带里是儿子未经解读的第一手声音。它也让核心室从"仓库"变成有生命回应的空间——收藏不是终点，是关系的开始。玩具的互动与损坏，呼应"转变要付出代价"，暗示孩子的记忆与情绪也在耗损、也在变化。录音带如何出现、藏在哪、内容范围，待设计。</p>
+    </div>
+    <div class="card core"><span class="no">19</span><strong>结局的视觉呈现：世界变色</strong><span class="badge b-core">核心</span>
+      <p>撞穿围墙后，有<strong>墙外物质涌入现有世界</strong>，让世界背景不断变换，产生<strong>虚拟光影</strong>，进入 CG。同期间：</p>
+      <p>① 父亲的笔记由原来的<strong>暗淡变为有色彩</strong>——这是父亲内心世界的变化：从无力、灰暗，到被孩子的世界重新点亮；</p>
+      <p>② 仪器式的游戏框被<strong>不停涂鸦成好看的颜色</strong>——孩子自己动手，把原本冷白的医院仪器框画满色彩。这既是儿子主体性的又一次出现（他在主动改造这个框），也是"从混沌走向美好"的视觉化终点。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>已拍板决策（对话确认）</h2>
+    <div class="card">
+      <h3>决策一 · 爷爷后期改为固定话术人物<span class="badge b-ok">已定</span></h3>
+      <p>爷爷（含改造后的父亲化身）后期一律使用<strong>固定话术</strong>，<strong>不添加智能体</strong>，不做自由生成的 AI 对话。现有十章预写对话可独立保留，按固定话术路径呈现。这与《项目待办》中"倾向砍掉 AI 智能体、可接受纯聊天"的方向一致，本次正式定案为固定话术、无智能体。</p>
+    </div>
+    <div class="card">
+      <h3>决策二 · 玩具在岛屿毁灭时自行转移<span class="badge b-ok">已定</span></h3>
+      <p>玩具豁免于地块崩落规则；承载岛毁灭时玩具自动转移到安全位置，具体目的地待定（见待决定清单 Q1）。</p>
+    </div>
+    <div class="card">
+      <h3>决策三 · 文档落位<span class="badge b-ok">已定</span></h3>
+      <p>本设计文档落在 <code>docs/guides/design/嵌套叙事故事线设计-2026-12-12.html</code>，与现有设计文档同目录。</p>
+    </div>
+    <div class="note">待办联动：《项目待办》"最近讨论"中"爷爷保留哪种聊天方式？"一条可据此更新为"已定：固定话术人物、无智能体"，状态由"待决定"改为"已结束事项"。实施时按约定同步更新日期与清单。</div>
+  </section>
+
+  <section>
+    <h2>机制到叙事的映射</h2>
+    <table>
+      <thead><tr><th>游戏内机制</th><th>现实中对应 / 情感含义</th><th>现状</th></tr></thead>
+      <tbody>
+        <tr><td>精神投影仪</td><td>父亲的研究项目，嵌套框架入口</td><td>新增（外层）</td></tr>
+        <tr><td>浮岛扩建与经营</td><td>孩子脑内的秩序构建，他在用自己的方式建立世界</td><td>已有机制</td></tr>
+        <tr><td>各国文物 → 日常玩具</td><td>孩子真实常玩的玩具，具象的记忆锚点</td><td>需替换立意与素材</td></tr>
+        <tr><td>玩具在采集过的空地随机依次出现</td><td>记忆随时间自然浮现，不是一次性给全</td><td>新增机制</td></tr>
+        <tr><td>收集并陈列浮岛 / 收进核心室</td><td>玩家的摆放即孩子的表达，父亲记录并回应</td><td>新增机制</td></tr>
+        <tr><td>核心室玩具过段时间互动 / 部分损坏</td><td>收藏不是终点，是关系的开始；记忆与情绪也会耗损变化</td><td>新增机制</td></tr>
+        <tr><td>录音带与录音机里的儿子声音</td><td>儿子未经父亲解读的第一手声音，主体性的落地</td><td>新增机制</td></tr>
+        <tr><td>玩具解密，提示词在父亲日记里</td><td>父亲试图读懂孩子的"语言"；解密是解锁日记、推进父子故事的唯一引擎</td><td>新增机制，已明确为主线</td></tr>
+        <tr><td>岛屿毁灭 → 玩具自行转移</td><td>玩具不会真正消失，只是换了地方出现</td><td>已确认，目的地待定</td></tr>
+        <tr><td>围墙每被撞击受损</td><td>自闭症状好转，日记语气变得激动、高兴</td><td>已有机制，需加反馈</td></tr>
+        <tr><td>撞墙损坏地块 / 岛屿崩落</td><td>转变必须付出的代价——每靠近突破一次，就交出一些东西</td><td>已有机制，赋予叙事含义</td></tr>
+        <tr><td>撞穿围墙 + 墙外物质涌入 + 虚拟光影 CG</td><td>孩子实现极大转变，主线完结；世界背景不断变换</td><td>新增结局，呈现已定</td></tr>
+        <tr><td>笔记由暗淡变有色彩</td><td>父亲从无力、灰暗到被孩子世界重新点亮</td><td>结局呈现</td></tr>
+        <tr><td>仪器框被涂鸦成彩色</td><td>儿子主动改造冷白框架，主体性的再次出现</td><td>结局呈现</td></tr>
+        <tr><td>爷爷 → 父亲化身，固定话术</td><td>父亲在孩子意识中的固定投影，不承担自由对话</td><td>已定方向</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>日记文本规范（建议稿）</h2>
+    <p>父亲的每日日记是全叙事的情感出口，建议固定四类字段，便于玩家感知因果：</p>
+    <table>
+      <thead><tr><th>字段</th><th>内容</th><th>触发来源</th></tr></thead>
+      <tbody>
+        <tr><td>日期与观察</td><td>今天孩子出现了什么具体行为或情绪</td><td>玩家上一轮在内层的操作</td></tr>
+        <tr><td>语气</td><td>随围墙受损程度递进：平静记录 → 惊讶 → 激动、高兴</td><td>围墙累计撞击 / 损伤</td></tr>
+        <tr><td>玩具出现原因</td><td>解释这件玩具为何此刻出现在孩子的意识里</td><td>新玩具出现</td></tr>
+        <tr><td>治理思路</td><td>父亲据此调整的治疗判断，也是解密提示词的载体</td><td>玩具摆放 / 解密触发</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>日记措辞红线：</strong>自闭症不会被治好。日记里不写"治愈""痊愈""恢复正常""变正常了"这类措辞。撞击后的"好转"写成孩子更愿意回应、情绪更放松、和父亲的连接更多；结局"极大转变"写成孩子第一次主动表达、父子之间架起了桥。落点始终是"拯救一个孩子和一个父亲"，不是"治好了一个病"。语气可以从克制走向激动、高兴，但对象是人，不是被消除的症状。</div>
+  </section>
+
+  <section>
+    <h2>与现有资产的冲突清单</h2>
+    <details open>
+      <summary>爷爷系统：3 个脚本 + 剧本 + 两张审阅表 <span class="badge b-conflict">需改造</span></summary>
+      <p>现存 <code>elder_local_chat.gd</code>、<code>merchant_story.gd</code>、<code>merchant_market.gd</code>，以及《风车帽爷爷到访剧本》《爷爷闲聊故事表》《爷爷机制言行约束表》。十章对话、到访、告别时机、商店逻辑都绑定在"爷爷"身份上。改造为父亲化身、固定话术时，需要统一：身份称谓、对话人称、到访动机（父亲为何"离开 210 秒又带货回访"需要重新解释），并同步三份文档。因不接入智能体，<code>elder_local_chat.gd</code> 的本地自由聊天部分应停用或改为固定话术。</p>
+    </details>
+    <details>
+      <summary>世界观简介：README 与项目圣经 <span class="badge b-conflict">需改写</span></summary>
+      <p><code>README.md</code> 与《项目圣经》中的"来自往昔不同国家与文明的幸存者被困在同一堵墙内……他们的经历和选择推动主线剧情"与新立意冲突，需整体重写为嵌套叙事简介。README 中"完整教程及移动端操作仍待后续接入"一句，因开局改为无教程需相应删除。项目待办 HTML 也需按约定同步本次变更与更新日期。</p>
+    </details>
+    <details>
+      <summary>玩具素材：各国文物 → 日常玩具 <span class="badge b-open">需制作</span></summary>
+      <p>原文物素材的去留待定；新玩具需按《统一画风指南》制作为像素素材并归档，命名沿用"实物_功能_时间_草稿/定稿"。玩具数量、清单与出现顺序尚未定义。</p>
+    </details>
+    <details>
+      <summary>外层框架 UI：医院仪器风 + 隐藏式叙事 <span class="badge b-open">需设计</span></summary>
+      <p>外框采用医院白色调仪器框 + 按钮类设备控件，涉及 <code>main.tscn</code> 与 HUD 结构。父亲与日记为隐藏式内容，不直接呈现；前期靠探索发现，一定时间未发现则日记自动划出并归位（第 17 条保底）。待定：具体藏匿位置、时间阈值、划出/归位动画、日记入口形态，以及与内层画面的遮挡关系。</p>
+    </details>
+    <details>
+      <summary>崩落规则豁免 <span class="badge b-conflict">需改代码</span></summary>
+      <p>现有规则："地块耐久归零时连同建筑、作物移除""失去与核心四向连通的主岛地块同时消失""野岛被撞断只保留最大连通块"。玩具必须显式豁免，否则会随地块一起被清掉，违背"自行转移"的确认设定。</p>
+    </details>
+    <details>
+      <summary>解密内容定义 <span class="badge b-open">需定义</span></summary>
+      <p>"玩具可以用来解密"目前只有方向，没有内容：解什么密、提示词如何与日记对应、解开后给予什么反馈（叙事碎片 / 新玩具 / 结局前置），都需要定稿。</p>
+    </details>
+    <details>
+      <summary>结局视觉呈现 <span class="badge b-ok">已明确</span></summary>
+      <p>撞穿围墙后：墙外物质涌入、世界背景不断变换、虚拟光影进入 CG；父亲笔记由暗淡变有色彩；仪器框被涂鸦成好看的颜色。视觉方向已定，尚待实现的是具体美术资源（墙外物质、虚拟光影、涂鸦动画）与制作规范，按《统一画风指南》与《复杂 UI 动画指南》执行。</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>待决定清单</h2>
+    <div class="q"><strong>Q1 · 玩具转移到哪里？</strong><br>选项：自动收进核心室收藏 / 转移到主岛另一处空地 / 转移到最近的安全地块 / 回到"待出现"队列择时重现。</div>
+    <div class="q"><strong>Q2 · 玩具清单与数量？</strong><br>建议从孩子真实常玩的玩具里选一批（如积木、小汽车、布偶、泡泡棒……），定个数与依次出现的顺序。</div>
+    <div class="q"><strong>Q3 · 解密的具体玩法形态？<span class="badge b-ok">已定方向</span></strong><br>已明确"解密 = 推进日记、推进父子故事"（第 16 条），不再是单纯叙事碎片或收藏成就。待细化的只是解密的操作形态：是"按提示词找对应玩具并摆放"，还是"解读玩具组合的含义"，还是"玩具与日记线索的配对"。方向已定，形态待设计。</div>
+    <div class="q"><strong>Q4 · 围墙撞穿的判定？</strong><br>沿用现有"整座家园越过外沿"的穿墙条件，还是为结局单独设一个更明确的触发点？</div>
+    <div class="q"><strong>Q5 · 父亲与日记的发现机制 <span class="badge b-ok">方向已定</span></strong><br>已定：前期靠玩家自己发现（隐藏式，不主动递到手上）；若到一定时间仍未发现，日记会自己划出来让玩家发现并归位（第 17 条保底）。待细化的是：藏在哪个控件/读数背后、"一定时间"具体是多久（建议与游戏内天数或首次撞墙挂钩）、划出与归位的动画形态。</div>
+    <div class="q"><strong>Q6 · 原各国文物素材如何处理？</strong><br>改为玩具重绘、保留作未启用素材、还是删除？</div>
+    <div class="q"><strong>Q7 · 录音带与录音机的内容与出现方式？</strong><br>已定：核心室内过段时间出现玩具互动/损坏，并找到录音带、录音机，录有儿子自己的声音（如喊"爸爸妈妈"）。待细化：录音带的内容清单（几声"爸爸妈妈"、有没有笑声、咿呀声、哭闹声）、藏在哪、录音机是一次性找到还是分次、声音素材的制作与授权。原则：保持儿子声音的"第一手、不解读"质感。</div>
+  </section>
+
+  <section>
+    <h2>范围声明与入口</h2>
+    <div class="note">本文件是设计基线，记录已确认的故事线与已拍板决策；其中标注"建议稿""待定""待决定"的内容尚未生效。按《项目圣经》，提案保留其状态，代码与设计不一致时分别说明"当前实际怎样"与"作者要求怎样"。实施任何变更需另行确认，并按约定同步更新《项目待办》。</div>
+    <p style="margin-top:12px">
+      <a href="../项目圣经.md">项目圣经</a> ·
+      <a href="../../AGENTS.md">项目约定</a> ·
+      <a href="../../README.md">游戏简介</a> ·
+      <a href="风车帽爷爷到访剧本.md">爷爷到访剧本</a> ·
+      <a href="爷爷闲聊故事表.html">爷爷闲聊故事表</a> ·
+      <a href="../项目待办.html">项目待办</a>
+    </p>
+  </section>
+
+  <footer>空中旅人 · 嵌套叙事故事线设计 · 2026-12-12</footer>
+</main>
+</body>
+</html>
