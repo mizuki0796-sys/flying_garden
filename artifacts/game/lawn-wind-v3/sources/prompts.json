@@ -1,0 +1,17 @@
+{
+  "common": "Use the screenshot just as the palette/pixel craft reference for this new transparent game foliage sprite. Draw ONE sparse small hand-pixeled spray for a top-down 2D farm game, viewed from slightly above, 4–7 leaves or stems rising vertically from a single shared narrow root at bottom center; every gap between stems must be truly transparent. Asymmetric and naturally unkempt, not fanned symmetrically. Keep a generous transparent margin around all sides. Mature blades elongated, not a bush: height-to-width of tuft about 1.3. Pure crunchy mosaic of tiny pixel sprite originally drawn on 22×25 logical pixel grid and integer nearest upscaled to fill canvas. Hard edged rectilinear clusters, no black line or perimeter. Deep grass green #368a40 recesses, same original turf green #6bbd3b at blade bases, mid-green leaf, a few warm yellow-green light-catching facets #b4df53 from upper left. Flat colors only. No soil, grass mound, shadow, ground plane, rectangular base, backdrop, stone, label, outline or container, no standing detached icon shadow. This is one ingredient to be densely scattered and bent at its root by an animation.",
+  "variants": [
+    [
+      "01",
+      "Long wind-grass: 4 slender sword-shaped ribbons, long and springy, blade tips form gentle bends, intermediate width, lively unequal heights, blades stretch up and slightly right."
+    ],
+    [
+      "02",
+      "Crossing wild grass: five loose, rather broad flat pointed leaves of very unequal lengths, one branching to left and two crossing each other diagonally towards right. Upright center, two lower bent side shoots. Sparse roots."
+    ],
+    [
+      "03",
+      "Foxtail meadow: 3 narrow sword blades and two taller skinny stalks, THREE-YELLOWGREEN-PIXEL-wide fat asymmetric bottlebrush seed heads at the tips strongly legible at tiny resolution. One stem nods left, other right. Keep characteristic head silhouette; emphatic green-on-green seeds, not gold wheat."
+    ]
+  ]
+}

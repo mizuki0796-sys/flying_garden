@@ -1,0 +1,26 @@
+{
+  "checks": 5,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "scenarios": [
+    {
+      "enemies": 9,
+      "frame_p50_ms": 13.454,
+      "frame_p95_ms": 17.551,
+      "frames": 240,
+      "friendly_slots": 16,
+      "simulation_p95_ms": 0.281,
+      "tiles": 100
+    },
+    {
+      "enemies": 25,
+      "frame_p50_ms": 15.343,
+      "frame_p95_ms": 19.683,
+      "frames": 240,
+      "friendly_slots": 16,
+      "simulation_p95_ms": 0.411,
+      "tiles": 300
+    }
+  ]
+}

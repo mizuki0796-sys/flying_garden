@@ -1,0 +1,83 @@
+{
+  "reference": "asset-library/01_islands_sky/flying_garden_tile_style_reference/floating_grass_tile_pixel_master_v1.png",
+  "ground": "game/assets/pixel_v2/terrain/grass_tile_concept_v1.png",
+  "provider": "内置 ImageGen，透明 PNG",
+  "shared_prompt": "Generate a standalone transparent pixel-art game sprite design strip for Flying Garden. Use the reference tile ONLY as the pixel-art language and color reference. Draw only vegetation overlays on real transparency. WIDE LANDSCAPE format, ONE horizontal row of exactly THREE distinctly separated versions of the SAME plant patch in chronological order: LEFT just harvested tiny green stubs, MIDDLE half-grown, RIGHT harvest-ready mature. Centers at 1/6, 1/2 and 5/6 canvas width, aligned to same ground baseline, same pixel scale throughout, ample transparent gutter between sprites. Show an orthographic near top-down game camera. Deliberate large square pixel clusters like a 32x24 logical pixel sprite enlarged with nearest neighbor. Simple handmade mosaic pixel art. Three green values: deep emerald shadows, grassy mid-green, yellow-lime upper-left planes. Clear silhouette at game scale. No text, no animal, no soil, no stones, no tile block, no frame, no UI, no scenery, no black outlines, no glow, no antialiasing.",
+  "stages": [
+    "采后",
+    "生长中",
+    "可采集"
+  ],
+  "variants": [
+    {
+      "id": "01",
+      "name": "门前短绒",
+      "growth": "紧贴地面的圆钝短叶，三小撮疏密不一；成熟时变宽，最高仍低于门槛。",
+      "intent": "核心室门前用横向铺展提示可采集，给出入的机器人留出清楚的轮廓。",
+      "prompt": "Very low rounded blunt grass nubs expanding into a broken horizontal velvet strip, sparse small tufts with distinct open gaps."
+    },
+    {
+      "id": "02",
+      "name": "迎风梳草",
+      "growth": "窄叶都朝右倾，幼时两三根，成熟后形成有长短错落的斜梳形。",
+      "intent": "用叶片偏向表现浮岛的风，在静止画面里也能看出迎风边。",
+      "prompt": "Strongly right-leaning blades, a windswept swept-back diagonal comb low along the ground, unequal stepped tips."
+    },
+    {
+      "id": "03",
+      "name": "匍匐三叶",
+      "growth": "一股短匍匐茎贴地分叉，末端依次长出三瓣圆叶。",
+      "intent": "用扩大的覆盖面表达生长，适合相邻草地连成片。",
+      "prompt": "Creeping clover runners with distinct round three-lobed shamrock clusters. Flat irregular forked trail viewed from above, never a bush."
+    },
+    {
+      "id": "04",
+      "name": "月牙草窝",
+      "growth": "弯弧两端先冒芽，成熟草尖包住一小片空心。",
+      "intent": "中央留出的缺口可以藏耳朵，同一处连续点击时有稳定的观察位置。",
+      "prompt": "Crescent horseshoe shaped low grassy nest, visible open gap toward viewer and unmistakable clear hollow at center. Blades only."
+    },
+    {
+      "id": "05",
+      "name": "双簇夹径",
+      "growth": "左右各一簇短草，分别长高，中间始终露出一条窄缝。",
+      "intent": "两团之间的空隙可承接动物穿过的动作，也让成熟草边不糊成一团。",
+      "prompt": "Two clearly separated uneven upstanding grass clumps, shorter left bank and taller right bank, a wide clear passage between them at every stage."
+    },
+    {
+      "id": "06",
+      "name": "低矮白星",
+      "growth": "少量小圆叶先铺开，成熟时出现三四朵米白的小野花。",
+      "intent": "花色给出清晰的成熟提示，适合少量穿插在纯绿草坪之间。",
+      "prompt": "Low miniature daisy lawn with broad green leaves. Only final phase has three or four tiny off-white star-shaped daisy heads with muted ochre centers; grass dominates."
+    },
+    {
+      "id": "07",
+      "name": "扇叶车前草",
+      "growth": "阔叶从同一根部放射，老叶伏地，新叶竖起。",
+      "intent": "用叶形和株幅区别于尖叶草，单独一格也能看清三个阶段。",
+      "prompt": "Broad blunt ribbed plantain leaves in a flat five-leaf asymmetrical radial rosette, blunt oval paddles with single pixel rib; not pointed agave."
+    },
+    {
+      "id": "08",
+      "name": "狗尾细穗",
+      "growth": "幼叶窄而低，抽出细茎，成熟后稀疏的短穗轻轻下垂。",
+      "intent": "用高于叶面的穗头提示成熟；采用青绿色疏穗，避开成排金色水稻的轮廓。",
+      "prompt": "Sparse foxtail meadow grass, only three short soft pale-green bottlebrush seed heads nodding on thin bent stems in mature phase. No golden wheat."
+    },
+    {
+      "id": "09",
+      "name": "岛缘草帘",
+      "growth": "草叶沿一道边横长，成熟时几束短叶越过根部向下搭。",
+      "intent": "适合朝向玩家的岛缘，让悬崖上沿有长势变化，同时露出原有岩土。",
+      "prompt": "A single-sided horizontal fringe of green sedge with short blades cascading downward toward camera; comb-like hanging tips and horizontal crown. No cliff, no dirt."
+    },
+    {
+      "id": "10",
+      "name": "错落草甸",
+      "growth": "三团草呈不规则三角分布，高低各异，成熟时仅在局部相接。",
+      "intent": "大面积闲地可用这种疏密组合跨格铺开，给偶尔晃动的一簇留出辨识度。",
+      "prompt": "Three separated islands of rough meadow grass in a loose triangular footprint, short front-left, medium back-left, larger right, irregular gaps, only a few tips meeting at maturity."
+    }
+  ]
+}

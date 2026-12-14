@@ -1,0 +1,109 @@
+{
+  "kind": "sprite-gen-slice-sheet",
+  "version": 1,
+  "sheet": "09.png",
+  "grid": [
+    3,
+    1
+  ],
+  "canvas": {
+    "w": 80,
+    "h": 64
+  },
+  "baseline_y": 58.0,
+  "target_height": 18.0,
+  "scale": "sheet",
+  "fit": "contain",
+  "factor": 0.09326424870466321,
+  "factor_from": {
+    "rule": "target_height",
+    "cell": "ripe"
+  },
+  "alpha_cleanup": "alpha-cleanup.json",
+  "cells": [
+    {
+      "name": "cut",
+      "file": "cut.png",
+      "factor": 0.09326424870466321,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 596,
+          "h": 80
+        },
+        "canvas": {
+          "w": 56,
+          "h": 7
+        }
+      },
+      "box": {
+        "x": 12,
+        "y": 51,
+        "w": 56,
+        "h": 7
+      },
+      "anchor": [
+        40.0,
+        58.0
+      ],
+      "clipped_px": 0,
+      "parts": 1
+    },
+    {
+      "name": "growing",
+      "file": "growing.png",
+      "factor": 0.09326424870466321,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 597,
+          "h": 143
+        },
+        "canvas": {
+          "w": 56,
+          "h": 13
+        }
+      },
+      "box": {
+        "x": 12,
+        "y": 45,
+        "w": 56,
+        "h": 13
+      },
+      "anchor": [
+        40.0,
+        58.0
+      ],
+      "clipped_px": 0,
+      "parts": 1
+    },
+    {
+      "name": "ripe",
+      "file": "ripe.png",
+      "factor": 0.09326424870466321,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 607,
+          "h": 193
+        },
+        "canvas": {
+          "w": 57,
+          "h": 18
+        }
+      },
+      "box": {
+        "x": 12,
+        "y": 40,
+        "w": 57,
+        "h": 18
+      },
+      "anchor": [
+        40.594,
+        58.0
+      ],
+      "clipped_px": 0,
+      "parts": 2
+    }
+  ]
+}

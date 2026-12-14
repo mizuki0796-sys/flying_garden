@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>草地风动 · 飞行花园</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      --ink: #24392b;
+      --line: #bfc9b8;
+      margin: 0;
+      background: #f5f3e9;
+      color: var(--ink);
+      font: 16px/1.6 "Microsoft YaHei", system-ui, sans-serif;
+    }
+    main { max-width: 1120px; margin: auto; padding: clamp(20px, 4vw, 48px) }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: .03em }
+    p { margin: .25em 0 1.4em; color: #4d5f4e }
+    nav { display: flex; flex-wrap: wrap; gap: .5em; margin-bottom: 14px }
+    nav a {
+      padding: .42em 1.02em; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 5px; background: #fffdf6; text-decoration: none;
+    }
+    nav a[aria-current="true"] { color: #fffdf3; background: #324e38; border-color: #324e38 }
+    a:focus-visible, button:focus-visible { outline: 3px solid #966400; outline-offset: 3px }
+    .stage {
+      display: grid; place-items: center; padding: 12px; background: #e0e6d7;
+      border: 1px solid var(--line); border-radius: 5px;
+    }
+    .stage a { display: flex; justify-content: center; width: 100% }
+    img { display: block; width: min(100%, 660px); height: auto; object-fit: contain; image-rendering: pixelated }
+    .controls { display: flex; align-items: center; gap: 18px; margin-top: .7em; flex-wrap: wrap }
+    .controls a, button {
+      color: #34553d; font: inherit; text-decoration: underline; text-underline-offset: .18em;
+    }
+    button { padding: 0; background: none; border: 0; cursor: pointer }
+    @media (min-width: 700px) { img { max-height: 62vh } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>草地风动</h1>
+    <p>先看阵风吹过成熟草地。采集后，四格草皮从短茬逐渐长密，再迎来一阵风。</p>
+    <nav aria-label="选择草地方案">
+      <a href="01.gif" aria-current="true">长风草坡</a>
+      <a href="02.gif">交错野草</a>
+      <a href="03.gif">乱穗草甸</a>
+    </nav>
+    <div class="stage">
+      <a id="large" href="01.gif" title="查看原始动图">
+        <img id="preview" src="01.gif" alt="长风草坡的阵风与生长动画">
+      </a>
+    </div>
+    <div class="controls">
+      <button type="button" id="replay" hidden>从头播放</button>
+      <a id="original" href="01.gif">查看原始动图</a>
+    </div>
+  </main>
+  <script>
+    const choices = [...document.querySelectorAll('nav a')];
+    const preview = document.getElementById('preview');
+    const replay = document.getElementById('replay');
+    const original = document.getElementById('original');
+    const large = document.getElementById('large');
+    function show(choice) {
+      const file = choice.getAttribute('href');
+      for (const item of choices) {
+        if (item === choice) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      }
+      preview.alt = choice.textContent + '的阵风与生长动画';
+      preview.src = file + '?play=' + Date.now();
+      original.href = large.href = file;
+    }
+    for (const item of choices) {
+      item.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(item);
+      });
+    }
+    replay.hidden = false;
+    replay.addEventListener('click', () => show(document.querySelector('nav [aria-current]')));
+  </script>
+</body>
+</html>

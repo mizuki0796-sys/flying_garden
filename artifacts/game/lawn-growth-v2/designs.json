@@ -1,0 +1,65 @@
+{
+  "prompt": "EDIT the attached shipped game grass ground surface into a mature overgrown version in its exact established visual language. Deliver ONE full-bleed seamless-looking orthographic near-top-down TERRAIN TEXTURE swatch (landscape 5:4), containing ONLY living grass lawn across the entire canvas. It represents a continuous 2 by 2 region (160 by 128 logical pixels), with no visible grid or tile boundaries. Turn original stepped green ground marks into roots and leaf clusters. Dense, sprawling, disorderly, layers of vegetation sprouting THROUGH the same turf. Ground base green and leaf root green are the SAME #6bbd3b; grass shadow matches source irregular dark leaf marks ~#31813c. Tiny accents match existing warm lime. Three main values, low contrast at roots, hard chunky square pixel clusters, every blade staircase-edged in broad 2-4 logical pixel steps; coarse deliberate mosaic drawing, not fine anime grass or smooth painting. Clear change in mass at game zoom. Left-top light, no detached object outline, no dark rim around a patch, no radial vignette or shadow underneath, no isolated centered sprite, no neat tufts at even spacing. Unbounded grass pattern continues to every edge. No swatches, labels, stones, flowerpots, animals, soil, water, border, UI, cliff or island silhouette. Subject: ",
+  "variants": [
+    [
+      "01",
+      "漫过门槛的软草",
+      "矮草由左侧漫开，中部留出踩薄的地带。",
+      "Broad tide of low soft bent grass emerging from left, interrupted by an irregular worn open area off center. Short broad leaf strokes tightly overlapping, kneaded surface of velvet rather than spikes."
+    ],
+    [
+      "02",
+      "顺风倒伏",
+      "宽窄不同的草浪向右压倒，成熟时能从几格外看出风向。",
+      "Windswept grassland. Two long loose diagonal currents of long blades lying flat towards the upper right with ragged counter-currents and intermittent rough upright tips."
+    ],
+    [
+      "03",
+      "野三叶侵地",
+      "匍匐枝向四边钻，圆叶在枝条交汇处越长越密。",
+      "A wild mat of creeping three-lobed clover stolons. Overlapping small rounded clover leaf plates on crooked branching networks crawling off the edges. Irregular density; occasional visible stems over short grass."
+    ],
+    [
+      "04",
+      "藏兔的乱草窝",
+      "浓草向一处浅凹倒伏，参差的前缘可以遮住探出的兔耳。",
+      "Tangled broad grass lies in several directions around a small off-center flattened hollow. A wild hare's day-bed in tall field grass. Hidden in foliage, broken tuft fronts, absolutely no circular wreath, literal nest, eggs or animal."
+    ],
+    [
+      "05",
+      "兽径两岸",
+      "一条忽宽忽窄的浅草缝斜穿密草，两侧草叶不对称地探进来。",
+      "Narrow winding animal track of shorter green turf meanders diagonally through dense untamed blades. Uneven banks fray and overlap the track. It is not a dirt road. Trace it through the whole meadow."
+    ],
+    [
+      "06",
+      "浅花混生",
+      "细小浅花只在一片草梢上聚开，远看仍先读到草甸。",
+      "Mixed wild grass and tiny pale cream-green meadow blossoms, mature scattered pinhead blossoms concentrated in two irregular areas. Flowers embedded in shaggy grass, 96 percent greens, never individual daisies with big petals."
+    ],
+    [
+      "07",
+      "阔叶争光",
+      "大小不一的宽叶互相盖住，短草从空隙中穿出。",
+      "Wild broadleaf plantain colony: overlapping asymmetric paddle-like leaves, mixed size rosettes partly obscuring each other, interstitial thin grass. Some leaves cropped by canvas edges. No specimen plant centered."
+    ],
+    [
+      "08",
+      "青穗乱生",
+      "高低错落的青穗偏向不同方向，从密叶中探出。",
+      "Entangled foxtail grass, thick blade layer with scattered green short curved club-shaped seedheads on bending stems, unequal heights and directions, green on green, field not a crop."
+    ],
+    [
+      "09",
+      "沿崖披草",
+      "密草顺地势向画面下方披落，草帘有长有短。",
+      "Cascading wild meadow on a slope towards the bottom of the frame. Overlapping blades trail down in ragged fingers, sharper foreshortened tips above; grass-only texture covering the entire surface, no cliff illustration."
+    ],
+    [
+      "10",
+      "荒芜后的小草甸",
+      "尖叶、伏草和短草交错成大小不同的草团，适合几格连成一片。",
+      "An untended mosaic of tall narrow shoots, tangled mid-length flat blades and patches of low bright turf. Asymmetric interlocking regions at several scales flow across the boundaries, a lush unkempt meadow with a few open windows of short turf."
+    ]
+  ]
+}
