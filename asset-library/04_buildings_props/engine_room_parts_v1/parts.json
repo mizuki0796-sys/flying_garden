@@ -1,0 +1,59 @@
+[
+  {
+    "file": "engine_room_body_v1.png",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visible_bounds": [
+      295,
+      126,
+      1202,
+      938
+    ],
+    "transparent_pixels": 957237
+  },
+  {
+    "file": "engine_room_chimney_v1.png",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visible_bounds": [
+      880,
+      76,
+      1108,
+      868
+    ],
+    "transparent_pixels": 1472294
+  },
+  {
+    "file": "engine_room_flywheel_v1.png",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visible_bounds": [
+      813,
+      421,
+      1223,
+      877
+    ],
+    "transparent_pixels": 1434662
+  }
+]
