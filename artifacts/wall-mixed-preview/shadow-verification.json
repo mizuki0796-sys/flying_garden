@@ -1,0 +1,17 @@
+{
+	"changed_pixels": 52416,
+	"changes_outside_removed_cells": 0,
+	"contact_width_cells": 1.0,
+	"darkens_toward_wall": true,
+	"game_integrated": false,
+	"outer_edge_opacity": 0.24,
+	"outer_soft_width_cells": 0.45,
+	"removed_cells": 64,
+	"shadow_width": 15,
+	"transition": "defined_edge_smooth_interior_contact_shadow",
+	"under_wall_shade": 0.23,
+	"underlay_radii": [
+		9985,
+		10015
+	]
+}

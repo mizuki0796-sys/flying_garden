@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Headless: GPU seam checks skipped; use a rendering display to run them.
+ERROR: Approved source PNG must stay byte-for-byte unchanged: terrain/rock_tile_concept_v1.png
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/terrain_visual_test.gd:83)
+TERRAIN VISUAL TEST: 1 failures

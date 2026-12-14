@@ -1,0 +1,103 @@
+{
+  "innerRadius": 10000,
+  "outerRadius": 10015,
+  "order": [
+    4,
+    1,
+    2,
+    5,
+    3
+  ],
+  "hpBaseline": "初级普通地块的单块血量",
+  "sources": [
+    [
+      "wall_04_log_concept_v1.png",
+      [
+        140,
+        120,
+        1120,
+        785
+      ]
+    ],
+    [
+      "wall_rubble_concept_v1.png",
+      [
+        150,
+        125,
+        1100,
+        805
+      ]
+    ],
+    [
+      "wall_concrete_concept_v1.png",
+      [
+        185,
+        175,
+        1030,
+        745
+      ]
+    ],
+    [
+      "wall_05_reinforced_concrete_concept_v1.png",
+      [
+        178,
+        132,
+        1048,
+        755
+      ]
+    ],
+    [
+      "wall_alloy_concept_v1.png",
+      [
+        98,
+        102,
+        1204,
+        820
+      ]
+    ]
+  ],
+  "checks": {
+    "counts": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "widths": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "hp": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "edges": [
+      0,
+      5,
+      9,
+      12,
+      14,
+      15
+    ],
+    "center": -1,
+    "inside": -1,
+    "outer": -1,
+    "boundaries": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "symmetry": true,
+    "diameter": 20030
+  },
+  "errors": []
+}

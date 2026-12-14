@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>厚墙突破 · 玩法整理</title>
+<style>
+:root{color-scheme:light;--ink:#263c36;--muted:#62736b;--line:#d9ded4;--paper:#fffef9;--green:#235e49}
+*{box-sizing:border-box}body{margin:0;background:#efeee6;color:var(--ink);font:16px/1.75 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1180px;margin:40px auto;padding:44px;background:var(--paper);border:1px solid var(--line);border-radius:16px}header{border-bottom:2px solid var(--green);padding-bottom:25px}.eyebrow{color:var(--green);font-size:13px;letter-spacing:2px}h1{font-size:36px;line-height:1.3;margin:12px 0}h2{font-size:22px;margin:38px 0 12px}p{margin:10px 0}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:19px;max-width:850px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.tag{display:inline-block;padding:2px 9px;border-radius:5px;white-space:nowrap;font-size:13px;background:#e6eee6;color:#28523e}.suggest{background:#f5ead6;color:#76501c}.pending{background:#e9edf3;color:#405871}.excluded{background:#eee7e4;color:#75554c}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;min-width:720px;text-align:left}caption{text-align:left;padding:12px 16px;font-weight:bold;background:#f5f4ec}th,td{padding:13px 16px;vertical-align:top;border-bottom:1px solid var(--line)}thead{background:#e8eee6}th{font-weight:600}tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f8f8f2}td:first-child{width:15%;font-weight:600}td:last-child{min-width:100px}a{color:var(--green)}.flow{padding:20px 24px;background:#e8eee6;border-left:4px solid var(--green);font-weight:600}.quote{padding:16px 22px;background:#f6efdf;border-radius:8px}footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}@media(max-width:760px){main{margin:0;padding:24px 16px;border-radius:0;border:0}h1{font-size:28px}}@media print{body{background:white;font-size:11px}main{max-width:none;margin:0;padding:0;border:0}h1{font-size:25px}h2{font-size:17px;margin-top:22px}table{min-width:0;font-size:11px}th,td{padding:7px 9px}.wrap{overflow:visible}tr{break-inside:avoid}h2{break-after:avoid}a{color:inherit;text-decoration:none}}
+.editor-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;background:#fffef9;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #263c3610}.editor-bar button,select[data-status-editor]{font:inherit;border:1px solid #9bad9f;border-radius:6px;padding:7px 12px;background:white;color:var(--ink)}.editor-bar button{cursor:pointer}.editor-bar button:first-child{background:var(--green);color:white}.editor-bar p{margin:0;font-size:14px;color:var(--muted)}button:focus-visible,select:focus-visible{outline:3px solid #b77924;outline-offset:2px}[contenteditable="plaintext-only"]{outline:1px dashed #8fa791;outline-offset:-2px;cursor:text;white-space:pre-wrap}[contenteditable="plaintext-only"]:focus{outline:2px solid var(--green);background:#fff9e8}select[data-status-editor]{max-width:100%;min-width:115px}body[data-editing] td:has(> .tag)> .tag{display:none}body:not([data-editing]) [data-status-editor]{display:none}@media print{.editor-bar,[data-status-editor]{display:none!important}body[data-editing] td:has(> .tag)> .tag{display:inline-block}[contenteditable]{outline:none!important}}
+[data-editable]{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<nav class="editor-bar" aria-label="文档编辑工具">
+<button type="button" id="toggleEdit" aria-pressed="false">进入修改模式</button>
+<button type="button" id="saveHtml">保存修改后的 HTML</button>
+<p id="editStatus" role="status" aria-live="polite">阅读模式 · 点击“进入修改模式”编辑，完成后请保存 HTML。</p>
+</nav>
+<noscript><p>请启用浏览器 JavaScript 后使用修改与保存功能。</p></noscript>
+<main>
+<header>
+<div class="eyebrow">FLYING GARDEN / 设计讨论整理</div>
+<h1>一座家园，一道厚墙</h1>
+<p class="lead">玩家出生在巨墙旁，在墙内探索和经营岛屿，逐渐找到墙的传说与墙外的故事，最终自己决定以岛屿的损耗，一点一点撞出通往墙外的路。</p>
+<p class="meta">2026-11-06 · 以本次对话最新要求为准 · 需求状态不代表实现状态</p>
+<div class="legend"><span class="tag">已明确：用户提出</span><span class="tag suggest">建议：尚未确认</span><span class="tag pending">待定：未作决定</span><span class="tag excluded">不采用：已被替代或排除</span></div>
+</header>
+
+<section><h2>01 / 核心设定</h2><div class="wrap"><table>
+<thead><tr><th scope="col">项目</th><th scope="col">当前内容</th><th scope="col">状态</th></tr></thead><tbody>
+<tr><td>世界结构</td><td>当下只设置一道极其厚的墙。早先“一圈一圈、多个环带”的方案不作为当前版本目标；单墙是否完整环绕世界，尚未明确。</td><td><span class="tag">已明确</span></td></tr>
+<tr><td>初始位置</td><td>玩家初始地就在墙旁边，从一开始就能感知这道边界。</td><td><span class="tag">已明确</span></td></tr>
+<tr><td>突破方式</td><td>以自己的岛屿反复撞击墙体，通过自我损耗逐步撞开厚墙，最终出去。</td><td><span class="tag">已明确</span></td></tr>
+<tr><td>行动动机</td><td>探索期间不断找到墙的传说与墙外的故事，直到玩家自己决定一点一点把墙撞开。</td><td><span class="tag">已明确</span></td></tr>
+<tr><td>阶段发现</td><td>每次撞击累计到一定程度，获得墙体内的线索，或者属于墙另一侧的奖励；不等于每撞一次必定掉落。</td><td><span class="tag">已明确</span></td></tr>
+<tr><td>墙外生命</td><td>墙的另一侧不设置另一个人或其他活物；不设计对面回应、共同凿墙、相遇或救援。</td><td><span class="tag">已明确</span></td></tr>
+<tr><td>主题感受</td><td>保留“围城”式的向往、未知与矛盾，以及付出代价后获得新生的主题。“外面的人想进来”仅是早期情绪比喻，不落实为墙外角色。</td><td><span class="tag">已明确</span></td></tr>
+<tr><td>与旧战斗关系</td><td>设计重心转向岛屿撞墙。用户已要求移除旧登岛战斗系统，代码与 F8 入口已清除。</td><td><span class="tag">已明确</span></td></tr>
+</tbody></table></div></section>
+
+<section><h2>02 / 核心玩法循环</h2>
+<p class="flow">墙内探索与经营 → 收集故事和资源 → 自主决定撞墙 → 承受损耗、推进突破 → 获得阶段线索或奖励 → 再次准备与深入 → 最终穿墙</p>
+<div class="wrap"><table><thead><tr><th scope="col">环节</th><th scope="col">玩家在做什么</th><th scope="col">需要成立的体验 / 规则</th><th scope="col">状态</th></tr></thead><tbody>
+<tr><td>探索与生活</td><td>经营岛屿，在墙内探索，寻找墙及墙外的资料。</td><td>日常生活本身值得投入；线索逐渐产生出墙的欲望。</td><td><span class="tag">方向已明确</span></td></tr>
+<tr><td>撞击准备</td><td>积累能源和材料，安排迎撞方向，保护珍爱的部分。</td><td>具体准备项目、搬迁规则与布局作用待验证。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>反复撞击</td><td>以岛屿撞墙，付出损耗，累计突破进度。</td><td>每次撞击的速度、质量、伤害与损失算法尚未确定。</td><td><span class="tag">方向已明确</span></td></tr>
+<tr><td>阶段发现</td><td>推进到一定程度，取出线索或墙外奖励。</td><td>让玩家获得关于未知的回答，或实际有用的收获。</td><td><span class="tag">已明确</span></td></tr>
+<tr><td>恢复与利用</td><td>修补家园，研究发现，把部分奖励用于经营。</td><td>新收获改变后续生活或准备方式，避免仅重复补回原样。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>最终穿墙</td><td>带着残存家园抵达墙外。</td><td>墙外环境、可做的事情、“新生”的具体兑现与是否结束游戏尚待设计；不引入活物。</td><td><span class="tag pending">待定</span></td></tr>
+</tbody></table></div></section>
+
+<section><h2>03 / 墙内发现与奖励</h2>
+<p class="note">“阶段性获得线索或墙外奖励”已明确；下列物件及用途都是候选示例，不是已确定内容，也不代表固定出现顺序。</p>
+<div class="wrap"><table><thead><tr><th scope="col">类型</th><th scope="col">候选内容</th><th scope="col">作用</th><th scope="col">状态</th></tr></thead><tbody>
+<tr><td>墙的线索</td><td>旧墙面、不同材料的夹层、残缺建造记录、历史撞击痕迹。</td><td>逐渐理解墙的厚度、结构与历史，形成下一步探索问题。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>墙外的证据</td><td>墙内未见的矿石、陌生晶体、来历不明的非生命制品。</td><td>使墙外故事有实物依据，证明墙外可能与现有环境不同。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>实用奖励</td><td>可强化设施的材料、可用于能源系统的特殊部件。</td><td>在真正出去前就改善家园，使撞墙的代价得到部分回报。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>复合发现</td><td>例如一块持续发光的材料，可以用于岛上照明，同时引出关于其来源的问题。</td><td>同一件发现兼顾实用价值与继续探索的好奇心。</td><td><span class="tag suggest">建议</span></td></tr>
+</tbody></table></div></section>
+
+<section><h2>04 / 怎样让反复撞击值得</h2><div class="wrap"><table><thead><tr><th scope="col">设计问题</th><th scope="col">建议规则</th><th scope="col">要避免的体验</th><th scope="col">状态</th></tr></thead><tbody>
+<tr><td>努力是否白费</td><td>已撞开的深度、阶段发现和突破痕迹永久保留。</td><td>反复修补，却感觉每次都重新开始。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>下一步为何继续</td><td>阶段奖励前可先露出颜色不同的碎屑、材质或物件一角。</td><td>对着没有变化的墙盲目消耗。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>厚度如何感知</td><td>考虑让缺口逐渐形成能进入的通道，用空间与夹层体现深入。</td><td>厚墙只有一条极长的血条。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>损失能否接受</td><td>提供迎撞位置、保护重点与恢复方式，让准备影响损失。</td><td>随机摧毁心爱建筑，或损失后无法继续航行与恢复。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>奖励是否有分量</td><td>线索更新理解；实用奖励改变经营或下一次准备。</td><td>只有资源数量上涨，墙成为定时掉宝的矿点。</td><td><span class="tag suggest">建议</span></td></tr>
+<tr><td>围城意味如何保留</td><td>通过历史材料与相互矛盾的传说表达，玩家自行判断。</td><td>加入墙外角色回应，或简单用“外面更坏”否定此前努力。</td><td><span class="tag suggest">建议</span></td></tr>
+</tbody></table></div></section>
+
+<section><h2>05 / 尚待决定</h2><div class="wrap"><table><thead><tr><th scope="col">项目</th><th scope="col">需要决定的内容</th></tr></thead><tbody>
+<tr><td>墙的空间形态</td><td>单墙是否环绕世界；可选择多少突破点；是否允许多个缺口；缺口能否驶入。</td></tr>
+<tr><td>撞击与损耗</td><td>质量、速度、角度如何影响墙体与岛屿；损失哪些地块或设施；保底恢复方式。</td></tr>
+<tr><td>阶段触发</td><td>按深度、累计破坏量还是夹层触发；发现数量、间隔与是否固定配置。</td></tr>
+<tr><td>发现的来源</td><td>墙外物品为何嵌在墙内；记录、制品属于哪个年代；各类故事如何自洽。</td></tr>
+<tr><td>奖励用途</td><td>哪些仅供阅读，哪些能用于经营或突破；如何避免重复刷取。</td></tr>
+<tr><td>最终兑现</td><td>墙外的非生命环境、玩家穿墙后的玩法、回头的可能性，以及结局形式。</td></tr>
+<tr><td>最小验证范围</td><td>建议先验证一段墙、一次阶段发现和奖励回到经营后的用途；无需先制作整堵墙的全部内容。</td></tr>
+</tbody></table></div></section>
+
+<section><h2>06 / 已排除与参考边界</h2>
+<p class="quote">当前不采用：多重环带逐圈闯关；墙外人物或其他活物；对面撞击回应；双方合作凿墙。此前种子开花等例子不列入当前奖励方案。</p>
+<div class="wrap"><table><thead><tr><th scope="col">参考产品</th><th scope="col">可参考的部分（设计判断）</th><th scope="col">边界</th></tr></thead><tbody>
+<tr><td><a href="https://store.steampowered.com/app/648800/Raft/">Raft</a></td><td>收集、种植、扩建与带着家园探索。</td><td>用于参考日常经营，不证明自损破墙机制成立。</td></tr>
+<tr><td><a href="https://store.steampowered.com/app/1076750/Dream_Engines_Nomad_Cities/">Dream Engines</a></td><td>飞行城市经营、迁徙时的携带与舍弃。</td><td>迁徙压力与主动撞墙的动机不同。</td></tr>
+<tr><td><a href="https://store.steampowered.com/app/1458140/Pacific_Drive/">Pacific Drive</a></td><td>载具准备、受损、维修与持续使用产生的依恋。</td><td>不是岛屿经营或厚墙突破的完整对标。</td></tr>
+</tbody></table></div></section>
+<footer>整理依据：本次设计对话。仅新增设计审阅文档；未实施游戏机制，未确定数值。表中建议不自动视为用户确认。此页可离线阅读和编辑，也可使用浏览器打印功能导出 PDF。修改后请点击“保存修改后的 HTML”，下载的文件包含全部修改并可继续编辑；页面不会自动覆盖原文件。</footer>
+</main>
+<script>
+(() => {
+  const main = document.querySelector('main');
+  const toggle = document.getElementById('toggleEdit');
+  const message = document.getElementById('editStatus');
+  const editable = [...main.querySelectorAll('h1, h2, p:not(.meta), th, td')]
+    .filter(node => !node.querySelector('.tag'));
+  const statuses = ['已明确', '方向已明确', '建议', '待定', '不采用'];
+  editable.forEach(node => { node.dataset.editable = ''; });
+  const classes = {'建议': 'suggest', '待定': 'pending', '不采用': 'excluded'};
+  let editing = false;
+  let dirty = false;
+  function markDirty() {
+    dirty = true;
+    message.textContent = '有未保存修改 · 请保存 HTML 后再关闭页面。';
+  }
+  for (const tag of main.querySelectorAll('td > .tag')) {
+    const select = document.createElement('select');
+    select.dataset.statusEditor = '';
+    select.setAttribute('aria-label', tag.closest('tr').cells[0].textContent + '：状态');
+    for (const status of statuses) select.add(new Option(status, status));
+    select.value = tag.textContent.trim();
+    select.addEventListener('change', () => {
+      tag.textContent = select.value;
+      tag.className = 'tag' + (classes[select.value] ? ' ' + classes[select.value] : '');
+      markDirty();
+    });
+    tag.after(select);
+  }
+  toggle.addEventListener('click', () => {
+    editing = !editing;
+    document.body.toggleAttribute('data-editing', editing);
+    for (const node of editable) {
+      if (editing) node.setAttribute('contenteditable', 'plaintext-only');
+      else node.removeAttribute('contenteditable');
+    }
+    toggle.textContent = editing ? '完成修改 / 阅读预览' : '进入修改模式';
+    toggle.setAttribute('aria-pressed', String(editing));
+    message.textContent = dirty ? '有未保存修改 · 请保存 HTML 后再关闭页面。'
+      : editing ? '可直接修改标题、说明和表格文字；状态使用下拉框。Ctrl+S 保存。'
+      : '阅读模式 · 点击“进入修改模式”编辑，完成后请保存 HTML。';
+  });
+  main.addEventListener('input', event => {
+    if (event.target.isContentEditable) markDirty();
+  });
+  main.addEventListener('click', event => {
+    if (editing && event.target.closest('a')) event.preventDefault();
+  });
+  function makeHtml() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('body').removeAttribute('data-editing');
+    clone.querySelectorAll('[contenteditable]').forEach(node => node.removeAttribute('contenteditable'));
+    clone.querySelectorAll('[data-status-editor]').forEach(node => node.remove());
+    clone.querySelector('#toggleEdit').textContent = '进入修改模式';
+    clone.querySelector('#toggleEdit').setAttribute('aria-pressed', 'false');
+    clone.querySelector('#editStatus').textContent = '已载入保存的内容 · 可继续修改。';
+    return '<!doctype html>\n' + clone.outerHTML;
+  }
+  document.getElementById('saveHtml').addEventListener('click', () => {
+    let url;
+    let link;
+    try {
+      url = URL.createObjectURL(new Blob([makeHtml()], {type: 'text/html;charset=utf-8'}));
+      link = document.createElement('a');
+      link.href = url;
+      link.download = '厚墙突破玩法整理-已修改.html';
+      document.body.append(link);
+      link.click();
+      dirty = false;
+      message.textContent = '已发起下载 · 请确认文件已保存；后续请打开下载的 HTML 继续修改。';
+    } catch (error) {
+      message.textContent = '保存失败，请勿关闭页面：' + error.message;
+    } finally {
+      link?.remove();
+      if (url) setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+      event.preventDefault();
+      document.getElementById('saveHtml').click();
+    }
+  });
+  window.addEventListener('beforeunload', event => {
+    if (dirty) { event.preventDefault(); event.returnValue = ''; }
+  });
+})();
+</script>
+</body></html>

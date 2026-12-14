@@ -1,0 +1,83 @@
+{
+  "status": "candidate_pending_user_approval",
+  "source_sha256": "dab04c44bb8fbc75eee7bbfca2bbc33933a96430bfa20a6b707675aa1dd89176",
+  "files": [
+    {
+      "id": "a1",
+      "sha256": "e0af4d506c89f4d2d38ae90a776d8009df36a7b8fab2985588f7df37dcd364c7"
+    },
+    {
+      "id": "a2",
+      "sha256": "654b10c085fb78293b3510e0a105b86be885fe3bd915056ed385cd7c740849f8"
+    },
+    {
+      "id": "a3",
+      "sha256": "79938117c06d41521c1068f96480a13ac2dda4cd0ffbd709ddb34cea969fd0d0"
+    },
+    {
+      "id": "a4",
+      "sha256": "bf85174d7c62a3d3538e87b56d82b5d8fdd8e488f44356ff84a2789042e28f97"
+    },
+    {
+      "id": "a5",
+      "sha256": "0b93ea0eb60eccce7925d85941d0e47818f484e7066ba5bf527e76b594f9e53a"
+    },
+    {
+      "id": "a6",
+      "sha256": "cd5c35509430ddba07585e76149cc2e4f544afd69367b327b48f5a7c20b8a3fa"
+    }
+  ],
+  "checks": [
+    {
+      "id": "a1",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 472174,
+      "opaque": 1080895,
+      "green_fraction": 0.005141109913543869
+    },
+    {
+      "id": "a2",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 470305,
+      "opaque": 1082975,
+      "green_fraction": 0.0036667513100487083
+    },
+    {
+      "id": "a3",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 440404,
+      "opaque": 1073152,
+      "green_fraction": 0.010115994751908396
+    },
+    {
+      "id": "a4",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 469928,
+      "opaque": 1082931,
+      "green_fraction": 0.06338908019070467
+    },
+    {
+      "id": "a5",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 469710,
+      "opaque": 1083051,
+      "green_fraction": 0.23836365969838907
+    },
+    {
+      "id": "a6",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 466827,
+      "opaque": 1084342,
+      "green_fraction": 0.0544892663015912
+    }
+  ],
+  "green_fraction_note": "Color threshold estimate; not a precise botanical coverage measurement.",
+  "game_integrated": false,
+  "seamless_verified": false
+}

@@ -1,0 +1,161 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "split" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/pixel_terrain.gd:65)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/smoke_test.gd:11)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/island_tiles.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/smoke_test.gd:11)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/main.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/smoke_test.gd:11)
+ERROR: Failed to load script "res://scripts/main.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/smoke_test.gd:11)
+SCRIPT ERROR: Invalid call. Nonexistent function 'load_sources' in base 'GDScript'.
+   at: _load_pixel_v2_assets (res://scripts/main.gd:198)
+   GDScript backtrace (most recent call first):
+       [0] _load_pixel_v2_assets (res://scripts/main.gd:198)
+       [1] _ready (res://scripts/main.gd:173)
+       [2] _run (res://tests/smoke_test.gd:13)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1670)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1672)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1668)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+   at: _draw_steward (res://scripts/main.gd:1698)
+   GDScript backtrace (most recent call first):
+       [0] _draw_steward (res://scripts/main.gd:1698)
+       [1] _draw_island (res://scripts/main.gd:1686)
+       [2] _draw (res://scripts/main.gd:1572)
+PASS: UI icon atlas loads
+PASS: modular floating-island terrain initializes
+PASS: movement tuning resource loads
+PASS: base energy capacity follows movement design
+PASS: 3x3 farm grid is initialized
+PASS: rice and tomato plots alternate
+PASS: hook targets are initialized
+PASS: planting consumes one seed
+PASS: planted crop enters growing state
+PASS: clicking a farm tile keeps its local UI selected
+PASS: farm tile card exposes crop and plot state
+PASS: crop matures through growth update
+PASS: mature crop can be harvested
+PASS: harvest pays the configured coin reward
+PASS: harvest stores a crop that can be converted to energy
+PASS: leaving the seed tool dismisses the pinned farm tile UI
+PASS: hook returns to ready state
+PASS: hooked island adds its resource tiles
+PASS: movement input moves the floating island
+PASS: movement consumes energy
+PASS: idle island does not regenerate energy
+PASS: rice converts to the configured 15 energy
+PASS: mass reduces acceleration according to thrust over mass
+PASS: initial island reaches 80 percent max speed in 7-12 seconds
+PASS: passive braking stops the initial island in 3.5-5.5 seconds
+PASS: movement has no hard world boundary
+PASS: soft-boundary slowdown activates outside 150x150 tiles
+PASS: driving from focus view switches to god view
+PASS: confirmed map destination starts autopilot
+PASS: autopilot moves and consumes energy
+PASS: emergency stop consumes the configured 25 energy
+PASS: emergency stop loses 30 percent crops and disrupts workers
+PASS: hook launch is rejected at zero energy
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1670)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1672)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_plot (res://scripts/main.gd:1728)
+   GDScript backtrace (most recent call first):
+       [0] _draw_plot (res://scripts/main.gd:1728)
+       [1] _draw_island (res://scripts/main.gd:1659)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_plot (res://scripts/main.gd:1728)
+   GDScript backtrace (most recent call first):
+       [0] _draw_plot (res://scripts/main.gd:1728)
+       [1] _draw_island (res://scripts/main.gd:1659)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1668)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+   at: _draw_steward (res://scripts/main.gd:1698)
+   GDScript backtrace (most recent call first):
+       [0] _draw_steward (res://scripts/main.gd:1698)
+       [1] _draw_island (res://scripts/main.gd:1686)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1670)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1672)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_plot (res://scripts/main.gd:1728)
+   GDScript backtrace (most recent call first):
+       [0] _draw_plot (res://scripts/main.gd:1728)
+       [1] _draw_island (res://scripts/main.gd:1659)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_plot (res://scripts/main.gd:1728)
+   GDScript backtrace (most recent call first):
+       [0] _draw_plot (res://scripts/main.gd:1728)
+       [1] _draw_island (res://scripts/main.gd:1659)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+   at: _draw_building (res://scripts/main.gd:1690)
+   GDScript backtrace (most recent call first):
+       [0] _draw_building (res://scripts/main.gd:1690)
+       [1] _draw_island (res://scripts/main.gd:1668)
+       [2] _draw (res://scripts/main.gd:1572)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+   at: _draw_steward (res://scripts/main.gd:1698)
+   GDScript backtrace (most recent call first):
+       [0] _draw_steward (res://scripts/main.gd:1698)
+       [1] _draw_island (res://scripts/main.gd:1686)
+       [2] _draw (res://scripts/main.gd:1572)
+ERROR: FAIL: rice and tomato atlases load
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/smoke_test.gd:170)
+ERROR: FAIL: three reusable hut textures load
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/smoke_test.gd:170)

@@ -1,0 +1,727 @@
+{
+  "version": 1,
+  "date": "2026-11-10",
+  "game_integrated": false,
+  "coordinate_units": "source and preview pixels, not game grid cells",
+  "logical_cell_reference": [
+    80,
+    64
+  ],
+  "inner_diameter_cells": 20000,
+  "radial_boundaries": [
+    10000,
+    10005,
+    10009,
+    10012,
+    10014,
+    10015
+  ],
+  "materials": [
+    {
+      "key": "wood",
+      "world_layer": 1,
+      "asset_id": 4,
+      "thickness_cells": 5,
+      "hp_multiplier": 3,
+      "variants": [
+        {
+          "key": "wood_variants_a/a1",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a1.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "08d66a88187516f20aafab0f95b1fa859da802825a5b7611a3a05a559c20bfcf"
+        },
+        {
+          "key": "wood_variants_a/a2",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a2.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "277b4bc3652bba7fe5002d63fb9cf823dd7a9c4cda5eac2a9ca3c2451e8ec1e8"
+        },
+        {
+          "key": "wood_variants_a/a3",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a3.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "390c391ce591b6e124348cd59b95b4f5d4d75eae9eb0291f085e922fe96b9256"
+        },
+        {
+          "key": "wood_variants_a/a4",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a4.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "d3bcc867d0e5fb0e89ff4b14dd172c550dc1596c36ab2cf74321313e7e666faf"
+        },
+        {
+          "key": "wood_variants_a/a5",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a5.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "2db966ac4dd2b1abbdbe9a0eb3a2eae19574c01277466dd7564b6249c4bbc9aa"
+        },
+        {
+          "key": "wood_variants_a/a6",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_a/a6.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "00b1a413cbfe2339a5bf82763fa8c9c3094da65584b8c520f2bb16260e37f988"
+        },
+        {
+          "key": "wood_variants_aged_v1/a1",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a1.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "862728d26c07411b697c8361fb5660cef168486bb673941c3d3635f37101e3cb"
+        },
+        {
+          "key": "wood_variants_aged_v1/a2",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a2.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "b2beb1ec6aa2ed1381c3a98d4a5f66e26775c7c3faea7ccf20d88ceed5f82178"
+        },
+        {
+          "key": "wood_variants_aged_v1/a3",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a3.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "24af820bb352bf1c6fc68bd51a353db2ca59915aae12deec856cbcaa734494e2"
+        },
+        {
+          "key": "wood_variants_aged_v1/a4",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a4.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "35e2b9633a0872dc06a07cbc7ee06b2b50d2d6d0e2447ad1af83899cb368fe8c"
+        },
+        {
+          "key": "wood_variants_aged_v1/a5",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a5.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "e1cc8ebecc977e9636fceb528e4d12e5cf7e597d91074da3b3337e116dc21771"
+        },
+        {
+          "key": "wood_variants_aged_v1/a6",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/wood_variants_aged_v1/a6.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "d104512c55b1966b6a8d714763d6a8dfe8a79c2ea080fd6350b769b2a41585f9"
+        }
+      ],
+      "source_face": [
+        118,
+        100,
+        1170,
+        812
+      ],
+      "source_bottom": [
+        118,
+        912,
+        1170,
+        178
+      ],
+      "preview_scale": 0.3,
+      "reference_layout": [
+        [
+          [
+            false,
+            3
+          ],
+          [
+            true,
+            1
+          ],
+          [
+            false,
+            5
+          ],
+          [
+            true,
+            4
+          ]
+        ],
+        [
+          [
+            true,
+            6
+          ],
+          [
+            false,
+            2
+          ],
+          [
+            true,
+            3
+          ],
+          [
+            false,
+            1
+          ]
+        ],
+        [
+          [
+            false,
+            6
+          ],
+          [
+            true,
+            5
+          ],
+          [
+            false,
+            4
+          ],
+          [
+            true,
+            2
+          ]
+        ]
+      ],
+      "layout_shape": [
+        4,
+        3
+      ],
+      "preview": "artifacts/wall-world-preview/wood-joined-v2.png",
+      "join_script": "artifacts/wall-world-preview/wood_join_v2.gd",
+      "join_scope": "fixed_preview_layout_only",
+      "general_autotile_ready": false
+    },
+    {
+      "key": "rubble",
+      "world_layer": 2,
+      "asset_id": 1,
+      "thickness_cells": 4,
+      "hp_multiplier": 5,
+      "variants": [
+        {
+          "key": "rubble_variants_aged_v1/a1",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/rubble_variants_aged_v1/a1.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "e0af4d506c89f4d2d38ae90a776d8009df36a7b8fab2985588f7df37dcd364c7"
+        },
+        {
+          "key": "rubble_variants_aged_v1/a2",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/rubble_variants_aged_v1/a2.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "654b10c085fb78293b3510e0a105b86be885fe3bd915056ed385cd7c740849f8"
+        },
+        {
+          "key": "rubble_variants_aged_v1/a3",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/rubble_variants_aged_v1/a3.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "79938117c06d41521c1068f96480a13ac2dda4cd0ffbd709ddb34cea969fd0d0"
+        },
+        {
+          "key": "rubble_variants_aged_v1/a4",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/rubble_variants_aged_v1/a4.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "bf85174d7c62a3d3538e87b56d82b5d8fdd8e488f44356ff84a2789042e28f97"
+        },
+        {
+          "key": "rubble_variants_aged_v1/a5",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/rubble_variants_aged_v1/a5.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "0b93ea0eb60eccce7925d85941d0e47818f484e7066ba5bf527e76b594f9e53a"
+        },
+        {
+          "key": "rubble_variants_aged_v1/a6",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/rubble_variants_aged_v1/a6.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "cd5c35509430ddba07585e76149cc2e4f544afd69367b327b48f5a7c20b8a3fa"
+        }
+      ],
+      "source_face": [
+        130,
+        105,
+        1140,
+        835
+      ],
+      "source_bottom": [
+        130,
+        940,
+        1140,
+        120
+      ],
+      "preview_scale": 0.4,
+      "reference_layout": [
+        1,
+        4,
+        2,
+        5,
+        3,
+        6
+      ],
+      "layout_shape": [
+        3,
+        2
+      ],
+      "preview": "artifacts/wall-world-preview/stone-mix-wall-unified.png",
+      "join_script": "artifacts/wall-world-preview/stone_palette_preview.gd",
+      "join_scope": "fixed_preview_layout_only",
+      "general_autotile_ready": false
+    },
+    {
+      "key": "concrete",
+      "world_layer": 3,
+      "asset_id": 2,
+      "thickness_cells": 3,
+      "hp_multiplier": 7,
+      "variants": [
+        {
+          "key": "concrete_variants_green_v1/a1",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/concrete_variants_green_v1/a1.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "44494f7788c9f6d63010fc7e32e79031e8000a2d4e6a8217ddfc1294d20befe7"
+        },
+        {
+          "key": "concrete_variants_green_v1/a2",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/concrete_variants_green_v1/a2.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "410b7b6665352bf9a064a3e52c4decaefc1ce475bf9d419085d3e315f7a2e696"
+        },
+        {
+          "key": "concrete_variants_green_v1/a3",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/concrete_variants_green_v1/a3.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "7a44e905441113a8cf46ce540823718a8e8b55814dc51ad25da2e58e1909ef30"
+        },
+        {
+          "key": "concrete_variants_green_v1/a4",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/concrete_variants_green_v1/a4.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "3d183c705db0920f238eb352fb65ac127cabf4e111d509a5eb4a52e84df763d0"
+        },
+        {
+          "key": "concrete_variants_green_v1/a5",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/concrete_variants_green_v1/a5.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "c85872517b126f1504918fd3b06d357d4a0f46cf6e66f4f6348bfaac1688f3c7"
+        },
+        {
+          "key": "concrete_variants_green_v1/a6",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/concrete_variants_green_v1/a6.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "ecdddee9418ca088101cf4b45a4baf8831ed02466bf9cac7a40fde362c53f13d"
+        }
+      ],
+      "source_face": [
+        166,
+        155,
+        1070,
+        790
+      ],
+      "source_bottom": [
+        166,
+        945,
+        1070,
+        110
+      ],
+      "preview_scale": 0.4,
+      "reference_layout": [
+        1,
+        4,
+        2,
+        5,
+        3,
+        6
+      ],
+      "layout_shape": [
+        3,
+        2
+      ],
+      "preview": "artifacts/wall-world-preview/concrete-joined-v2.png",
+      "join_script": "artifacts/wall-world-preview/concrete_join_v2.gd",
+      "join_scope": "fixed_preview_layout_only",
+      "general_autotile_ready": false
+    },
+    {
+      "key": "reinforced",
+      "world_layer": 4,
+      "asset_id": 5,
+      "thickness_cells": 2,
+      "hp_multiplier": 9,
+      "variants": [
+        {
+          "key": "reinforced_concrete_aged_v1/a1",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/reinforced_concrete_aged_v1/a1-fine-rejected.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "66aa9dcdabee12ddb0b3887030e020d5771efc604a0dd2e0d5c5d17917179378"
+        },
+        {
+          "key": "reinforced_concrete_aged_v1/a2",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/reinforced_concrete_aged_v1/a2-fine-rejected.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "b41ad4294146660f0c160b9462c55e655c86961b3ca4b128900c7813560896c1"
+        },
+        {
+          "key": "reinforced_concrete_aged_v1/a3",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/reinforced_concrete_aged_v1/a3-fine-rejected.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "fa87588caf2d5b66ecf37c2e60ad22dbdc119c3a187e2b969b5bb4102789f68b"
+        },
+        {
+          "key": "reinforced_concrete_aged_v1/a4",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/reinforced_concrete_aged_v1/a4-fine-rejected.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "16a44e27430cde1702707f0f177a3dda85f7d61b94378958dc48888c834bcc26"
+        },
+        {
+          "key": "reinforced_concrete_aged_v1/a5",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/reinforced_concrete_aged_v1/a5-fine-rejected.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "715508b0cab042172a198466945ce40e2b6b9c350ebda3a0d5675625c36340a8"
+        },
+        {
+          "key": "reinforced_concrete_aged_v1/a6",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/reinforced_concrete_aged_v1/a6-fine-rejected.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "0443fb3b27ee6e6b5ff24daae7a5634d94e90a6a9706531031dcd0e202f21232"
+        }
+      ],
+      "source_face": [
+        150,
+        105,
+        1080,
+        780
+      ],
+      "source_bottom": [
+        150,
+        885,
+        1080,
+        130
+      ],
+      "preview_scale": 0.4,
+      "reference_layout": [
+        1,
+        3,
+        2,
+        4,
+        6,
+        5
+      ],
+      "layout_shape": [
+        3,
+        2
+      ],
+      "preview": "artifacts/wall-world-preview/reinforced-continuous-wall.png",
+      "join_script": null,
+      "join_scope": "whole_image_concept_only",
+      "general_autotile_ready": false
+    },
+    {
+      "key": "alloy",
+      "world_layer": 5,
+      "asset_id": 3,
+      "thickness_cells": 1,
+      "hp_multiplier": 11,
+      "variants": [
+        {
+          "key": "alloy_rust_variants_v1/a1",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/alloy_rust_variants_v1/a1.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "e154b713dd6c89bd8b6823b53420d1a219dd7cd79aeb94c3258e19cf6801da9d"
+        },
+        {
+          "key": "alloy_rust_variants_v1/a2",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/alloy_rust_variants_v1/a2.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "9329dfe743167b8e378e91297c2a129b2d0c3cb15522db48e2854f7b6fe7e850"
+        },
+        {
+          "key": "alloy_rust_variants_v1/a3",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/alloy_rust_variants_v1/a3.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "1865526ed49c57b61757f8f74b013166e36993c391d7d6a399b60e99718816f7"
+        },
+        {
+          "key": "alloy_rust_variants_v1/a4",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/alloy_rust_variants_v1/a4.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "3f9d24295bfa802a1abfaa4d26414eb77416296a6ae8671e597a90b698fee0ce"
+        },
+        {
+          "key": "alloy_rust_variants_v1/a5",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/alloy_rust_variants_v1/a5.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "25d688eb57d49e6497090246c113b0bd24f708a2967b619f96a5446a1034d520"
+        },
+        {
+          "key": "alloy_rust_variants_v1/a6",
+          "path": "asset-library/01_islands_sky/flying_garden_wall_tiles_v1/alloy_rust_variants_v1/a6.png",
+          "size": [
+            1402,
+            1122
+          ],
+          "alpha_range": [
+            0,
+            255
+          ],
+          "sha256": "8bf8c2f7508fe0e2dc6a5c48e76710d568f6332e433e6d7208ded814b64286aa"
+        }
+      ],
+      "source_face": [
+        70,
+        74,
+        1263,
+        855
+      ],
+      "source_bottom": [
+        70,
+        929,
+        1263,
+        120
+      ],
+      "preview_scale": 0.3333333333333333,
+      "reference_layout": [
+        1,
+        3,
+        5,
+        2,
+        4,
+        6
+      ],
+      "layout_shape": [
+        3,
+        2
+      ],
+      "preview": "artifacts/wall-world-preview/alloy-joined.png",
+      "join_script": "artifacts/wall-world-preview/alloy_join.gd",
+      "join_scope": "fixed_preview_layout_only",
+      "general_autotile_ready": false
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "contour_subdivisions": 1,
+  "edges": [
+    10000.0,
+    10005.0,
+    10009.0,
+    10012.0,
+    10014.0,
+    10015.0
+  ],
+  "game_integrated": false,
+  "general_seams_verified": false,
+  "pattern_mode": "continuous_wood_brick_local_rust_field",
+  "screenshots": [
+    {
+      "image": "01-closeup.png",
+      "visible_counts": [
+        70,
+        56,
+        42,
+        28,
+        14
+      ]
+    },
+    {
+      "image": "02-island-scale.png",
+      "visible_counts": [
+        140,
+        112,
+        84,
+        56,
+        28
+      ]
+    },
+    {
+      "image": "03-diagonal.png",
+      "visible_counts": [
+        148,
+        110,
+        110,
+        44,
+        41
+      ]
+    }
+  ],
+  "widths": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "immutable_inputs": 149,
+  "game_and_sources_unchanged": true,
+  "before_metrics": {
+    "wood_light_pixels": 1126,
+    "rust_row_max": 0.6878063725490197,
+    "rust_row_std": 0.24854091792692554,
+    "rust_mean": 0.2847295168067227
+  },
+  "after_metrics": {
+    "wood_light_pixels": 82,
+    "rust_row_max": 0.4059436274509804,
+    "rust_row_std": 0.06367850772660882,
+    "rust_mean": 0.2621454831932773
+  },
+  "metric_note": "Color-threshold screenshot regression heuristics, not physical corrosion measurements.",
+  "diagonal_silhouette_changed_pixels": 0
+}

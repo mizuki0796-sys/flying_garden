@@ -1,0 +1,81 @@
+{
+  "reference_sha256": "902c6125c36de8eefc99af7735b1544bb81cb553f608457bb7b456035f17c0f8",
+  "reference_unchanged": true,
+  "files": [
+    {
+      "file": "a1.png",
+      "size": [
+        1402,
+        1122
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "e154b713dd6c89bd8b6823b53420d1a219dd7cd79aeb94c3258e19cf6801da9d"
+    },
+    {
+      "file": "a2.png",
+      "size": [
+        1402,
+        1122
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "9329dfe743167b8e378e91297c2a129b2d0c3cb15522db48e2854f7b6fe7e850"
+    },
+    {
+      "file": "a3.png",
+      "size": [
+        1402,
+        1122
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "1865526ed49c57b61757f8f74b013166e36993c391d7d6a399b60e99718816f7"
+    },
+    {
+      "file": "a4.png",
+      "size": [
+        1402,
+        1122
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "3f9d24295bfa802a1abfaa4d26414eb77416296a6ae8671e597a90b698fee0ce"
+    },
+    {
+      "file": "a5.png",
+      "size": [
+        1402,
+        1122
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "25d688eb57d49e6497090246c113b0bd24f708a2967b619f96a5446a1034d520"
+    },
+    {
+      "file": "a6.png",
+      "size": [
+        1402,
+        1122
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "8bf8c2f7508fe0e2dc6a5c48e76710d568f6332e433e6d7208ded814b64286aa"
+    }
+  ],
+  "visual_review": "Six distinguishable increasing rust levels; complete plates and rivets; no vegetation or structural holes. Generated variations, not exact pixel-preserving edits.",
+  "game_integrated": false,
+  "tiling_verified": false
+}

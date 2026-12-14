@@ -1,0 +1,13 @@
+{
+	"changed_pixels": 215754,
+	"game_integrated": false,
+	"mask_sha256": "6d91190cf7aee2342f87c64d11999fbec937dea200923eac43ea2cfc269e4fa0",
+	"outside_mask_changed": 0,
+	"protected_regions_changed": 0,
+	"raw_sha256": "9af90a65b40b517b54eb7db7af976adcc02f463ba45d0abbd075f20714112db5",
+	"raw_size": [
+		1589,
+		990
+	],
+	"status": "candidate_pending_user_approval"
+}

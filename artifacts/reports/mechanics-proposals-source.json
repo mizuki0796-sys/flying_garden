@@ -1,0 +1,1912 @@
+{
+  "schema": 1,
+  "auditDate": "2026-10-30",
+  "rows": [
+    {
+      "id": "01.01",
+      "group": "开局与节奏",
+      "name": "初始岛与资源",
+      "rule": "25 格、9 农田，仅自带储能室；78 金、12 木、8 石、6 矿、稻种 3、番茄种 2、150 E；尚无引擎或抓钩。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 90,
+          "symbol": "var coins"
+        },
+        {
+          "path": "game/scripts/island_tiles.gd",
+          "line": 11,
+          "symbol": "static func initial_tiles"
+        }
+      ]
+    },
+    {
+      "id": "01.02",
+      "group": "开局与节奏",
+      "name": "自由建设目标",
+      "rule": "没有强制通关条件，玩家自行经营与扩岛。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/README.md",
+          "line": 52,
+          "symbol": "游戏采用自由建设模式"
+        }
+      ]
+    },
+    {
+      "id": "01.03",
+      "group": "开局与节奏",
+      "name": "时间与昼夜",
+      "rule": "从第 1 天 08:00 开始；1 秒推进 5 游戏分钟；18:00–06:00 作物额外乘 0.8。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 369,
+          "symbol": "day_minutes +="
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 1980,
+          "symbol": "func _night_growth"
+        }
+      ]
+    },
+    {
+      "id": "01.04",
+      "group": "开局与节奏",
+      "name": "面板暂停差异",
+      "rule": "地图、存档暂停模拟及商人计时；开发、科技、交易和地块菜单暂停主要模拟，但商人倒计时继续。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 359,
+          "symbol": "func _physics_process"
+        },
+        {
+          "path": "game/scripts/navigation_view.gd",
+          "line": 33,
+          "symbol": "func paused"
+        }
+      ]
+    },
+    {
+      "id": "02.01",
+      "group": "移动与镜头",
+      "name": "质量与推力",
+      "rule": "质量由实际地形及设施累计；引擎数量、等级、耐久与动力科技影响推力。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 550,
+          "symbol": "func _effective_mass"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 554,
+          "symbol": "func _engine_thrust"
+        },
+        {
+          "path": "game/scripts/island_tiles.gd",
+          "line": 70,
+          "symbol": "static func mass"
+        }
+      ]
+    },
+    {
+      "id": "02.02",
+      "group": "移动与镜头",
+      "name": "被动制动与急停",
+      "rule": "松键被动减速；空格消耗 25 E，损失 30% 且最多 8 份未收获作物，并触发短暂影响。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 684,
+          "symbol": "func _emergency_stop"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 583,
+          "symbol": "func _apply_movement"
+        }
+      ]
+    },
+    {
+      "id": "02.03",
+      "group": "移动与镜头",
+      "name": "玩家缩放与平移",
+      "rule": "现实视角滚轮向上拉近，向下至默认视野；天空地图单独缩放；镜头受岛形约束。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 748,
+          "symbol": "func _adjust_zoom"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 349,
+          "symbol": "func _clamp_god_camera"
+        }
+      ]
+    },
+    {
+      "id": "02.04",
+      "group": "移动与镜头",
+      "name": "云海软边界",
+      "rule": "无硬墙；越过以出生点为基准的软边界后速度降低为 50%。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 583,
+          "symbol": "func _apply_movement"
+        },
+        {
+          "path": "game/data/movement_settings.tres",
+          "line": 36,
+          "symbol": "soft_boundary_speed_ratio"
+        }
+      ]
+    },
+    {
+      "id": "02.05",
+      "group": "移动与镜头",
+      "name": "地图标记与手动导航",
+      "rule": "M 打开暂停地图；WASD 平移、滚轮以鼠标为中心缩放；标记只提供方向，不自动驾驶。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/navigation_view.gd",
+          "line": 56,
+          "symbol": "func _input"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 632,
+          "symbol": "func _start_autopilot"
+        }
+      ]
+    },
+    {
+      "id": "02.06",
+      "group": "移动与镜头",
+      "name": "接近预警与碰撞",
+      "rule": "预警基于接近趋势；真正碰撞使用实际占用地块，法向撞击速度达到 35 才造成损毁。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 643,
+          "symbol": "func _has_collision_trend"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 1034,
+          "symbol": "func _check_collisions"
+        }
+      ]
+    },
+    {
+      "id": "03.01",
+      "group": "地块与扩岛",
+      "name": "容量与合岛原子性",
+      "rule": "正式上限 100 格，常规目标 81 格；抓钩命中、固定、合并各阶段检查容量；超限整岛拒绝。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 1138,
+          "symbol": "func _island_capacity_reason"
+        },
+        {
+          "path": "game/scripts/scale_rules.gd",
+          "line": 4,
+          "symbol": "const PLAYER_TILE_LIMIT"
+        }
+      ]
+    },
+    {
+      "id": "03.02",
+      "group": "地块与扩岛",
+      "name": "耐久与连锁崩落",
+      "rule": "基础耐久 100，加固可到 400；高速碰撞可造成连锁崩落，核心受保护。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 521,
+          "symbol": "func collision_at"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 509,
+          "symbol": "func destroy_tile"
+        }
+      ]
+    },
+    {
+      "id": "03.03",
+      "group": "地块与扩岛",
+      "name": "剪裁与回收",
+      "rule": "剪裁/回收花费 2 金+1 木；不能移除核心、带设施或导致断岛的格；回收按实际加固投入返还。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 400,
+          "symbol": "func can_trim"
+        },
+        {
+          "path": "game/scripts/land_systems.gd",
+          "line": 44,
+          "symbol": "func recycle"
+        }
+      ]
+    },
+    {
+      "id": "03.04",
+      "group": "地块与扩岛",
+      "name": "加固费用曲线",
+      "rule": "15 次加固，每次耐久上限 +20；首次 2 金+1 石，每级费用翻倍；5 级科技每级解锁 3 次。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/land_systems.gd",
+          "line": 9,
+          "symbol": "func reinforce"
+        },
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 87,
+          "symbol": "static func reinforcement_cost"
+        }
+      ]
+    },
+    {
+      "id": "03.05",
+      "group": "地块与扩岛",
+      "name": "整岛布局与预设",
+      "rule": "核心固定、连通、港口在外围；3 个预设；应用费为基础 500 金/60 木/80 石/20 矿，再按每格加 40/4/6/2。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_layout.gd",
+          "line": 65,
+          "symbol": "func quote"
+        },
+        {
+          "path": "game/scripts/island_layout.gd",
+          "line": 71,
+          "symbol": "func validate_layout"
+        },
+        {
+          "path": "game/scripts/island_layout.gd",
+          "line": 183,
+          "symbol": "func apply"
+        }
+      ]
+    },
+    {
+      "id": "03.06",
+      "group": "地块与扩岛",
+      "name": "预设失效与外岛重叠",
+      "rule": "预设依赖地块身份；增减格数后旧方案可能失效；布局不能与外岛重叠。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_layout.gd",
+          "line": 166,
+          "symbol": "func load_preset"
+        },
+        {
+          "path": "game/scripts/island_layout.gd",
+          "line": 102,
+          "symbol": "func placement_reason"
+        }
+      ]
+    },
+    {
+      "id": "04.01",
+      "group": "农务与种子",
+      "name": "水稻与番茄",
+      "rule": "两者基础成熟 45 秒，每格 1 份作物并返还对应种子；水稻给 2 金，番茄给 4 金。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 1230,
+          "symbol": "func _work_plot"
+        },
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 22,
+          "symbol": "const CROP_GROW_SECONDS"
+        }
+      ]
+    },
+    {
+      "id": "04.02",
+      "group": "农务与种子",
+      "name": "种子独立库存与断供",
+      "rule": "稻种和番茄种子独立；播种扣对应种子；草地/树木可产种子，商人可出售。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 1293,
+          "symbol": "func seed_stock"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 262,
+          "symbol": "func gather"
+        }
+      ]
+    },
+    {
+      "id": "04.03",
+      "group": "农务与种子",
+      "name": "生长、成熟与灾害进度",
+      "rule": "空地→生长→成熟；生长受天气、健康、夜间和灾害修正；没有过熟腐烂机制。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 909,
+          "symbol": "func _update_crops"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 2004,
+          "symbol": "func _crop_seconds_left"
+        }
+      ]
+    },
+    {
+      "id": "04.04",
+      "group": "农务与种子",
+      "name": "管理小屋循环",
+      "rule": "每 6 秒收获并补种覆盖内完好农田；半径 2/3/4 格；不采矿、修缮或伐木。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 130,
+          "symbol": "func manage_farms"
+        },
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 28,
+          "symbol": "const FARM_RADII"
+        }
+      ]
+    },
+    {
+      "id": "04.05",
+      "group": "农务与种子",
+      "name": "小屋重叠区",
+      "rule": "两座及以上有效小屋覆盖时默认补种水稻；缺稻种会等待，现有作物先正常收获。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 113,
+          "symbol": "func farm_assignment"
+        }
+      ]
+    },
+    {
+      "id": "04.06",
+      "group": "农务与种子",
+      "name": "农田整平与修缮",
+      "rule": "空农田可花 2 金恢复草地；受损农田不能播种；不同类别修缮费用不同。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 463,
+          "symbol": "func restore_farmland"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 435,
+          "symbol": "func repair_cost"
+        }
+      ]
+    },
+    {
+      "id": "05.01",
+      "group": "资源与经济",
+      "name": "勘探",
+      "rule": "勘探与岛屿资源信息相连，高等级开拓影响费用。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 546,
+          "symbol": "func survey"
+        }
+      ]
+    },
+    {
+      "id": "05.02",
+      "group": "资源与经济",
+      "name": "科技费用增长",
+      "rule": "科技各级成本按基础 ×3^当前等级，材料与金币同步增长。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 100,
+          "symbol": "static func research_cost"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 243,
+          "symbol": "func research"
+        }
+      ]
+    },
+    {
+      "id": "05.03",
+      "group": "资源与经济",
+      "name": "建筑升级与搬迁",
+      "rule": "设施升级受科技等级约束；搬迁保留等级与设置，耐久不通过搬迁免费恢复。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 348,
+          "symbol": "func upgrade"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 373,
+          "symbol": "func relocate"
+        }
+      ]
+    },
+    {
+      "id": "05.04",
+      "group": "资源与经济",
+      "name": "修缮费用",
+      "rule": "普通地块修缮基准最高 120 金/18 木/24 石/6 矿；建筑按原建造费用和损伤比例计费。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 435,
+          "symbol": "func repair_cost"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 435,
+          "symbol": "func repair"
+        }
+      ]
+    },
+    {
+      "id": "06.01",
+      "group": "能源系统",
+      "name": "来源选择与自动补能",
+      "rule": "默认不选择；能源工厂每 12 秒只消耗手选来源 1 份；满能/缺料停机，不自动换燃料。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 169,
+          "symbol": "func select_fuel"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 176,
+          "symbol": "func process_fuel"
+        }
+      ]
+    },
+    {
+      "id": "06.02",
+      "group": "能源系统",
+      "name": "转化效率与尾部溢出",
+      "rule": "水稻 8/15/25 E，番茄 20/35/55 E，矿物 36/60/90 E，岩浆晶 120 E；容量限制可能截掉最后一份收益。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 34,
+          "symbol": "const RICE_ENERGY_BY_LEVEL"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 176,
+          "symbol": "func process_fuel"
+        }
+      ]
+    },
+    {
+      "id": "06.03",
+      "group": "能源系统",
+      "name": "储能与航行消耗",
+      "rule": "容量来自基础储量、储能室等级和科技；移动、推力、抓钩等消耗能源，机械效率降低部分消耗。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 216,
+          "symbol": "func sync"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 566,
+          "symbol": "func _consume_energy"
+        }
+      ]
+    },
+    {
+      "id": "07.01",
+      "group": "抓钩与世界",
+      "name": "抓钩状态与费用",
+      "rule": "研究并建抓钩小屋后才能发射；包含伸出、回收、拖曳、固定与合并；射程受科技和设施等级影响。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 1063,
+          "symbol": "func _fire_hook"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 928,
+          "symbol": "func _update_hook"
+        }
+      ]
+    },
+    {
+      "id": "07.02",
+      "group": "抓钩与世界",
+      "name": "合岛、商店对接",
+      "rule": "小岛可拖回并固定；大型、超级和商店需要对接科技；商店只交易。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 1174,
+          "symbol": "func _begin_island_attachment"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 1092,
+          "symbol": "func _finish_hook"
+        }
+      ]
+    },
+    {
+      "id": "07.03",
+      "group": "抓钩与世界",
+      "name": "航区生成与稀有度",
+      "rule": "640 px 航区确定性生成；普通岛密度 0.42，大型/超级岛和商店更稀有。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/world_layout.gd",
+          "line": 15,
+          "symbol": "static func make_sector"
+        },
+        {
+          "path": "game/scripts/sector_pool.gd",
+          "line": 76,
+          "symbol": "func snapshot"
+        }
+      ]
+    },
+    {
+      "id": "07.04",
+      "group": "抓钩与世界",
+      "name": "雷达与信息层级",
+      "rule": "雷达范围随等级为 720/1700/3000/5000 px；E 主动观察外岛；天空地图悬停约 0.55 秒显示信息。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 204,
+          "symbol": "func radar_range"
+        },
+        {
+          "path": "game/scripts/navigation_view.gd",
+          "line": 102,
+          "symbol": "func hover_at"
+        }
+      ]
+    },
+    {
+      "id": "08.01",
+      "group": "天气与林业",
+      "name": "天气区域生成",
+      "rule": "天气网格 8000 px，母云和子天气缓慢漂移；晴天增益区与无天气区不同。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/weather_system.gd",
+          "line": 13,
+          "symbol": "static func regions"
+        }
+      ]
+    },
+    {
+      "id": "08.02",
+      "group": "天气与林业",
+      "name": "天气覆盖优先级",
+      "rule": "飓风>雷暴>雪>雨>阴>晴；当前按玩家岛位置选主天气，不是逐地块天气。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/weather_system.gd",
+          "line": 10,
+          "symbol": "const PRIORITY"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 832,
+          "symbol": "func _update_zones"
+        }
+      ]
+    },
+    {
+      "id": "08.03",
+      "group": "天气与林业",
+      "name": "积雪和飓风损伤",
+      "rule": "雪影响随机农田增长；飓风扣农田耐久与作物进度；成熟作物可能倒退，耐久耗尽会毁作物。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 855,
+          "symbol": "func _update_weather_hazards"
+        }
+      ]
+    },
+    {
+      "id": "08.04",
+      "group": "天气与林业",
+      "name": "种树与成长",
+      "rule": "3 木+1 粮食扦插，基础 180 秒；生命上限分阶段 25/45/70/100，灾害可伤树。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/land_systems.gd",
+          "line": 71,
+          "symbol": "func update_trees"
+        },
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 90,
+          "symbol": "static func tree_max_hp"
+        }
+      ]
+    },
+    {
+      "id": "08.05",
+      "group": "天气与林业",
+      "name": "林木与预报防护",
+      "rule": "树木保护半径 2 格，多棵取最强；基础 15%，科技 30/45/60%；与天气预报共同作用仍保留至少 20% 灾害损伤。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 97,
+          "symbol": "func forest_protection"
+        },
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 33,
+          "symbol": "const FOREST_PROTECTION"
+        }
+      ]
+    },
+    {
+      "id": "09.01",
+      "group": "交易与库存",
+      "name": "商人时序",
+      "rule": "首次 45 秒到访，停留 75 秒，离开 210 秒后再访；离开时交易关闭。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 882,
+          "symbol": "func _update_merchant"
+        }
+      ]
+    },
+    {
+      "id": "09.02",
+      "group": "交易与库存",
+      "name": "购买、出售与应急补给",
+      "rule": "矿产买价石10、矿35、岩浆90；水稻卖1、番茄卖2；可买种子/补给，矿物可回收。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 628,
+          "symbol": "func trade_buy"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 656,
+          "symbol": "func trade_sell_crop"
+        },
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 47,
+          "symbol": "const MINERAL_BUY_PRICES"
+        }
+      ]
+    },
+    {
+      "id": "10.01",
+      "group": "港口与探索飞船",
+      "name": "解锁链与总投入",
+      "rule": "港口研究10000金、建造12000金；飞船研究20000金、建造25000金，合计67000金，另有材料及前置科技费用。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 44,
+          "symbol": "const SHIP_BUILD_COST"
+        },
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 61,
+          "symbol": "\"harbor\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "10.02",
+      "group": "港口与探索飞船",
+      "name": "港口位置与唯一性",
+      "rule": "港口只可建在外围草地/沙地；唯一港口、唯一飞船；当前是代码绘制的简易占位造型。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 20,
+          "symbol": "func harbor"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 2202,
+          "symbol": "func _draw_harbor"
+        },
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 176,
+          "symbol": "func draw_ship"
+        }
+      ]
+    },
+    {
+      "id": "10.03",
+      "group": "港口与探索飞船",
+      "name": "充电与主岛保底能源",
+      "rule": "停泊每秒转移主岛25 E；飞船需满500 E才能出航，初始主岛容量150 E不足一次充满。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 79,
+          "symbol": "func update"
+        },
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 54,
+          "symbol": "func launch_reason"
+        }
+      ]
+    },
+    {
+      "id": "10.04",
+      "group": "港口与探索飞船",
+      "name": "自动选矿与派遣",
+      "rule": "满能后选择雷达内2000 px范围最近可采矿岛；无目标拒绝出航。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 46,
+          "symbol": "func deposits"
+        },
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 54,
+          "symbol": "func launch"
+        }
+      ]
+    },
+    {
+      "id": "10.05",
+      "group": "港口与探索飞船",
+      "name": "载重与采矿收益",
+      "rule": "货舱24；速度150/(1+载货/12)；每3秒采一格耗12 E；只装石/矿/岩浆，金矿金币不入舱。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 111,
+          "symbol": "func mine_once"
+        },
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 34,
+          "symbol": "func speed"
+        }
+      ]
+    },
+    {
+      "id": "10.06",
+      "group": "港口与探索飞船",
+      "name": "返航、移动母港与卸货",
+      "rule": "满载、低电或无矿会返航；主岛移动可能耗尽飞船电量，随后以15%速度漂航回家；完好港口卸货。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 76,
+          "symbol": "func recall"
+        },
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 79,
+          "symbol": "func update"
+        },
+        {
+          "path": "game/scripts/exploration_ship.gd",
+          "line": 162,
+          "symbol": "func restore"
+        }
+      ]
+    },
+    {
+      "id": "11.01",
+      "group": "界面与视觉反馈",
+      "name": "工具栏、开发与科技界面",
+      "rule": "左侧纯图标工具栏；开发三列短名称；科技分六类、节点悬停或点击查看；大面板需主动打开。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/README.md",
+          "line": 14,
+          "symbol": "功能入口统一"
+        },
+        {
+          "path": "game/scripts/development_ui.gd",
+          "line": 1,
+          "symbol": "extends"
+        },
+        {
+          "path": "game/scripts/technology_tree_ui.gd",
+          "line": 1,
+          "symbol": "extends"
+        }
+      ]
+    },
+    {
+      "id": "11.02",
+      "group": "界面与视觉反馈",
+      "name": "岛屿Y排序与交互",
+      "rule": "主岛和外岛按地块包围盒中心Y整体排序；岛内保持原绘制；相同Y有稳定顺序。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/main.gd",
+          "line": 2094,
+          "symbol": "func _island_draw_order"
+        },
+        {
+          "path": "game/tests/island_y_sort_test.gd",
+          "line": 41,
+          "symbol": "func run"
+        }
+      ]
+    },
+    {
+      "id": "11.03",
+      "group": "界面与视觉反馈",
+      "name": "树冠透视与已确认动画",
+      "rule": "树冠悬停降透明；树木/作物随风摇摆；动力轮、烟囱、能源界面使用现有动画。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/island_tiles.gd",
+          "line": 295,
+          "symbol": "static func draw_decor"
+        },
+        {
+          "path": "game/README.md",
+          "line": 72,
+          "symbol": "鼠标移入树冠"
+        }
+      ]
+    },
+    {
+      "id": "12.01",
+      "group": "存档与性能",
+      "name": "五个存档位与安全写入",
+      "rule": "保存地块、资源、科技、世界变化、活动抓钩和飞船等；读档不计算离线收益；写入有校验与临时文件流程。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/save_slots.gd",
+          "line": 39,
+          "symbol": "func validate"
+        },
+        {
+          "path": "game/scripts/save_slots.gd",
+          "line": 132,
+          "symbol": "func save_slot"
+        },
+        {
+          "path": "game/scripts/save_slots.gd",
+          "line": 162,
+          "symbol": "func load_slot"
+        }
+      ]
+    },
+    {
+      "id": "12.02",
+      "group": "存档与性能",
+      "name": "世界持久化与对象池",
+      "rule": "只持久记录改动航区；活动任务保留目标引用；地块索引和绘制缓存改善开销。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/sector_pool.gd",
+          "line": 76,
+          "symbol": "func snapshot"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 276,
+          "symbol": "func _update_world_stream"
+        }
+      ]
+    },
+    {
+      "id": "12.03",
+      "group": "存档与性能",
+      "name": "容量与性能承诺",
+      "rule": "100 格正式容量；400/1000 格测试为实验；未来战斗160格和80活跃单位是预算，不是实测承诺。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/scale_rules.gd",
+          "line": 12,
+          "symbol": "const COMBAT_SCENE_TILE_BUDGET"
+        },
+        {
+          "path": "game/FUTURE_FEATURES.md",
+          "line": 13,
+          "symbol": "场景与单位预算"
+        }
+      ]
+    },
+    {
+      "id": "13.01",
+      "group": "科技逐项核对",
+      "name": "整岛规划",
+      "rule": "解锁整岛剪裁布局与三个阵型预设；应用布局需支付高额资源，按移动地块数计费",
+      "values": "最高1级；首级 300 金币 + 30 木材 + 40 石材 + 12 矿物；后续每级×3。前置：岛屿剪裁 1级、岛屿开拓 2级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 58,
+          "symbol": "\"layout\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.02",
+      "group": "科技逐项核对",
+      "name": "地块加固",
+      "rule": "每级解锁 3 次地块加固，共 15 次；每次耐久上限 +20，地块费用逐级翻倍",
+      "values": "最高5级；首级 10 金币 + 2 石材；后续每级×3。前置：岛屿开拓 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 59,
+          "symbol": "\"reinforcement\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.03",
+      "group": "科技逐项核对",
+      "name": "地块回收",
+      "rule": "回收返还加固投入的 25% / 45% / 65%；未加固地块仅返还 1 石头",
+      "values": "最高3级；首级 60 金币 + 8 石材 + 3 矿物；后续每级×3。前置：岛屿剪裁 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 60,
+          "symbol": "\"recycling\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.04",
+      "group": "科技逐项核对",
+      "name": "空岛港口",
+      "rule": "允许在浮岛外围建造唯一探索港口，供飞船停泊和充能",
+      "values": "最高1级；首级 10000 金币 + 500 木材 + 400 石材 + 200 矿物；后续每级×3。前置：岛屿对接 2级、储能工程 3级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 61,
+          "symbol": "\"harbor\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.05",
+      "group": "科技逐项核对",
+      "name": "探索飞船",
+      "rule": "在港口建造唯一采矿飞船；以浮岛能源充能，负载降低飞行速度",
+      "values": "最高1级；首级 20000 金币 + 800 木材 + 500 矿物 + 80 岩浆晶；后续每级×3。前置：空岛港口 1级、动力工程 3级、天空雷达 2级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 62,
+          "symbol": "\"exploration\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.06",
+      "group": "科技逐项核对",
+      "name": "动力工程",
+      "rule": "解锁引擎；每级增加 1 座上限并提高总推力 30%",
+      "values": "最高3级；首级 25 金币 + 3 木材 + 1 矿物；后续每级×3。前置：无。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 63,
+          "symbol": "\"engine\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.07",
+      "group": "科技逐项核对",
+      "name": "能耗优化",
+      "rule": "每级机械能耗 -15%，最多 -45%",
+      "values": "最高3级；首级 35 金币 + 1 矿物；后续每级×3。前置：动力工程 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 64,
+          "symbol": "\"efficiency\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.08",
+      "group": "科技逐项核对",
+      "name": "储能工程",
+      "rule": "解锁储能室；每级总储量 +20%",
+      "values": "最高3级；首级 25 金币 + 1 石材；后续每级×3。前置：无。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 65,
+          "symbol": "\"storage\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.09",
+      "group": "科技逐项核对",
+      "name": "作物能源",
+      "rule": "逐级提高粮食与能源作物的转化效率",
+      "values": "最高3级；首级 32 金币 + 3 木材 + 1 矿物；后续每级×3。前置：无。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 66,
+          "symbol": "\"bioenergy\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.10",
+      "group": "科技逐项核对",
+      "name": "能源自动化",
+      "rule": "解锁能源工厂；仅持续消耗手动选择的来源，满能或缺料时暂停",
+      "values": "最高1级；首级 48 金币 + 5 木材 + 2 矿物；后续每级×3。前置：作物能源 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 67,
+          "symbol": "\"automatic\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.11",
+      "group": "科技逐项核对",
+      "name": "矿物能源",
+      "rule": "能源工厂可消耗矿物；等级越高转化越多",
+      "values": "最高3级；首级 45 金币 + 2 石材 + 2 矿物；后续每级×3。前置：能源自动化 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 68,
+          "symbol": "\"mineral_energy\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.12",
+      "group": "科技逐项核对",
+      "name": "地热转化",
+      "rule": "能源工厂可将 1 岩浆晶转化为 120 E",
+      "values": "最高1级；首级 55 金币 + 2 矿物 + 1 岩浆晶；后续每级×3。前置：岛屿开拓 2级、能源自动化 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 69,
+          "symbol": "\"geothermal\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.13",
+      "group": "科技逐项核对",
+      "name": "抓钩工程",
+      "rule": "I 解锁唯一抓钩小屋；升级扩大射程并降低绞盘能耗",
+      "values": "最高3级；首级 30 金币 + 4 木材 + 1 矿物；后续每级×3。前置：动力工程 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 70,
+          "symbol": "\"hook\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.14",
+      "group": "科技逐项核对",
+      "name": "岛屿对接",
+      "rule": "I 对接大型岛与商店；II 对接超级浮岛",
+      "values": "最高2级；首级 55 金币 + 6 木材 + 2 矿物；后续每级×3。前置：抓钩工程 2级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 71,
+          "symbol": "\"docking\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.15",
+      "group": "科技逐项核对",
+      "name": "岛屿开拓",
+      "rule": "I 采矿；II 岩浆；III 双倍采集、勘探费减半",
+      "values": "最高3级；首级 25 金币 + 3 木材；后续每级×3。前置：无。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 72,
+          "symbol": "\"development\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.16",
+      "group": "科技逐项核对",
+      "name": "天空雷达",
+      "rule": "逐级扩大地图可见距离并识别岛屿稀有度",
+      "values": "最高3级；首级 45 金币 + 2 石材 + 1 矿物；后续每级×3。前置：岛屿开拓 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 73,
+          "symbol": "\"radar\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.17",
+      "group": "科技逐项核对",
+      "name": "岛屿剪裁",
+      "rule": "解锁抛弃地块，须保持主岛连通",
+      "values": "最高1级；首级 40 金币 + 2 石材 + 1 矿物；后续每级×3。前置：岛屿开拓 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 74,
+          "symbol": "\"terraform\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.18",
+      "group": "科技逐项核对",
+      "name": "小屋升级",
+      "rule": "I 解锁管理小屋；II/III 允许小屋升至 2/3 级，管理半径为 2/3/4 格，仅自动播种和收获农田",
+      "values": "最高3级；首级 80 金币 + 8 木材 + 3 矿物；后续每级×3。前置：无。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 75,
+          "symbol": "\"agri_automation\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.19",
+      "group": "科技逐项核对",
+      "name": "空岛林业",
+      "rule": "可在空草地种树；林木为半径 2 格内农田提供基础 15% 减灾，多棵不叠加",
+      "values": "最高1级；首级 45 金币 + 5 木材 + 2 粮食；后续每级×3。前置：无。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 76,
+          "symbol": "\"forestry\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.20",
+      "group": "科技逐项核对",
+      "name": "防护林工程",
+      "rule": "林木减灾提高至 30%/45%/60%；与预报合用仍保留至少 20% 灾害损伤，不能免灾",
+      "values": "最高3级；首级 60 金币 + 8 木材 + 2 石材；后续每级×3。前置：空岛林业 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 77,
+          "symbol": "\"shelter\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "13.21",
+      "group": "科技逐项核对",
+      "name": "天气预报",
+      "rule": "强化好天气收益，逐级缓解但不免除灾害",
+      "values": "最高3级；首级 80 金币 + 2 石材 + 2 矿物；后续每级×3。前置：空岛林业 1级。",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 78,
+          "symbol": "\"forecast\": {\"name\""
+        }
+      ]
+    },
+    {
+      "id": "14.01",
+      "group": "建造逐项核对",
+      "name": "探索港口",
+      "rule": "以完好且符合类别条件的空闲地块为目标，执行前检查科技与材料。",
+      "values": "12000 金币 + 800 木材 + 600 石材 + 300 矿物 + 50 岩浆晶",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 7,
+          "symbol": "const BUILD_COSTS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 297,
+          "symbol": "func build"
+        }
+      ]
+    },
+    {
+      "id": "14.02",
+      "group": "建造逐项核对",
+      "name": "引擎室",
+      "rule": "以完好且符合类别条件的空闲地块为目标，执行前检查科技与材料。",
+      "values": "40 金币 + 6 木材 + 1 矿物",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 7,
+          "symbol": "const BUILD_COSTS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 297,
+          "symbol": "func build"
+        }
+      ]
+    },
+    {
+      "id": "14.03",
+      "group": "建造逐项核对",
+      "name": "储能室",
+      "rule": "以完好且符合类别条件的空闲地块为目标，执行前检查科技与材料。",
+      "values": "30 金币 + 4 木材 + 1 石材",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 7,
+          "symbol": "const BUILD_COSTS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 297,
+          "symbol": "func build"
+        }
+      ]
+    },
+    {
+      "id": "14.04",
+      "group": "建造逐项核对",
+      "name": "抓钩小屋",
+      "rule": "以完好且符合类别条件的空闲地块为目标，执行前检查科技与材料。",
+      "values": "38 金币 + 7 木材 + 1 矿物",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 7,
+          "symbol": "const BUILD_COSTS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 297,
+          "symbol": "func build"
+        }
+      ]
+    },
+    {
+      "id": "14.05",
+      "group": "建造逐项核对",
+      "name": "能源工厂",
+      "rule": "以完好且符合类别条件的空闲地块为目标，执行前检查科技与材料。",
+      "values": "45 金币 + 6 木材 + 2 石材 + 2 矿物",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 7,
+          "symbol": "const BUILD_COSTS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 297,
+          "symbol": "func build"
+        }
+      ]
+    },
+    {
+      "id": "14.06",
+      "group": "建造逐项核对",
+      "name": "自动化管理小屋",
+      "rule": "以完好且符合类别条件的空闲地块为目标，执行前检查科技与材料。",
+      "values": "60 金币 + 10 木材 + 4 石材 + 2 矿物",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 7,
+          "symbol": "const BUILD_COSTS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 297,
+          "symbol": "func build"
+        }
+      ]
+    },
+    {
+      "id": "14.07",
+      "group": "建造逐项核对",
+      "name": "开垦农田",
+      "rule": "以完好且符合类别条件的空闲地块为目标，执行前检查科技与材料。",
+      "values": "10 金币 + 1 粮食",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 7,
+          "symbol": "const BUILD_COSTS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 297,
+          "symbol": "func build"
+        }
+      ]
+    },
+    {
+      "id": "14.08",
+      "group": "建造逐项核对",
+      "name": "林木扦插",
+      "rule": "以完好且符合类别条件的空闲地块为目标，执行前检查科技与材料。",
+      "values": "3 木材 + 1 粮食",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 7,
+          "symbol": "const BUILD_COSTS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 297,
+          "symbol": "func build"
+        }
+      ]
+    },
+    {
+      "id": "15.01",
+      "group": "采集逐项核对",
+      "name": "草地采集",
+      "rule": "开拓III双倍收益；草/沙/成熟树无采矿科技要求，矿石/金矿需开拓I，岩浆需开拓II。采集后成为已采尽草地。",
+      "values": "基础产出：1 水稻种子 + 1 番茄种子 + 1 粮食",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 17,
+          "symbol": "const YIELDS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 262,
+          "symbol": "func gather"
+        }
+      ]
+    },
+    {
+      "id": "15.02",
+      "group": "采集逐项核对",
+      "name": "沙地采集",
+      "rule": "开拓III双倍收益；草/沙/成熟树无采矿科技要求，矿石/金矿需开拓I，岩浆需开拓II。采集后成为已采尽草地。",
+      "values": "基础产出：3 石材 + 6 金币",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 17,
+          "symbol": "const YIELDS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 262,
+          "symbol": "func gather"
+        }
+      ]
+    },
+    {
+      "id": "15.03",
+      "group": "采集逐项核对",
+      "name": "林木采集",
+      "rule": "开拓III双倍收益；草/沙/成熟树无采矿科技要求，矿石/金矿需开拓I，岩浆需开拓II。采集后成为已采尽草地。",
+      "values": "基础产出：6 木材 + 1 水稻种子 + 1 番茄种子",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 17,
+          "symbol": "const YIELDS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 262,
+          "symbol": "func gather"
+        }
+      ]
+    },
+    {
+      "id": "15.04",
+      "group": "采集逐项核对",
+      "name": "矿石采集",
+      "rule": "开拓III双倍收益；草/沙/成熟树无采矿科技要求，矿石/金矿需开拓I，岩浆需开拓II。采集后成为已采尽草地。",
+      "values": "基础产出：4 石材 + 4 矿物",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 17,
+          "symbol": "const YIELDS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 262,
+          "symbol": "func gather"
+        }
+      ]
+    },
+    {
+      "id": "15.05",
+      "group": "采集逐项核对",
+      "name": "金矿采集",
+      "rule": "开拓III双倍收益；草/沙/成熟树无采矿科技要求，矿石/金矿需开拓I，岩浆需开拓II。采集后成为已采尽草地。",
+      "values": "基础产出：40 金币 + 2 矿物",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 17,
+          "symbol": "const YIELDS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 262,
+          "symbol": "func gather"
+        }
+      ]
+    },
+    {
+      "id": "15.06",
+      "group": "采集逐项核对",
+      "name": "岩浆采集",
+      "rule": "开拓III双倍收益；草/沙/成熟树无采矿科技要求，矿石/金矿需开拓I，岩浆需开拓II。采集后成为已采尽草地。",
+      "values": "基础产出：3 岩浆晶 + 2 矿物",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/development_rules.gd",
+          "line": 17,
+          "symbol": "const YIELDS"
+        },
+        {
+          "path": "game/scripts/island_development.gd",
+          "line": 262,
+          "symbol": "func gather"
+        }
+      ]
+    },
+    {
+      "id": "16.01",
+      "group": "天气逐项核对",
+      "name": "晴天",
+      "rule": "晴天增益区不同于无天气区×1",
+      "values": "基础生长×1.55",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/weather_system.gd",
+          "line": 9,
+          "symbol": "const GROWTH"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 855,
+          "symbol": "func _update_weather_hazards"
+        }
+      ]
+    },
+    {
+      "id": "16.02",
+      "group": "天气逐项核对",
+      "name": "阴天",
+      "rule": "可能出现子天气",
+      "values": "基础生长×0.75",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/weather_system.gd",
+          "line": 9,
+          "symbol": "const GROWTH"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 855,
+          "symbol": "func _update_weather_hazards"
+        }
+      ]
+    },
+    {
+      "id": "16.03",
+      "group": "天气逐项核对",
+      "name": "雨天",
+      "rule": "促进作物生长",
+      "values": "基础生长×2.3",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/weather_system.gd",
+          "line": 9,
+          "symbol": "const GROWTH"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 855,
+          "symbol": "func _update_weather_hazards"
+        }
+      ]
+    },
+    {
+      "id": "16.04",
+      "group": "天气逐项核对",
+      "name": "雷暴",
+      "rule": "闪电视觉与林木损伤须分别说明",
+      "values": "基础生长×0.35",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/weather_system.gd",
+          "line": 9,
+          "symbol": "const GROWTH"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 855,
+          "symbol": "func _update_weather_hazards"
+        }
+      ]
+    },
+    {
+      "id": "16.05",
+      "group": "天气逐项核对",
+      "name": "雪天",
+      "rule": "可叠加积雪影响",
+      "values": "基础生长×0.5",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/weather_system.gd",
+          "line": 9,
+          "symbol": "const GROWTH"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 855,
+          "symbol": "func _update_weather_hazards"
+        }
+      ]
+    },
+    {
+      "id": "16.06",
+      "group": "天气逐项核对",
+      "name": "飓风",
+      "rule": "扣农田耐久和进度，强风影响现有动画",
+      "values": "基础生长×0.15",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "已实现",
+      "sources": [
+        {
+          "path": "game/scripts/weather_system.gd",
+          "line": 9,
+          "symbol": "const GROWTH"
+        },
+        {
+          "path": "game/scripts/main.gd",
+          "line": 855,
+          "symbol": "func _update_weather_hazards"
+        }
+      ]
+    },
+    {
+      "id": "17.01",
+      "group": "未来机制（未实现）",
+      "name": "军队培养与战斗",
+      "rule": "需求记录已有军队、敌岛、头领和战利品，但当前没有完整战斗系统。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "未实现",
+      "sources": [
+        {
+          "path": "game/FUTURE_FEATURES.md",
+          "line": 5,
+          "symbol": "玩家可以培养军队"
+        }
+      ]
+    },
+    {
+      "id": "17.02",
+      "group": "未来机制（未实现）",
+      "name": "巨型敌岛与单位预算",
+      "rule": "总地形160格、常规单位约30–50、峰值80、头领最多3、名册500均为设计预算。",
+      "values": "",
+      "limit": "右栏为待评审提议，不代表已修改或已获批准。",
+      "status": "设计预留",
+      "sources": [
+        {
+          "path": "game/FUTURE_FEATURES.md",
+          "line": 13,
+          "symbol": "场景与单位预算"
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "game/scripts/main.gd": "f559c02ec9013131547573b0825852a258c2805a691830a7b81e6763ce2c9dd1",
+    "game/scripts/island_tiles.gd": "14008c370cd77a7afb373c078905fd8774e4225bef6758af36a3bc2d284a41cc",
+    "game/README.md": "6e54953b22e1981a8fc1070b231694b74323d9acffb9eb050e68cb4920846413",
+    "game/scripts/navigation_view.gd": "a53273d6af55a1e305817c3228b5937f4c056e51757c86ea87fdc8d786a1df10",
+    "game/data/movement_settings.tres": "7d1d691a72e41bea2005c20538aa768e37fbc48347e6a08c206d55b020bd50b5",
+    "game/scripts/scale_rules.gd": "2f192f8615cceb3407be2a3e0bdd0113ea3dfbda7b92117ad106d8fdc892f47d",
+    "game/scripts/island_development.gd": "0dd681eea2b940401286cef79ae8a140a52129a6c4d9612b08092e4cf47c3a6e",
+    "game/scripts/land_systems.gd": "9890ba680fcf4ec268fe7f7dd7e3260b74b757eec3ad9d0e87f56fa058327892",
+    "game/scripts/development_rules.gd": "b6a9639aa6c251560bb458b08f7a024b46e95de3bcbf78d7342e17e19d5fa5fc",
+    "game/scripts/island_layout.gd": "d16facfd926bb6af6d944496c11b1d282f8a8a93ef99cdb543d1616467e68521",
+    "game/scripts/world_layout.gd": "233bde4aa4450c661fac199699e9fcffc029ab1cd6ca9db21f2b2ea6b1184991",
+    "game/scripts/sector_pool.gd": "42df1f307ac8578c6d8733553fabb8374985a53b2fa02b973bb0110ebf3080ba",
+    "game/scripts/weather_system.gd": "ee3801d03046eb763ba42e54d6f2ce3900e5514d83bcd108772d85beb48d6249",
+    "game/scripts/exploration_ship.gd": "ee4355e5e3b56bfd84ba81c34c9d06d61723b22d4b98d186b701556359f2e24d",
+    "game/scripts/development_ui.gd": "ecf29b197195ffd163e64bc4ce6bf32dc12d1f9259ff0651801f4dc7704a11a5",
+    "game/scripts/technology_tree_ui.gd": "5d0f15203c879876c02cfd9d9216943984491a4d66fa4e7a654c6f0d118d9d7b",
+    "game/tests/island_y_sort_test.gd": "8120d452b438410002eff92014c4fe778425880d92f7ca7d5d90ad2b9b15be12",
+    "game/scripts/save_slots.gd": "3b9d604cb1856def9ed7dccac61536868b0be311a92f77fc8e0ba23816d7b44c",
+    "game/FUTURE_FEATURES.md": "09e18ca39bf017a06859cc86f3f63079ac5bb44dc67328a8e3abb7bb5dd15ffb"
+  }
+}

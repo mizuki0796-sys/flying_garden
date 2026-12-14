@@ -1,0 +1,87 @@
+{
+  "edges": [
+    10000.0,
+    10005.0,
+    10009.0,
+    10012.0,
+    10014.0,
+    10015.0
+  ],
+  "game_integrated": false,
+  "general_seams_verified": false,
+  "pattern_mode": "fixed_macro_patterns",
+  "screenshots": [
+    {
+      "image": "01-closeup.png",
+      "visible_counts": [
+        70,
+        56,
+        42,
+        28,
+        14
+      ]
+    },
+    {
+      "image": "02-island-scale.png",
+      "visible_counts": [
+        140,
+        112,
+        84,
+        56,
+        28
+      ]
+    },
+    {
+      "image": "03-diagonal.png",
+      "visible_counts": [
+        148,
+        110,
+        110,
+        44,
+        41
+      ]
+    }
+  ],
+  "widths": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "input_and_game_files_unchanged": true,
+  "verified_input_count": 149,
+  "source_regions": [
+    [
+      60,
+      115,
+      1404,
+      730.8
+    ],
+    [
+      60,
+      110,
+      1368,
+      668
+    ],
+    [
+      60,
+      110,
+      1284,
+      632
+    ],
+    [
+      60,
+      70,
+      1650,
+      715
+    ],
+    [
+      10,
+      10,
+      1263,
+      570
+    ]
+  ],
+  "pattern": "x phase shifted by floor(world_y / macro_height); deterministic"
+}

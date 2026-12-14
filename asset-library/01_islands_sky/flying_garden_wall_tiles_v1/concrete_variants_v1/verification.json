@@ -1,0 +1,83 @@
+{
+  "status": "candidate_pending_user_approval",
+  "source_sha256": "fa547ecb72cc303fdb489c654f3784595950615869c5eafec0bfcd9193edeb36",
+  "files": [
+    {
+      "id": "a1",
+      "sha256": "a9c4d4a708a390d4c4790c439eb8886c68a92258b1e2b092b49e1e633665f0fe"
+    },
+    {
+      "id": "a2",
+      "sha256": "f7d31cd57b2246c443d885a7da54d7bf88df65a3ae9588a0fd0b095ba4fc677c"
+    },
+    {
+      "id": "a3",
+      "sha256": "6eaa96f74fcdf48717f2d8b77424f79e22f85aa4bc8c951676ba9d42985f367c"
+    },
+    {
+      "id": "a4",
+      "sha256": "c66cb3cf03c807cd79bd04f9d8dba49c690a0948bda1583c79b1d263ec4bf899"
+    },
+    {
+      "id": "a5",
+      "sha256": "e5d267dc0894a1518de9f126b0674092093fdb954b3851c3575faad453609fa9"
+    },
+    {
+      "id": "a6",
+      "sha256": "a4f3b686a5cf1b8b2b614338932dbc43c4f25e130772dfc2010550bc1edff16e"
+    }
+  ],
+  "checks": [
+    {
+      "id": "a1",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 586617,
+      "opaque": 955857,
+      "green_fraction": 0
+    },
+    {
+      "id": "a2",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 590322,
+      "opaque": 955878,
+      "green_fraction": 0
+    },
+    {
+      "id": "a3",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 599734,
+      "opaque": 953849,
+      "green_fraction": 0
+    },
+    {
+      "id": "a4",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 599156,
+      "opaque": 953186,
+      "green_fraction": 0
+    },
+    {
+      "id": "a5",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 597203,
+      "opaque": 959532,
+      "green_fraction": 0
+    },
+    {
+      "id": "a6",
+      "width": 1402,
+      "height": 1122,
+      "transparent": 593105,
+      "opaque": 951324,
+      "green_fraction": 0
+    }
+  ],
+  "green_fraction_note": "Sanity check: no green plants were added.",
+  "game_integrated": false,
+  "seamless_verified": false
+}

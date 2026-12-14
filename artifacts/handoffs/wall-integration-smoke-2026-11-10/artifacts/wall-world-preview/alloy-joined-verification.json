@@ -1,0 +1,38 @@
+{
+	"arbitrary_tiling_verified": false,
+	"bands": [
+		[
+			474,
+			124,
+			17,
+			592
+		],
+		[
+			895,
+			124,
+			17,
+			592
+		],
+		[
+			70,
+			395,
+			1243,
+			15
+		]
+	],
+	"changed_pixels": 38262,
+	"crop": [
+		50,
+		105,
+		1283,
+		630
+	],
+	"game_integrated": false,
+	"outside_mask_changed": 0,
+	"raw_sha256": "cfda63fbe786ac0f945873a53c62d43b05504754f358f19604476351fe56cc09",
+	"raw_size": [
+		1649,
+		954
+	],
+	"reference_sha256": "462d036a97aa4b13f09f5a969b468f4ea1c31f012af8bed3cc099b20011004c6"
+}

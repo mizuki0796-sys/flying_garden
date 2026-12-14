@@ -1,0 +1,16 @@
+# a4—a6 增加青苔
+
+工具：内置 ImageGen。分别以同编号 sparse 版本为编辑母版，只增加青苔。
+
+## a4 · 中苔 · 石缝蔓延
+
+Use case: precise-object-edit. Input is the exact stone-wall tile to EDIT. Change ONLY the amount and distribution of MOSS. Increase moss to roughly 25 percent of the visible top surface: thick interconnected moss following central and diagonal crevices, spreading onto several stone edges. Green growth must be very noticeably more abundant than the input, while most stone faces stay exposed. Moss should be aged olive green with muted forest-green shadows and a few yellow-green highlight pixels, coarse angular pixel clusters that match the existing chunky pixel art. No fine photorealistic fuzz, blur, tiny noisy texture or long grasses. Preserve all stone positions, grey-purple colors, chips, wear, shallow bottom side face, and the exact existing shiny mineral inclusions; do not cover all minerals. Do not add any new object or sparkle effects. Keep tile framing and footprint, near-top-down orthographic view and original lighting. Truly transparent background; preserve original transparency. No border, labels, text or scenery. This is a moss-density edit only.
+
+## a5 · 浓苔 · 石面覆盖
+
+Use case: precise-object-edit. Input is the exact stone-wall tile to EDIT. Change ONLY the amount and distribution of MOSS. Increase moss to roughly 35 percent of the visible top surface: broad irregular mats crossing the lower-left and middle stone faces as well as joints. A wall that has stood in a damp place for many years. Strongly visible moss growth, not just a thin outline. Moss should be aged olive green with muted forest-green shadows and a few yellow-green highlight pixels, coarse angular pixel clusters that match the existing chunky pixel art. No fine photorealistic fuzz, blur, tiny noisy texture or long grasses. Preserve all stone positions, grey-purple colors, chips, wear, shallow bottom side face, and the exact existing shiny mineral inclusions; do not cover all minerals. Do not add any new object or sparkle effects. Keep tile framing and footprint, near-top-down orthographic view and original lighting. Truly transparent background; preserve original transparency. No border, labels, text or scenery. This is a moss-density edit only.
+
+## a6 · 重苔 · 年久斑驳
+
+Use case: precise-object-edit. Input is the exact stone-wall tile to EDIT. Change ONLY the amount and distribution of MOSS. Increase moss to roughly 45 percent of the visible top surface: dense patchy cushions across upper-middle and lower-right stones connected through crevices, alternating with exposed worn stone islands. Obviously moss-heavy at thumbnail size, retain readable stone structure. Moss should be aged olive green with muted forest-green shadows and a few yellow-green highlight pixels, coarse angular pixel clusters that match the existing chunky pixel art. No fine photorealistic fuzz, blur, tiny noisy texture or long grasses. Preserve all stone positions, grey-purple colors, chips, wear, shallow bottom side face, and the exact existing shiny mineral inclusions; do not cover all minerals. Do not add any new object or sparkle effects. Keep tile framing and footprint, near-top-down orthographic view and original lighting. Truly transparent background; preserve original transparency. No border, labels, text or scenery. This is a moss-density edit only.
+

@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "Local example conversion, sprite-gen video-frames, sprite-gen video-loop; no AI generation or paid calls.",
+  "skill_version": "3.4.0",
+  "upstream_commit": "dddcc1013f7b5587a5eabd8609a5b42dd8aa7c26",
+  "source": "C:\\Users\\USER\\.codex\\skills\\sprite-gen\\docs\\assets\\attack-slime.gif",
+  "source_sha256": "5af96f0dbe5f6d3377ac1c3dc113e0108d84d8fb31753258fc66e985a7efd01e",
+  "keyed_png_frames": 84,
+  "keyed_frame_size": [
+    326,
+    310
+  ],
+  "all_frames_rgba_with_transparent_corners": true,
+  "animations": [
+    {
+      "file": "F:\\the FIRST\\flying_garden\\artifacts\\tools\\sprite-gen-trial\\run-green\\loop\\slime-attack.gif",
+      "frames": 28,
+      "size": [
+        294,
+        278
+      ],
+      "duration_ms": 1120,
+      "loop": 0
+    },
+    {
+      "file": "F:\\the FIRST\\flying_garden\\artifacts\\tools\\sprite-gen-trial\\run-green\\loop\\slime-attack.webp",
+      "frames": 28,
+      "size": [
+        294,
+        278
+      ],
+      "duration_ms": 1120,
+      "loop": 0
+    }
+  ]
+}

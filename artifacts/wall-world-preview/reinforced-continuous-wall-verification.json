@@ -1,0 +1,16 @@
+{
+  "size": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "alpha_range": [
+    0,
+    255
+  ],
+  "reference_sha256": "aba942690c42928ef8cd65ab4e593eb2a5926325d86bb06c9bba47d70bcd64e2",
+  "output_sha256": "8e9a482e8adc9a15209ac0b200aa440126df77b35fa6bdf1941f831af929649e",
+  "reference_unchanged": true,
+  "game_integrated": false,
+  "review": "Continuous concrete face; internal tile frames removed; cracks and moss connect. Regenerated concept, not pixel-preserving edit."
+}

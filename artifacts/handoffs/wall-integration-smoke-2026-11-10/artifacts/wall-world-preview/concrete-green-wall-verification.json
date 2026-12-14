@@ -1,0 +1,38 @@
+{
+	"changed_pixels": 173158,
+	"game_integrated": false,
+	"outside_mask_changed": 0,
+	"sources": [
+		{
+			"id": 1,
+			"plant_pixels": 2757,
+			"source_sha256": "a9c4d4a708a390d4c4790c439eb8886c68a92258b1e2b092b49e1e633665f0fe"
+		},
+		{
+			"id": 4,
+			"plant_pixels": 8487,
+			"source_sha256": "c66cb3cf03c807cd79bd04f9d8dba49c690a0948bda1583c79b1d263ec4bf899"
+		},
+		{
+			"id": 2,
+			"plant_pixels": 4312,
+			"source_sha256": "f7d31cd57b2246c443d885a7da54d7bf88df65a3ae9588a0fd0b095ba4fc677c"
+		},
+		{
+			"id": 5,
+			"plant_pixels": 6209,
+			"source_sha256": "e5d267dc0894a1518de9f126b0674092093fdb954b3851c3575faad453609fa9"
+		},
+		{
+			"id": 3,
+			"plant_pixels": 3493,
+			"source_sha256": "6eaa96f74fcdf48717f2d8b77424f79e22f85aa4bc8c951676ba9d42985f367c"
+		},
+		{
+			"id": 6,
+			"plant_pixels": 4742,
+			"source_sha256": "a4f3b686a5cf1b8b2b614338932dbc43c4f25e130772dfc2010550bc1edff16e"
+		}
+	],
+	"status": "candidate_pending_review"
+}

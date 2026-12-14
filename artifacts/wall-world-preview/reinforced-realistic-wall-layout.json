@@ -1,0 +1,52 @@
+{
+	"game_integrated": false,
+	"layout": [
+		1,
+		3,
+		2,
+		4,
+		6,
+		5
+	],
+	"scale": 0.4,
+	"seams_optimized": false,
+	"source_face": [
+		150,
+		105,
+		1080,
+		780
+	],
+	"source_side": [
+		150,
+		885,
+		1080,
+		130
+	],
+	"sources": [
+		{
+			"id": 1,
+			"sha256": "66aa9dcdabee12ddb0b3887030e020d5771efc604a0dd2e0d5c5d17917179378"
+		},
+		{
+			"id": 3,
+			"sha256": "fa87588caf2d5b66ecf37c2e60ad22dbdc119c3a187e2b969b5bb4102789f68b"
+		},
+		{
+			"id": 2,
+			"sha256": "b41ad4294146660f0c160b9462c55e655c86961b3ca4b128900c7813560896c1"
+		},
+		{
+			"id": 4,
+			"sha256": "16a44e27430cde1702707f0f177a3dda85f7d61b94378958dc48888c834bcc26"
+		},
+		{
+			"id": 6,
+			"sha256": "0443fb3b27ee6e6b5ff24daae7a5634d94e90a6a9706531031dcd0e202f21232"
+		},
+		{
+			"id": 5,
+			"sha256": "715508b0cab042172a198466945ce40e2b6b9c350ebda3a0d5675625c36340a8"
+		}
+	],
+	"status": "realistic_style_preview_requested"
+}
