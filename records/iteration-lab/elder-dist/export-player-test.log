@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Preload file "res://art_templates/complex_ui/collector_thrusters.gd" does not exist.
+   at: GDScript::reload (res://scripts/exploration_ship.gd:729)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/main.gd:0)
+ERROR: Failed to load script "res://scripts/main.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Error opening file 'assets/ui/elements/energy_conversion_room_orange.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2787)
+ERROR: Invalid image: null
+   at: create_from_image (scene/resources/image_texture.cpp:59)

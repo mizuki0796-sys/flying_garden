@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flying_garden · 2026-10-23 机制清单与修改表</title>
+<style>
+:root{color-scheme:light;--ink:#263f34;--muted:#65776b;--line:#d8dfd0;--paper:#fffef7;--green:#36634b;--wash:#eaf2e4;--gold:#a27425}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#e6f1ea,#f3efdd);color:var(--ink);font:14px/1.7 'Microsoft YaHei UI','Segoe UI',sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}a{color:var(--green);text-underline-offset:3px}main{max-width:1580px;margin:auto;padding:28px 24px 60px}header{border-top:5px solid var(--green);background:var(--paper);padding:28px 32px;border-radius:6px 6px 20px 20px;box-shadow:0 10px 30px #2b503710}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--green);font-weight:700}h1{margin:5px 0 12px;font-size:clamp(26px,3vw,42px);font-family:Georgia,'Songti SC',serif;line-height:1.3}header p{margin:5px 0;max-width:1100px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{padding:4px 10px;background:var(--wash);border:1px solid var(--line);border-radius:20px;font-size:12px}.toolbar{position:sticky;top:8px;z-index:10;margin:18px 0 12px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;background:#fffef7f5;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 15px #2b503715}.toolbar input{flex:1 1 240px;min-width:140px}input,select,textarea{border:1px solid #bccbbc;background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px}input:focus,select:focus,textarea:focus{outline:2px solid #87a68c;outline-offset:1px}button,.link-button{display:inline-block;border:1px solid #bbcaba;background:#f5f8ee;color:var(--ink);border-radius:8px;padding:8px 13px;font-weight:650;text-decoration:none}button:hover,.link-button:hover{background:#e7efdf}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#264c38}.subbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 4px 12px;font-size:12px;color:var(--muted)}#saveStatus{color:var(--green)}.overview{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}.overview a{border:1px solid var(--line);border-radius:6px;text-decoration:none;padding:4px 8px;background:#fffef7;font-size:12px}.table-wrap{border:1px solid var(--line);border-radius:14px;overflow:clip;background:var(--paper)}table{width:100%;border-collapse:collapse;table-layout:fixed}col.first{width:160px}col.current{width:54%}th{background:#e5eddf;text-align:left;padding:13px 16px;font-size:13px}td{padding:18px 16px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fafbf3}tr.planned td{background:#f5f9ee}.id{font:700 24px/1 Georgia,serif;color:#789c71;display:block;margin-bottom:8px}.name{font-size:17px;font-weight:750;line-height:1.5}.status{display:inline-block;margin-top:10px;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;background:var(--wash)}.status.partial{color:#835f1c;background:#fff0c9}.status.missing{color:#90544b;background:#f8e4df}.status.support{color:#486c83;background:#e5eef4}.source{font-size:11px;margin-top:14px;overflow-wrap:anywhere}.source a{display:block;margin:4px 0}.rules{margin:0;padding:0;list-style:none}.rules li{position:relative;padding-left:39px;margin:0 0 9px}.rule-id{position:absolute;left:0;top:2px;font:11px/1.7 monospace;color:#869482}.limits{margin-top:12px;border-top:1px dashed #d3d9c7;padding-top:9px;font-size:12px;color:#716c51}.limits strong{color:#9b7226}.limits p{margin:4px 0}label{display:block;font-size:12px;font-weight:650;margin-bottom:5px}textarea{display:block;resize:vertical;width:100%;min-height:112px;font-size:13px;line-height:1.65;margin-bottom:12px}.acceptance{min-height:76px}.select-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.select-row select{max-width:100%;font-size:12px}.check{display:flex;gap:5px;align-items:center;margin-top:10px;font-weight:400}.check input{accent-color:var(--green)}.empty{text-align:center;padding:45px;color:var(--muted)}.appendix{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 20px}summary{cursor:pointer;font-weight:750;font-size:16px}.appendix table{margin:12px 0;font-size:12px;table-layout:auto}.appendix th,.appendix td{padding:9px;border:1px solid var(--line)}.appendix p{font-size:13px;color:var(--muted)}.appendix h3{font-size:15px;margin:16px 0 8px}.footnote{margin-top:18px;color:var(--muted);font-size:12px}#toast{position:fixed;bottom:18px;right:18px;z-index:30;max-width:460px;padding:12px 18px;border-radius:10px;background:#264c38;color:#fff;box-shadow:0 5px 20px #0002;display:none}tr[hidden]{display:none}tr{scroll-margin-top:120px}noscript{display:block;background:#ffedc9;padding:20px}dialog{border:1px solid var(--line);border-radius:14px;background:var(--paper);max-width:470px;color:var(--ink)}dialog::backdrop{background:#142d2355}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+@media(max-width:1050px){col.current{width:47%}col.first{width:136px}td,th{padding:13px 10px}.toolbar{position:static}}
+@media(max-width:740px){main{padding:12px 10px 40px}header{padding:20px}table,tbody,tr,td{display:block}colgroup,thead{display:none}td{border:none}tr{border-top:2px solid var(--line)}tr td:first-child{padding-bottom:5px}.id{display:inline-block;margin:0 10px 0 0}.name{display:inline}.status{margin:0 0 0 8px}.source{margin-top:6px}.source a{display:inline-block;margin-right:8px}.rules li{margin-bottom:9px}.appendix{overflow:auto}.appendix table{display:table;min-width:650px}.appendix tr{display:table-row}.appendix td{display:table-cell}.appendix thead{display:table-header-group}.appendix tbody{display:table-row-group}}
+@media print{body{background:white}main{padding:0;max-width:none}.toolbar,.overview,.select-row,.check,.source,button,#toast,.no-print{display:none!important}header{box-shadow:none}th,td{font-size:10px;padding:8px}textarea{border:none;resize:none;padding:0;min-height:20px;font-size:11px}tr{break-inside:avoid}.table-wrap{overflow:visible}col.first{width:100px}.footnote{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">FLYING GARDEN / MECHANICS REVIEW / 2026.10.23</div>
+<h1>当前游戏机制 · 下一轮修改表</h1>
+<p>基于 2026-10-23 的游戏代码重新盘点，沿用 01–17 编号。每条现有规则附子编号，可直接填写“修改 02.03……”来定位。建造、科技、采集、剪裁、修缮、大范围天气和最新农田信息卡均已列入。</p>
+<p>填写后点击 <strong>保存已填写 HTML</strong>，将下载的文件发回即可；也支持导出 Markdown / JSON。普通浏览器本地保存不会把输入写回原 HTML。</p>
+<div class="chips"><span class="chip">17 个机制模块</span><span class="chip" id="ruleCount">正在载入规则</span><span class="chip">3 套自动测试通过</span><span class="chip">数值与手感仍需试玩确认</span></div>
+</header>
+<noscript>请启用 JavaScript 查看和填写机制表。此文件没有网络依赖。</noscript>
+<section class="toolbar" aria-label="查找与导出">
+<input id="search" type="search" placeholder="搜索：能源、剪裁、种子、02.03……" aria-label="搜索规则">
+<select id="filter" aria-label="筛选"><option value="all">全部机制</option><option value="implemented">有实现</option><option value="missing">未实现</option><option value="filled">已填写意见</option><option value="planned">纳入下一轮</option></select>
+<button id="saveHtml" class="primary">保存已填写 HTML</button><button id="saveMd">导出 Markdown</button><button id="saveJson">导出 JSON</button><button id="print">打印</button>
+</section>
+<div class="subbar"><span id="counts"></span><span id="saveStatus" role="status">自动保存在当前浏览器</span></div>
+<nav class="overview" id="navigation" aria-label="机制导航"></nav>
+<div class="table-wrap"><table aria-label="当前机制和修改意见"><colgroup><col class="first"><col class="current"><col></colgroup><thead><tr><th>机制 / 现状</th><th>目前实际规则</th><th>本轮修改意见</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details class="appendix" id="numbers">
+<summary>数值速查：建造成本、采集产物、8 条科技与天气</summary>
+<p>以下均为当前默认值，可以在对应模块的意见栏提出修改。粮食就是水稻库存；矿物、石材、岩浆晶是不同资源。</p>
+<h3>开局与地块</h3>
+<p>25 格、质量 28；金币 78、种子 5、木材 12、石材 8、矿物 6、岩浆晶 0、粮食 0、能源作物 0、能源 150/150。中心 9 格农田，初始各 1 座引擎室、储能室、抓钩小屋。</p>
+<p>每格占地 80×64 px；质量：草/农田 1、沙 0.8、树 1.3、矿石 1.6、岩浆 1.4、金矿 2.2；每格设施额外 +0.5。导航的逻辑格仍按 32 px 计算。</p>
+<table><thead><tr><th>操作</th><th>当前成本 / 效果</th><th>修改对应模块</th></tr></thead><tbody>
+<tr><td>建引擎室</td><td>40 金 +6 木 +3 矿，占 1 格，需动力工程 I</td><td>01 / 13</td></tr><tr><td>建储能室</td><td>30 金 +4 木 +2 石，占 1 格，需储能工程 I</td><td>02 / 13</td></tr>
+<tr><td>开垦农田</td><td>10 金 +1 粮，无设施草地或沙地</td><td>04</td></tr><tr><td>升级设施</td><td>当前建筑等级 ×（20 金 +2 木 +2 矿）；建筑等级上限 = 对应科技等级 +1</td><td>01 / 02 / 03</td></tr>
+<tr><td>搬迁设施</td><td>5 金；先点设施再点空地，损伤保留</td><td>03 / 07</td></tr><tr><td>勘探估值</td><td>8 金 +1 粮；开拓 III 后 4 金 +1 粮；重复查看免费</td><td>07</td></tr><tr><td>修缮</td><td>缺失耐久 D：金币 ceil(D/5)，木材 ceil(D/25)，石材 ceil(D/35)</td><td>06</td></tr>
+</tbody></table>
+<table><thead><tr><th>地块</th><th>一次采集产物</th><th>前置</th></tr></thead><tbody>
+<tr><td>草地</td><td>2 种子 +1 粮</td><td>无</td></tr><tr><td>树木</td><td>6 木 +2 种子</td><td>无</td></tr><tr><td>沙地</td><td>3 石 +6 金</td><td>无</td></tr><tr><td>矿石</td><td>4 石 +4 矿</td><td>开拓 I</td></tr><tr><td>金矿</td><td>40 金 +2 矿</td><td>开拓 I</td></tr><tr><td>岩浆</td><td>3 岩浆晶 +2 矿</td><td>开拓 II</td></tr>
+</tbody></table><p>开拓 III 使以上产物翻倍。采集后地块变为资源耗尽的草地，不能重复刷产物，可以建造或开垦。</p>
+<table><thead><tr><th>科技 / 上限</th><th>前置</th><th>基础成本</th><th>效果</th></tr></thead><tbody>
+<tr><td>动力工程 / 3</td><td>无</td><td>25 金 +3 木 +2 矿</td><td>解锁建引擎，每级总推力 +30%</td></tr><tr><td>储能工程 / 3</td><td>无</td><td>25 金 +3 石</td><td>解锁建储能，每级总储量 +20%</td></tr><tr><td>高效利用 / 3</td><td>动力 I</td><td>35 金 +3 矿</td><td>每级机械能耗 -15%，最多 -45%</td></tr><tr><td>自动填充 / 1</td><td>高效 I</td><td>45 金 +4 木 +4 矿</td><td>低于 30% 自动烧燃料，可开关</td></tr><tr><td>远程抓钩 / 3</td><td>无</td><td>30 金 +3 木 +2 矿</td><td>每级射程 +96 px</td></tr><tr><td>岛屿开拓 / 3</td><td>无</td><td>25 金 +3 木</td><td>I 采矿；II 岩浆；III 双倍采集、勘探金币减半</td></tr><tr><td>岛屿剪裁 / 1</td><td>开拓 I</td><td>40 金 +5 石 +3 矿</td><td>抛弃地块，须保持主岛连通</td></tr><tr><td>地热转化 / 1</td><td>开拓 II +高效 I</td><td>50 金 +5 矿 +1 岩浆晶</td><td>1 岩浆晶 → 60 E</td></tr>
+</tbody></table><p>研究某一科技的下一级费用 = 基础成本 × 下一级序号。例如动力 III 的研究费为 75 金 +9 木 +6 矿。</p>
+<table><thead><tr><th>天气</th><th>半径 / 生长倍率</th><th>行为与表现</th></tr></thead><tbody>
+<tr><td>晴天</td><td>2400 px / ×1.35</td><td>暖色提亮</td></tr><tr><td>阴天</td><td>4100 px / ×0.9</td><td>变暗，可生成雨或雷暴子区</td></tr><tr><td>雨天</td><td>2200 px / ×2.0</td><td>完全位于阴云中，有落雨</td></tr><tr><td>雷暴</td><td>2200 px / ×0.55</td><td>阴云中落雨，每约 7–14 秒一道短闪电</td></tr>
+</tbody></table><p>雨/雷暴面积约为初始岛的 119 倍；最大漂移速度低于 0.7 px/s。天气按 8000 px 大区域生成，每轮 240–320 秒，主天气活跃 170–220 秒，其余时间消散；降雨比母云晚出现、早消失。重叠优先级：雷暴 → 雨 → 阴 → 晴。</p>
+</details>
+<details class="appendix"><summary>按键速查与验证范围</summary><p>WASD / 方向键：驾驶；空格：急停；Tab/V：视角；滚轮：缩放；中键/屏幕边缘：聚焦平移；M：地图；Enter：确认自动驾驶；1/Q：抓钩；2/F：种植；R：补能；B：开发；T：科技；H：批量收获；J：批量播种；Esc / 右键：取消当前开发操作。</p><p>2026-10-23 重新运行 smoke_test.gd、island_test.gd、development_test.gd 均通过。开发测试输出 740 次断言、0 失败（包含天气采样的重复检查，不代表 740 种独立功能）。自动测试不等于长时间试玩或完整视觉验收。</p><p>资料依据：game/scripts/main.gd、island_development.gd、development_rules.gd、weather_system.gd、world_layout.gd、island_tiles.gd 与 movement_settings.tres。旧 README 的“漂浮物”和“科技尚未接入”等表述已落后于当前实现，本表以代码为准。</p></details>
+<p class="footnote">这份表是 2026-10-23 的代码快照。意见栏初始为空；上一轮意见已用于核对实现，不会自动变成本轮修改指令。浏览器存储独立于旧表。<button id="reset" class="no-print">清空本轮填写</button></p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="resetDialog"><p>清空这份表的修改意见和选择？机制原文保留，建议先导出备份。</p><div class="dialog-actions"><button id="cancelReset">取消</button><button id="confirmReset">确认清空</button></div></dialog>
+<script type="application/json" id="embeddedReviews">{"schema":2,"auditDate":"2026-10-23","storageId":"base","reviews":{}}</script>
+<script>
+"use strict";
+const AUDIT_DATE="2026-10-23";
+const DATA=[
+{id:"01",name:"浮岛移动、引擎与镜头",status:"原型已实现",sources:["main.gd","island_development.gd","movement_settings.gd"],rules:[
+"WASD/方向键持续施加推力；加速度=总推力÷有效质量，线性阻力 0.15/s；松键被动制动系数 0.9。初始岛测试：7–12 秒达到 80% 极速，3.5–5.5 秒松键停下。",
+"引擎室占 1 格，可用资源新建并叠加推力。单座推力=240×[1+0.5×(建筑等级−1)]×健康系数；所有引擎汇总后再乘 [1+0.3×动力科技等级]。健康系数最低 25%。",
+"Tab/V 切换上帝/聚焦视角。上帝缩放 0.4–1.0（默认0.55），聚焦 1.0–2.0（默认1.4）；上帝镜头前瞻 0.3 秒，平滑参数 0.15 秒。聚焦可中键拖动和边缘平移。",
+"手动驾驶会回到上帝视角；自动驾驶期间可以聚焦。M 地图点目的地、Enter 启航，默认限速为普通极速的 60%，靠近目标制动、遇障碍绕行或等待。能源低于20、碰撞、到达或接管会中断。",
+"世界无硬墙；横向或纵向离出生点超过 2400 px（75 逻辑格）后限速减半。聚焦平移范围跟随岛屿扩张变化。"],gaps:["初始手感测试通过；多引擎大岛的长期平衡尚需试玩。惯性阻尼变量仍未接入研究；手柄/触屏未实现。","视觉地块为80×64 px，而导航逻辑格为32 px，仍有单位口径差异。"]},
+{id:"02",name:"能源、储能与自动补充",status:"原型已实现",sources:["main.gd","island_development.gd","development_rules.gd"],rules:[
+"开局150 E，不自然恢复。移动2 E/s、施加推力另加3 E/s、自动驾驶另加4 E/s；上述机械能耗与急停、抓钩能耗乘有效质量/28，再乘能效科技系数。",
+"储量=(75+所有储能室的75×建筑等级之和)×(1+0.2×储能科技等级)。扩建和升级均能增加储量。",
+"R 补能：已解锁地热且有岩浆晶时优先消耗1晶恢复60 E，其次1份能源作物35 E，最后1份水稻15 E。水稻也用于开垦和勘探。超过容量部分不会保留。",
+"高效利用每级机械能耗−15%，最多−45%。自动填充科技解锁后，低于容量30%时自动消耗库存燃料，可以在B面板开关。",
+"能源不足不显示中央遮罩，也不反复刷新通知；能源栏变成琥珀色并加感叹号，悬停查看原因。无能量不供推力、无法发钩；负载回收会悬停，补能后继续。播种、收获不耗能。"],gaps:["尚不能自定义自动填充阈值、燃料优先级或粮食保留量。高能燃料临近满仓仍可能浪费。","零种子、零作物且地块资源耗尽时仍缺少专门的应急恢复机制。"]},
+{id:"03",name:"抓钩、射程与小屋搬迁",status:"原型已实现",sources:["main.gd","island_development.gd"],rules:[
+"1/Q 切抓钩；左键朝鼠标方向发射、右键提前收回。当前世界只生成可抓取岛屿，不再生成独立漂浮金币箱等物资。",
+"发射基础扣8 E，达到最大射程落空时退回差额，净耗5 E；落空下垂0.6秒后收回。费用乘质量及能效系数。提前手动收回没有同样的落空退费流程。",
+"负载回收速度=640×0.5÷负载质量 px/s；能耗=(4+0.15×负载质量) E/s×质量/能效系数。普通空钩回收速度640 px/s。",
+"射程=320+96×抓钩科技等级+48×(抓钩小屋等级−1) px。远程抓钩最多3级，建筑升级上限由科技决定。",
+"B→搬迁：先点小屋再点空闲草地/沙地，消耗5金币，发射起点跟随小屋。抓钩作业中禁止搬迁；损伤随建筑保留。岛屿剪裁见07。"],gaps:["没有瞄准辅助、完整绳索物理、拖拽取消丢弃或新建第二座抓钩小屋。","落空收回时间参数0.5秒仍未用于实际回收速度；接近边缘的判定还需手感测试。"]},
+{id:"04",name:"农田、作物与资源采集",status:"原型已实现",sources:["main.gd","island_development.gd","development_rules.gd"],rules:[
+"初始中心3×3农田，水稻/番茄交替。2/F 后点空田消耗1种子；基础12秒成熟，按天气与地块健康系数调整，5阶段贴图呈现。",
+"成熟点击收获：18金币+返还1种子+1份作物库存。水稻进入粮食库存，番茄进入能源作物库存。",
+"H批量收获；J按B面板所选水稻/番茄批量播种，种子不足时停止。单格播种沿用该格作物类型。",
+"B→开垦，花10金币+1粮食，将无设施的草地/沙地变成农田。农田绑定真实地块坐标，能随扩岛新增，也随剪裁删除。",
+"B→采集：草地得种子/粮食，林木得木材/种子，沙地得石材/金币，矿石得石材/矿物，金矿得金币/矿物，岩浆得岩浆晶/矿物；详细产量见下方数值表。",
+"采集矿石/金矿需开拓I，岩浆需II，III产量翻倍。采集后变成耗尽草地，不能反复刷资源；占有设施的地块需先搬走设施。",
+"农田悬停显示局部状态卡、进度及预计成熟时间；点击固定选中详情。空闲、成长、成熟使用不同边框/标记，成熟数显示在种植按钮。"],gaps:["无浇水、肥料、季节、杂交、储藏上限或食物腐败；种子收获全返，仍非长期消耗。","受损农田真实生长会变慢，但当前预计成熟秒数只计天气，未计损伤。剪裁后选中农田索引仍需专项交互回归。"]},
+{id:"05",name:"天气区域与视觉效果",status:"原型已实现",sources:["weather_system.gd","main.gd"],rules:[
+"晴、阴、雨、雷暴四类天气。晴区半径2400 px，阴云4100 px，雨/雷暴2200 px；雨/雷暴面积约等于初始岛的119倍。",
+"区域漂移速度小于0.7 px/s。按8000 px大区域与时间种子生成；周期240–320秒，主天气只活跃170–220秒，其余时间消散。",
+"雨/雷暴始终是阴云子区，与母云同速、完全被母云包住；晚于阴云出现，早于阴云消散。",
+"以主岛中心所在区域决定全岛天气；重叠优先级雷暴>雨>阴>晴。生长倍率：普通1.0、晴1.35、阴0.9、雨2.0、雷暴0.55。",
+"晴天暖色提亮，阴天变暗；雨有向下雨丝，雷暴雨量更密并每约7–14秒出现短闪电。HUD显示当前天气与剩余秒数，地图显示范围及60秒漂移预测。"],gaps:["当前100倍按面积解释，尚未指定长宽都扩大100倍。","雷暴暂不造成雷击损伤；无逐地块天气、天气趋避航线策略、完整雷声/雨声和关闭闪电的设置。"]},
+{id:"06",name:"碰撞、耐久、修缮与急停",status:"原型已实现",sources:["main.gd","island_development.gd"],rules:[
+"速度≥35 px/s且与野外岛屿碰撞时触发，冷却2秒。扣最多18 E，主岛推开45 px、反弹保留35%速度，野外岛推开65 px，自动驾驶中断。",
+"最接近撞点的一格受损：损伤=速度×0.55，限制在12–65。地块初始100耐久，可降为0但不会自动消失；引擎和农田效率最低保留25%。",
+"B→修缮按缺失耐久消耗金币、木材、石材并恢复100耐久。碰撞不再自动扣8金币维修费；玩家主动支付实际修缮费。",
+"预警范围128 px，以方向箭头和逐渐加快的提示音表示。手动只警示，自动驾驶会绕行或等待。",
+"空格急停以10倍当前加速度刹车，消耗25 E×质量/能效系数；未收获作物损失ceil(数量×30%)，上限8份。另有0.3秒输入僵直、0.3秒屏震、8秒固定工人速度减半。"],gaps:["耐久目前只降低引擎/农田效率；储能室和抓钩小屋受损尚无专属效率惩罚。","急停损失按数组末端选作物，并非随机；没有维修动画、零耐久坠落或船体总耐久。"]},
+{id:"07",name:"世界、合岛、勘探与剪裁",status:"原型已实现",sources:["world_layout.gd","island_tiles.gd","island_development.gd","main.gd"],rules:[
+"主岛25个独立地块。世界按640 px航区确定性生成，周边11×11航区活跃；包含林地、矿石、沙地、草甸、火山、金矿6种岛，野岛通常3–4格。",
+"所有可采物资依附地形。林地偏木材/种子，矿石岛产石材/矿物，草甸产种子/粮，沙地产石/金，火山产岩浆晶，金矿产金币/矿物。",
+"抓回野岛后距主岛边缘≤48 px进入约2秒固定；系统按最近方向选无重叠且边连接的位置。保留源地形，更新质量和镜头范围；本次运行已合并岛不重生。",
+"B→勘探附近野岛，消耗8金+1粮，记录产物清单及参考金币估值；开拓III后金币费用减半。范围为抓钩射程+200 px，重复查看免费，估值不等于即时销售收入。",
+"B→搬迁支持已有设施，成本5金；B→剪裁需对应科技，两次点同一格确认抛弃，右键可取消确认。",
+"剪裁可自行去掉已接入主岛的地块和作物，不返还资源。核心格、带设施格及会切断主岛连通的格被保护；抓钩作业时不能剪裁。"],gaps:["合并位置仍为自动选择；尚无旋转、手动拼接预览、合并前剪裁或撤销抛弃。","无限世界已访问航区保存在内存，未做远航内存回收和磁盘存档。低速碰撞穿插与复杂岛形仍需专项测试。"]},
+{id:"08",name:"产业协同",status:"未实现",sources:["island_tiles.gd","island_development.gd"],rules:["尚无邻接、同类成片、作物与设施搭配等协同加成。","多个引擎和储能室能汇总输出/容量，这是数量叠加，不是邻接协同系统。"],gaps:["可在这里提出组合规则、作用范围、叠加上限及提示方式。"]},
+{id:"09",name:"商品生产链",status:"未实现",sources:["main.gd","island_development.gd"],rules:["目前是收获直接获得金币，同时获得作物库存；地形直接采成资源，作物/岩浆晶可直接转能源。","尚无加工配方、机器排队、加工时间、成品仓库、订单或主动销售流程。"],gaps:["可定义第一条生产链：原料、机器占地、耗时、能耗、产物、销售方式。"]},
+{id:"10",name:"经济与资源用途",status:"部分实现",sources:["main.gd","development_rules.gd","island_development.gd"],rules:["开局78金币。收获每次+18；采沙地、金矿获得额外金币。独立漂浮物收入已退出世界生成。","金币有明确支出：建造、升级、搬迁、研究、开垦、勘探与修缮。木材/矿物/石材用于设施和研究；粮食用于开垦/勘探/补能；岩浆晶用于研究地热与60 E燃料。","资源不足时操作拒绝，支付前检查全套费用，避免只扣部分资源。勘探提供固定权重的参考估值。"],gaps:["没有商店、市场价格、利息、贷款、现金流账本、库存出售、建设回收价或经济复盘。初始资源和费用仍是原型数值。"]},
+{id:"11",name:"理财提示与复盘",status:"未实现",sources:["main.gd","island_development.gd"],rules:["已有操作通知、地块/岛屿观察卡、研究前置与资源费用提示、勘探估值。","没有机会成本、复利、投资回本等教学内容，也没有单局决策记录、收支统计与复盘页面。"],gaps:["可指定提示时机、解释重点、是否暂停、单局复盘需要哪些指标。"]},
+{id:"12",name:"UI、农田信息卡与操作",status:"原型已实现",sources:["main.gd","island_development.gd","pixel_terrain.gd"],rules:["顶部显示金币、能源、种子、作物、时间/天气和目标；资源条另列木、石、矿、岩浆、粮食。导航卡显示质量、速度、坐标、视角和驾驶状态。","B开发菜单提供采集、开垦、建造、升级、搬迁、修缮、剪裁、勘探、批量作物切换及自动填充开关；T科技树显示8条研究、前置、等级和费用。","开发/科技面板打开时驾驶、天气、生长等物理更新暂停；H/J批量操作在面板中仍可触发，自动补能也仍可能由HUD更新触发。","农田悬停出现就地状态卡，点击可固定详情；显示成长进度、预计时间、收益、返种和产能值。切离种植工具清除选中。成熟田有金色提示和工具按钮计数。","当前场景已采用pixel_v2像素地形、作物、树、角色与设施素材，地块80×64 px，描绘顺序按地块遮挡关系处理。"],gaps:["仍主要围绕1152×648固定布局；大规模地块UI、多分辨率、手柄焦点、无障碍设置未做完整验收。","主通知仍是单条文本，成熟等事件可能互相覆盖；只有能源不足已改为栏内轻提示。"]},
+{id:"13",name:"科技树、目标与解锁",status:"部分实现",sources:["development_rules.gd","island_development.gd","main.gd"],rules:["现有8条可购买研究：动力工程3级、储能工程3级、高效利用3级、自动填充1级、远程抓钩3级、岛屿开拓3级、岛屿剪裁1级、地热转化1级。","科技会检查前置与材料；高等级研究费线性增加。建筑等级不超过对应科技等级+1，研究成功即时影响推力、能耗、储量、射程或能力门禁。完整前置和费用见下方数值表。","当前目标：金币达到200、收获2次、地形采集3次；三项同时满足后给一次完成提示。自动驾驶与预警仍默认解锁。"],gaps:["没有分阶段任务奖励、正式结局、人物等级、天赋重置、研究耗时或科技可视化连线。"]},
+{id:"14",name:"参数配置与系统拆分",status:"部分实现",sources:["movement_settings.gd","development_rules.gd","weather_system.gd","world_layout.gd","main.gd"],rules:["移动、镜头、基础能源和抓钩参数在MovementSettings Resource及movement_settings.tres中。","建造成本、科技定义、产物表集中在development_rules.gd；开发行为在island_development.gd；天气和航区分别独立。","地块几何、质量、地形和视觉绘制已单独管理；农田以cell坐标绑定地块。"],gaps:["作物12秒、18金币、碰撞阈值和目标等仍硬编码；无完整外部平衡表、参数校验编辑器或存档结构版本。"]},
+{id:"15",name:"存档与设置",status:"未实现",sources:["main.gd","project.godot"],rules:["资源、地块、已合并岛、勘探结果、科技和作物只在当前运行中保存；关闭游戏后重置。","尚无自动/手动存档、读档、设置持久化、音量、键位重映射、语言或窗口设置菜单。"],gaps:["该网页的自动保存只保存修改意见，不是游戏存档。可提出存档槽位、触发时机和设置项需求。"]},
+{id:"16",name:"美术、动画、音效与反馈",status:"部分实现",sources:["main.gd","island_tiles.gd","pixel_terrain.gd"],rules:["已接入pixel_v2像素素材、5阶段作物、农田边框/进度、成熟标记、建筑等级和受损条。","抓钩有伸出/下垂/回收，合岛有3个工人和固定进度；急停/碰撞有屏震。","天气有缓慢变亮/变暗、雨丝和短闪电；抓钩、视角、预警、急停、自动驾驶启动使用简短合成提示音。"],gaps:["没有背景音乐、连续环境声、正式混音与音量设置；采集、维修和完整工人生产动作仍偏简化。","视觉完整性与长时间体验仍需人工试玩，自动测试只覆盖部分功能行为。"]},
+{id:"17",name:"测试、预览与导出",status:"工程支撑",sources:["tests/smoke_test.gd","tests/island_test.gd","tests/development_test.gd"],rules:["本次三套自动测试均通过：基础农田/抓岛/导航/能源；地块与跨航区合并；建造研究/采集/修缮/剪裁/补能/天气。","开发测试包含740次断言、0失败，其中很多是不同天气时间点的重复检查。已有基础、地图、扩岛预览流程和截图产物。","工程运行目标为Godot4.7.2；当前未见正式export_presets.cfg与可分发发布包。"],gaps:["开发/天气专用截图参数调用的_capture_development_preview尚未定义；其入口存在但未完成，不算可用预览。","没有长时间大岛性能、完整真实输入回归、多平台发布验证或CI自动构建。"]}
+];
+const embedded=JSON.parse(document.getElementById('embeddedReviews').textContent);
+const STORAGE_KEY='flying_garden_review_20261023_v2_'+(embedded.storageId||'base');
+const blank=()=>({opinion:'',acceptance:'',priority:'P1',decision:'待讨论',planned:false});
+function sanitize(input){const clean={};for(const item of DATA){const r=input?.[item.id];if(!r||typeof r!=='object')continue;clean[item.id]={opinion:typeof r.opinion==='string'?r.opinion:'',acceptance:typeof r.acceptance==='string'?r.acceptance:'',priority:['P0','P1','P2','暂缓'].includes(r.priority)?r.priority:'P1',decision:['待讨论','保留现状','需要修改','重新设计','暂不处理'].includes(r.decision)?r.decision:'待讨论',planned:r.planned===true};}return clean;}
+let reviews=sanitize(embedded.reviews);let storageAvailable=true;
+try{const stored=localStorage.getItem(STORAGE_KEY);if(stored)reviews=sanitize(JSON.parse(stored).reviews);}catch(e){storageAvailable=false;}
+const $=id=>document.getElementById(id);
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const review=id=>({...blank(),...reviews[id]});
+const filled=r=>Boolean(r.opinion.trim()||r.acceptance.trim());
+const sourceHref=p=>p==='project.godot'?'../../game/project.godot':p.startsWith('tests/')?'../../game/'+p:'../../game/scripts/'+p;
+function render(){
+ $('rows').innerHTML=DATA.map(m=>{const r=review(m.id);return `<tr id="mechanic-${m.id}" data-id="${m.id}" class="${r.planned?'planned':''}"><td><span class="id">${m.id}</span><div class="name">${esc(m.name)}</div><span class="status ${{'部分实现':'partial','未实现':'missing','工程支撑':'support'}[m.status]||''}">${esc(m.status)}</span><div class="source">代码依据${m.sources.map(p=>`<a href="${sourceHref(p)}">${esc(p)}</a>`).join('')}</div></td><td><ul class="rules">${m.rules.map((s,i)=>`<li><span class="rule-id">${m.id}.${String(i+1).padStart(2,'0')}</span>${esc(s)}</li>`).join('')}</ul><div class="limits"><strong>尚未完成 / 本轮可讨论</strong>${m.gaps.map(s=>`<p>${esc(s)}</p>`).join('')}</div></td><td><label for="opinion-${m.id}">我想修改什么</label><textarea id="opinion-${m.id}" data-field="opinion" placeholder="例如：修改 ${m.id}.01 的规则或数值；也可提出新增/删除机制。">${esc(r.opinion)}</textarea><label for="acceptance-${m.id}">期望效果 / 怎样算完成</label><textarea id="acceptance-${m.id}" class="acceptance" data-field="acceptance" placeholder="可选：写体验目标、具体数值、触发条件或验收步骤。">${esc(r.acceptance)}</textarea><div class="select-row"><select data-field="priority" aria-label="${m.id}优先级">${['P0','P1','P2','暂缓'].map(v=>`<option ${v===r.priority?'selected':''}>${v}</option>`).join('')}</select><select data-field="decision" aria-label="${m.id}处理决定">${['待讨论','保留现状','需要修改','重新设计','暂不处理'].map(v=>`<option ${v===r.decision?'selected':''}>${v}</option>`).join('')}</select></div><label class="check"><input type="checkbox" data-field="planned" ${r.planned?'checked':''}>纳入下一轮（首次填写意见时自动勾选）</label></td></tr>`;}).join('');
+ $('navigation').innerHTML=DATA.map(m=>`<a href="#mechanic-${m.id}">${m.id} ${esc(m.name)}</a>`).join('');
+ $('ruleCount').textContent=DATA.reduce((n,m)=>n+m.rules.length,0)+' 条现有规则';
+ applyFilter();
+}
+function applyFilter(){const q=$('search').value.trim().toLowerCase(),f=$('filter').value;let visible=0;for(const m of DATA){const r=review(m.id);const hay=[m.id,m.name,m.status,...m.rules.map((s,i)=>m.id+'.'+String(i+1).padStart(2,'0')+' '+s),...m.gaps,r.opinion,r.acceptance].join(' ').toLowerCase();const match=(!q||hay.includes(q))&&(f==='all'||(f==='implemented'&&m.status!=='未实现')||(f==='missing'&&m.status==='未实现')||(f==='filled'&&filled(r))||(f==='planned'&&r.planned));$('mechanic-'+m.id).hidden=!match;if(match)visible++;}$('counts').textContent=`可见 ${visible}/17 项 · 已填写 ${DATA.filter(m=>filled(review(m.id))).length} 项 · 纳入下一轮 ${DATA.filter(m=>review(m.id).planned).length} 项`;}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({reviews}));storageAvailable=true;$('saveStatus').textContent='已在浏览器保存 · '+new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai'});}catch(e){storageAvailable=false;$('saveStatus').textContent='浏览器禁止本地存储，请保存已填写 HTML';}}
+$('rows').addEventListener('input',event=>{const el=event.target;if(!el.dataset.field)return;const tr=el.closest('tr'),id=tr.dataset.id,r=review(id),wasEmpty=!filled(r);r[el.dataset.field]=el.type==='checkbox'?el.checked:el.value;if(wasEmpty&&filled(r)&&['opinion','acceptance'].includes(el.dataset.field)){r.planned=true;tr.querySelector('[data-field="planned"]').checked=true;}reviews[id]=r;tr.classList.toggle('planned',r.planned);persist();updateCountsWithoutHiding();});
+function updateCountsWithoutHiding(){const visible=DATA.filter(m=>!$('mechanic-'+m.id).hidden).length;$('counts').textContent=`可见 ${visible}/17 项 · 已填写 ${DATA.filter(m=>filled(review(m.id))).length} 项 · 纳入下一轮 ${DATA.filter(m=>review(m.id).planned).length} 项`;}
+function snapshot(){return {schema:2,project:'flying_garden',auditDate:AUDIT_DATE,exportedAt:new Date().toISOString(),reviews:Object.fromEntries(DATA.map(m=>[m.id,review(m.id)])),mechanics:DATA};}
+function makeHtml(){const clone=document.documentElement.cloneNode(true);const data={...snapshot(),storageId:'snapshot-'+Date.now()};clone.querySelector('#embeddedReviews').textContent=JSON.stringify(data).replace(/</g,'\\u003c');clone.querySelector('#rows').innerHTML='';clone.querySelector('#navigation').innerHTML='';clone.querySelector('#search').value='';clone.querySelector('#search').setAttribute('value','');clone.querySelector('#filter').querySelectorAll('option').forEach(o=>o.removeAttribute('selected'));clone.querySelector('#toast').style.display='none';clone.querySelector('#resetDialog').removeAttribute('open');return '<!doctype html>\n'+clone.outerHTML;}
+function markdown(){const lines=['# flying_garden 当前机制与本轮修改意见','',`- 代码盘点日期：${AUDIT_DATE}`,`- 导出时间：${new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})}`,'- 范围：全部17项；空白意见不代表要求实施默认缺口。',''];for(const m of DATA){const r=review(m.id);lines.push(`## ${m.id} · ${m.name}`,'',`- 实现状态：${m.status}`,`- 处理决定：${r.decision}`,`- 优先级：${r.priority}`,`- 纳入下一轮：${r.planned?'是':'否'}`,'','### 当前实际机制','',...m.rules.map((s,i)=>`- ${m.id}.${String(i+1).padStart(2,'0')} ${s}`),'','### 尚未完成 / 待讨论','',...m.gaps.map(s=>'- '+s),'','### 我的更改意见','',r.opinion.trim()||'（未填写）','','### 期望结果 / 验收方式','',r.acceptance.trim()||'（未填写）','');}return lines.join('\n');}
+function dateStamp(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());}
+function download(ext,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=`flying_garden-机制评审-${dateStamp()}.${ext}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);notify('已下载 '+ext.toUpperCase()+'，请把下载的文件发回来。');}
+let toastTimer;function notify(text){$('toast').textContent=text;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3500);}
+$('search').addEventListener('input',applyFilter);$('filter').addEventListener('change',applyFilter);
+$('navigation').addEventListener('click',()=>{$('search').value='';$('filter').value='all';applyFilter();});
+$('saveHtml').addEventListener('click',()=>download('html',makeHtml(),'text/html;charset=utf-8'));
+$('saveMd').addEventListener('click',()=>download('md',markdown(),'text/markdown;charset=utf-8'));
+$('saveJson').addEventListener('click',()=>download('json',JSON.stringify(snapshot(),null,2),'application/json;charset=utf-8'));
+$('print').addEventListener('click',()=>{document.querySelectorAll('textarea').forEach(el=>{el.style.height='auto';el.style.height=el.scrollHeight+'px';});window.print();});
+$('reset').addEventListener('click',()=>$('resetDialog').showModal());$('cancelReset').addEventListener('click',()=>$('resetDialog').close());$('confirmReset').addEventListener('click',()=>{reviews={};persist();render();$('resetDialog').close();});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('saveHtml').click();}});
+window.__review={data:DATA,review,makeHtml,markdown,snapshot};render();if(!storageAvailable)$('saveStatus').textContent='浏览器本地存储不可用，请保存已填写 HTML';
+</script>
+</body>
+</html>

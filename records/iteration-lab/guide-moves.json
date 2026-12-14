@@ -1,0 +1,247 @@
+[
+  {
+    "src": "COMPLEX_UI_ANIMATION_GUIDE.md",
+    "dst": "docs/guides/COMPLEX_UI_ANIMATION_GUIDE.md",
+    "sha256": "06852232a47fc9607b81b397a40ed810bdeb067580eaf11a458b13b1f186b45d"
+  },
+  {
+    "src": "asset-library/STYLE_GUIDE.md",
+    "dst": "docs/guides/STYLE_GUIDE.md",
+    "sha256": "afb376db58499005439c73db5b41e484b34c8f942728b8fe8f4e83e9ecf29ab8"
+  },
+  {
+    "src": "docs/mechanics/README.md",
+    "dst": "docs/guides/design/MECHANICS_INDEX.md",
+    "sha256": "a38a245af66cc58aab4d167f15b454df4ad450aff6fef958ac688eb27d7140e9"
+  },
+  {
+    "src": "docs/mechanics/12-农田地块UI.md",
+    "dst": "docs/guides/design/12-农田地块UI.md",
+    "sha256": "6b8b11b7587a81e2aff686c63b1e3ec29bb197048a5d4994cb4741804d71671a"
+  },
+  {
+    "src": "docs/mechanics/登岛作战设计审阅表-2026-11-04.html",
+    "dst": "docs/guides/design/登岛作战设计审阅表-2026-11-04.html",
+    "sha256": "d9eb5d6edc59bb93946964fc9e6d18e2c3fb484407cedd07182dd7432ef3fff6"
+  },
+  {
+    "src": "game/art_templates/complex_ui/BRIEF.md",
+    "dst": "docs/guides/complex_ui/BRIEF.md",
+    "sha256": "a5d3b59c0e5590806030fcbb94548d4598ffb1cbb13d8568e9490f9a443b04f4"
+  },
+  {
+    "src": "game/art_templates/complex_ui/COLLECTOR_BOX_BRIEF.md",
+    "dst": "docs/guides/complex_ui/COLLECTOR_BOX_BRIEF.md",
+    "sha256": "a4657f8cf3ff0b812bc210ec1b7865bd68a22809c626a9831d612eff5633a45e"
+  },
+  {
+    "src": "game/art_templates/complex_ui/COLLECTOR_DEPTH_BRIEF.md",
+    "dst": "docs/guides/complex_ui/COLLECTOR_DEPTH_BRIEF.md",
+    "sha256": "c623ea03482e99c673882659e9badb26a236ad0b1b550db2da44dd02af7c530b"
+  },
+  {
+    "src": "game/art_templates/complex_ui/COLLECTOR_PROPELLERS_BRIEF.md",
+    "dst": "docs/guides/complex_ui/COLLECTOR_PROPELLERS_BRIEF.md",
+    "sha256": "361d7c33b14b4e362af2fa81d49201198d5b2e730a9b2b01cabe0592465e2b26"
+  },
+  {
+    "src": "game/art_templates/complex_ui/COLLECTOR_SINGLE_TILE_BRIEF.md",
+    "dst": "docs/guides/complex_ui/COLLECTOR_SINGLE_TILE_BRIEF.md",
+    "sha256": "9a77b731ba84fe8f6ee0d287ba3478fcbd83a6a480810cc78a94c16770320ea7"
+  },
+  {
+    "src": "game/art_templates/complex_ui/COLLECTOR_STATES_BRIEF.md",
+    "dst": "docs/guides/complex_ui/COLLECTOR_STATES_BRIEF.md",
+    "sha256": "3fe6525a92f5273824a4850e83a8ac2afd275c60a254aacf5452bd35773e95f7"
+  },
+  {
+    "src": "game/art_templates/complex_ui/COLLECTOR_THRUSTERS_BRIEF.md",
+    "dst": "docs/guides/complex_ui/COLLECTOR_THRUSTERS_BRIEF.md",
+    "sha256": "4d1e715a201111088e33494de1665b7b64ea77988883aba69feb6aad8629c563"
+  },
+  {
+    "src": "game/art_templates/complex_ui/DEVELOPMENT_UI_BRIEF.md",
+    "dst": "docs/guides/complex_ui/DEVELOPMENT_UI_BRIEF.md",
+    "sha256": "7f0e0d7ceb2de3c6054b13e8c6489a5a055df2785705008d7336fbe38ab8e95e"
+  },
+  {
+    "src": "game/art_templates/complex_ui/ENERGY_CONVERSION_ART_BRIEF.md",
+    "dst": "docs/guides/complex_ui/ENERGY_CONVERSION_ART_BRIEF.md",
+    "sha256": "bf752747b39d69672901e4b99bbb76eeb1924b74b6359556afc8865ff82b1886"
+  },
+  {
+    "src": "game/art_templates/complex_ui/ENERGY_CONVERSION_WARM_BRIEF.md",
+    "dst": "docs/guides/complex_ui/ENERGY_CONVERSION_WARM_BRIEF.md",
+    "sha256": "2ca14e9f48740e41d029ba17e1b128168182f3f664a59263d466b3ec19750588"
+  },
+  {
+    "src": "game/art_templates/complex_ui/ENERGY_UI_BRIEF.md",
+    "dst": "docs/guides/complex_ui/ENERGY_UI_BRIEF.md",
+    "sha256": "bf995db88fc120eb59cee3503c0b0879781d07d53d056c5f98c17e7b201ef7cd"
+  },
+  {
+    "src": "game/art_templates/complex_ui/ENGINE_ROOM_CLEAN_BRIEF.md",
+    "dst": "docs/guides/complex_ui/ENGINE_ROOM_CLEAN_BRIEF.md",
+    "sha256": "c43748385bf7cae8c5047a022e3690a10ef04587f7c75f4aec6a9d280ae668fa"
+  },
+  {
+    "src": "game/art_templates/complex_ui/ENGINE_ROOM_EXAMPLE.md",
+    "dst": "docs/guides/complex_ui/ENGINE_ROOM_EXAMPLE.md",
+    "sha256": "3b848682a40518d4283fc533187f0d8ad6d5bbd08855a1bda003798a90fdffac"
+  },
+  {
+    "src": "game/art_templates/complex_ui/EXPLORATION_COLLECTOR_BRIEF.md",
+    "dst": "docs/guides/complex_ui/EXPLORATION_COLLECTOR_BRIEF.md",
+    "sha256": "520878134cad2371c651517ebe9364cb3f4ecd08db72a44fa27e51b220c03ec6"
+  },
+  {
+    "src": "game/art_templates/complex_ui/EXPLORATION_COLLECTOR_SQUARE_BRIEF.md",
+    "dst": "docs/guides/complex_ui/EXPLORATION_COLLECTOR_SQUARE_BRIEF.md",
+    "sha256": "5a117cea480e7102d2d59977f47ee3b7934a24e7653e48a82948d9310008c6c8"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_ART_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_ART_BRIEF.md",
+    "sha256": "f28ed07a453093a8819f05ae820758d98791eca7f4e2b1d035f3b555512da021"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_CONTROL_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_CONTROL_BRIEF.md",
+    "sha256": "485431458816b269aeb093bfa4bf258a8c5ae24d1547419e75eeeaadb81b68d2"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_DIRECTIONS_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_DIRECTIONS_BRIEF.md",
+    "sha256": "ad0a3d4560ad52d77f4d39410269fe268920088919c4759208a18ec0643f0377"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_MODULAR_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_MODULAR_BRIEF.md",
+    "sha256": "2276f8ceb0584ccdc74f357daa77f0d2262d4ce051ec9428d4daac780431bf72"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_OVERLAY_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_OVERLAY_BRIEF.md",
+    "sha256": "9dea96f4ca4e4895ac140bd2934b63317d3e29add8904e9e15102db59495da70"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_SHIP_INTEGRATION_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_SHIP_INTEGRATION_BRIEF.md",
+    "sha256": "9c6d550ffc1f2d100908ab62379bacb46fd67ee66239eff7cad2e1b8caa778dd"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_SHIP_PREVIEW_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_SHIP_PREVIEW_BRIEF.md",
+    "sha256": "0cf5026bf65894e549f2673cdd4ab05feee66b24810ffd030e12315f3d8579a6"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_SPECIAL_TILE_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_SPECIAL_TILE_BRIEF.md",
+    "sha256": "98f93a90521b65d22c6b8dfe013569edb7d8072982898f795968947542107060"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_TILE_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_TILE_BRIEF.md",
+    "sha256": "abaaadbf896aaec376a0a6b7fc2137bc50a0e5262bc96f8a3e8d3e76009d8b16"
+  },
+  {
+    "src": "game/art_templates/complex_ui/HARBOR_TILE_SINGLE_BRIEF.md",
+    "dst": "docs/guides/complex_ui/HARBOR_TILE_SINGLE_BRIEF.md",
+    "sha256": "5f3837961d5c08edf89ba3cab72d3f09e55e969fcfaf583e57bafcc0dfe33797"
+  },
+  {
+    "src": "game/art_templates/complex_ui/INERTIA_BRIEF.md",
+    "dst": "docs/guides/complex_ui/INERTIA_BRIEF.md",
+    "sha256": "16e6dbb966ab51dd8e52e1d14f21517ac5045e4ead49bcece97be88612dc91fe"
+  },
+  {
+    "src": "game/art_templates/complex_ui/ISLAND_LAYOUT_SMOKE_BRIEF.md",
+    "dst": "docs/guides/complex_ui/ISLAND_LAYOUT_SMOKE_BRIEF.md",
+    "sha256": "c7d63a27508affd37656a325d51eabaddc2f6614012dc3a4af0febbb03f53b53"
+  },
+  {
+    "src": "game/art_templates/complex_ui/ISLAND_Y_SORT_BRIEF.md",
+    "dst": "docs/guides/complex_ui/ISLAND_Y_SORT_BRIEF.md",
+    "sha256": "e3ff8180c59b189902673fbc878d745964c45f4ffc6ceec687542fcde7dfe18c"
+  },
+  {
+    "src": "game/art_templates/complex_ui/LEFT_UI_BRIEF.md",
+    "dst": "docs/guides/complex_ui/LEFT_UI_BRIEF.md",
+    "sha256": "a35342f45967af6ed6b009b3ba37c5dccf2c389715d5cca6eccc6d09f2cb8904"
+  },
+  {
+    "src": "game/art_templates/complex_ui/NAVIGATION_BRIEF.md",
+    "dst": "docs/guides/complex_ui/NAVIGATION_BRIEF.md",
+    "sha256": "b24ddfd092a8aa18319000b05aaec456e2f62b867ec241529d21a5bf9aed1e25"
+  },
+  {
+    "src": "game/art_templates/complex_ui/PERFORMANCE_BRIEF.md",
+    "dst": "docs/guides/complex_ui/PERFORMANCE_BRIEF.md",
+    "sha256": "f870a578318062b4f5d6a7546743bb1c12ae9bf1af0932e8e77b0feda8a12cb9"
+  },
+  {
+    "src": "game/art_templates/complex_ui/PRODUCTION_TECH_BRIEF.md",
+    "dst": "docs/guides/complex_ui/PRODUCTION_TECH_BRIEF.md",
+    "sha256": "f48a2f51a21f965175685f6f878f0516ddc1af22a992288ad92d71399ee864ac"
+  },
+  {
+    "src": "game/art_templates/complex_ui/PROMPTS.md",
+    "dst": "docs/guides/complex_ui/PROMPTS.md",
+    "sha256": "a46ad90da4ead721d5d6014a549b7f3c2cc45faf80dec8a64ac6d67ef6cff005"
+  },
+  {
+    "src": "game/art_templates/complex_ui/REAGENT_DRIP_BRIEF.md",
+    "dst": "docs/guides/complex_ui/REAGENT_DRIP_BRIEF.md",
+    "sha256": "910b11d7bd30b4b96f995b6bc275dedb562362b5174fa58b2915cfc3e0c0e3df"
+  },
+  {
+    "src": "game/art_templates/complex_ui/SHIP_DOCKING_BRIEF.md",
+    "dst": "docs/guides/complex_ui/SHIP_DOCKING_BRIEF.md",
+    "sha256": "e09e3b44b5de3039fc0732e882dd8bb9cfdb80dc7f1f03cb3072b468798a010f"
+  },
+  {
+    "src": "game/art_templates/complex_ui/SHIP_RESCUE_BRIEF.md",
+    "dst": "docs/guides/complex_ui/SHIP_RESCUE_BRIEF.md",
+    "sha256": "1e5f3c0dce440f61f41115556b40bcb086ee4ef568797d8ff47e80d36a034dab"
+  },
+  {
+    "src": "game/art_templates/complex_ui/SHIP_STATUS_BRIEF.md",
+    "dst": "docs/guides/complex_ui/SHIP_STATUS_BRIEF.md",
+    "sha256": "9be7d2400166de79c18f3a1ef78a97c03f2f7fad407e894ffda4ff8eafada905"
+  },
+  {
+    "src": "game/art_templates/complex_ui/SHIP_Y_SORT_BRIEF.md",
+    "dst": "docs/guides/complex_ui/SHIP_Y_SORT_BRIEF.md",
+    "sha256": "97b0ec81dad74c66a6deabf3604931c357d0356970642e9c86eade1d6926a8d3"
+  },
+  {
+    "src": "game/art_templates/complex_ui/SINGLE_TILE_INTEGRATION_BRIEF.md",
+    "dst": "docs/guides/complex_ui/SINGLE_TILE_INTEGRATION_BRIEF.md",
+    "sha256": "53e93722859f829139596ce03eecc8c52af35953dcdf33be943dc961eb229ba4"
+  },
+  {
+    "src": "game/art_templates/complex_ui/TECH_UI_BRIEF.md",
+    "dst": "docs/guides/complex_ui/TECH_UI_BRIEF.md",
+    "sha256": "2e9458b42c8efcae8f56a2564b2bc5e72a36c38592ed97d48cdf89279b80ca45"
+  },
+  {
+    "src": "game/SHIP_DOCKING.md",
+    "dst": "docs/guides/mechanics/SHIP_DOCKING.md",
+    "sha256": "e8d9523ef07ce2e46befac3c19aad186deb0713c813ad1357c5d4ecfbf9092b0"
+  },
+  {
+    "src": "game/PRODUCTION_TECH.md",
+    "dst": "docs/guides/mechanics/PRODUCTION_TECH.md",
+    "sha256": "cb72ff38823a0b7d3ff29a38b74ce000268983cc9c2aee4a3d593de3ca76c12f"
+  },
+  {
+    "src": "game/FUTURE_FEATURES.md",
+    "dst": "docs/guides/mechanics/FUTURE_FEATURES.md",
+    "sha256": "09e18ca39bf017a06859cc86f3f63079ac5bb44dc67328a8e3abb7bb5dd15ffb"
+  },
+  {
+    "src": "game/MECHANICS_UPDATE_2026-10-26.md",
+    "dst": "docs/guides/mechanics/MECHANICS_UPDATE_2026-10-26.md",
+    "sha256": "e6e4376f6c74b8d203b90dd24c2a60133cda41dc24bf2a3ee064d9506b8c3c5a"
+  }
+]

@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 592.00 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+ERROR: Front rock hides the hook and cable
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/island_y_sort_test.gd:23)
+       [1] check_contact_pixels (res://tests/island_y_sort_test.gd:176)
+       [2] capture (res://tests/island_y_sort_test.gd:37)
+ERROR: Front rock hides the hook and cable
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/island_y_sort_test.gd:23)
+       [1] check_contact_pixels (res://tests/island_y_sort_test.gd:176)
+       [2] capture (res://tests/island_y_sort_test.gd:37)
+ISLAND Y SORT: 2 failures

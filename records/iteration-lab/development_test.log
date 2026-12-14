@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: docking I allows a shop-island trade session
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:185)
+ERROR: merchant trade relieves resource pressure with an explicit exchange
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:185)
+ERROR: early merchant ore remains available only at a steep 35-to-1 price
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:185)
+ERROR: core and facilities are protected from clipping
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:185)
+ERROR: clipping keeps all remaining tiles connected
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:185)
+DEVELOPMENT TEST: 674 checks, 5 failures

@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+400-tile lookup / 10000 calls: indexed 6.10 ms, linear 272.76 ms; pooled tiles created=1495 reused=1935; journal=1
+MECHANICS UPDATE TEST: 142 checks, 0 failures

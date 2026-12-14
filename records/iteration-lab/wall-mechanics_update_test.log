@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+400-tile lookup / 10000 calls: indexed 5.88 ms, linear 270.64 ms; pooled tiles created=1495 reused=1935; journal=1
+MECHANICS UPDATE TEST: 142 checks, 0 failures

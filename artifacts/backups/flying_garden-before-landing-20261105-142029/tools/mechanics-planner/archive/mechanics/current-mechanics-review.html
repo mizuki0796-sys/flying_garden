@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>flying_garden · 现有机制全量盘点与改动意见表</title>
+  <style>
+    :root {
+      --sky: #d9f1ed;
+      --paper: #fffaf0;
+      --paper-strong: #fffdf8;
+      --ink: #2f352c;
+      --muted: #667064;
+      --line: #d9d7c6;
+      --green: #3f7457;
+      --green-dark: #28513d;
+      --green-soft: #e7f0df;
+      --gold: #c18b2f;
+      --gold-soft: #faedc6;
+      --rose: #a95042;
+      --rose-soft: #f8e2dc;
+      --blue: #4d7391;
+      --blue-soft: #e0edf4;
+      --shadow: 0 14px 40px rgba(64, 75, 55, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(255,255,255,.9) 0 8%, transparent 26%),
+        linear-gradient(180deg, var(--sky) 0 360px, #eef3e7 680px, #f2efe2 100%);
+      font: 14px/1.55 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button, select { cursor: pointer; }
+    a { color: var(--green-dark); text-underline-offset: 3px; }
+
+    .page-shell {
+      width: min(1800px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 38px 30px;
+      border: 1px solid rgba(47, 81, 61, .2);
+      border-radius: 26px;
+      background: rgba(255, 253, 248, .9);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -90px;
+      width: 320px;
+      height: 230px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 28% 58%, #7eaa65 0 5%, transparent 5.6%),
+        radial-gradient(circle at 46% 42%, #98bd73 0 8%, transparent 8.6%),
+        radial-gradient(circle at 66% 63%, #64935d 0 7%, transparent 7.6%),
+        radial-gradient(ellipse at center, rgba(126,170,101,.25) 0 36%, transparent 37%);
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 960px;
+      margin: 0;
+      color: var(--green-dark);
+      font-family: Georgia, "Songti SC", serif;
+      font-size: clamp(29px, 4vw, 49px);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+
+    .hero-copy {
+      max-width: 970px;
+      margin: 15px 0 0;
+      color: #566054;
+      font-size: 15px;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 18px;
+      padding: 7px 11px;
+      border: 1px solid #d9c992;
+      border-radius: 999px;
+      color: #6c572c;
+      background: #fff5d9;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .summary-card {
+      padding: 15px 17px;
+      border: 1px solid rgba(73, 93, 69, .17);
+      border-radius: 15px;
+      background: rgba(255, 253, 248, .86);
+      box-shadow: 0 5px 18px rgba(64, 75, 55, .07);
+    }
+
+    .summary-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-top: 2px;
+      color: var(--green-dark);
+      font: 700 25px/1.2 Georgia, serif;
+    }
+
+    .toolbar {
+      position: sticky;
+      z-index: 20;
+      top: 10px;
+      display: grid;
+      grid-template-columns: minmax(210px, 1.5fr) minmax(150px, .7fr) minmax(150px, .7fr) auto;
+      gap: 10px;
+      align-items: center;
+      margin: 18px 0;
+      padding: 12px;
+      border: 1px solid rgba(73, 93, 69, .19);
+      border-radius: 16px;
+      background: rgba(255, 253, 248, .94);
+      box-shadow: 0 10px 30px rgba(55, 70, 50, .12);
+      backdrop-filter: blur(12px);
+    }
+
+    .field, .select-field {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #cfd4c7;
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fffefa;
+      outline: none;
+    }
+
+    .field { padding: 9px 12px; }
+    .select-field { padding: 8px 32px 8px 10px; }
+    .field:focus, .select-field:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(63, 116, 87, .14);
+    }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+
+    .btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid #bfc8b7;
+      border-radius: 10px;
+      color: var(--green-dark);
+      background: #f7fbf3;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .btn:hover { border-color: var(--green); background: #edf5e8; }
+    .btn.primary { border-color: var(--green-dark); color: white; background: var(--green); }
+    .btn.primary:hover { background: var(--green-dark); }
+    .btn.danger { color: var(--rose); background: #fff8f5; }
+
+    .table-card {
+      overflow: hidden;
+      border: 1px solid rgba(73, 93, 69, .22);
+      border-radius: var(--radius);
+      background: var(--paper-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .table-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #f4f6e9, #fff8e9);
+    }
+
+    .table-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .save-state { color: var(--green); font-weight: 800; white-space: nowrap; }
+
+    .table-scroll { overflow: auto; max-height: calc(100vh - 150px); }
+
+    table {
+      width: 100%;
+      min-width: 1760px;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+
+    col.id { width: 60px; }
+    col.mechanic { width: 175px; }
+    col.status { width: 118px; }
+    col.current { width: 360px; }
+    col.gap { width: 285px; }
+    col.suggestion { width: 310px; }
+    col.opinion { width: 330px; }
+    col.acceptance { width: 260px; }
+    col.action { width: 155px; }
+
+    thead th {
+      position: sticky;
+      z-index: 6;
+      top: 0;
+      padding: 12px 10px;
+      border-bottom: 2px solid #b8bda9;
+      border-right: 1px solid #dedfd4;
+      color: #435043;
+      background: #eef1e5;
+      font-size: 12px;
+      line-height: 1.3;
+      text-align: left;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 13px 10px;
+      border-bottom: 1px solid #e5e3d8;
+      border-right: 1px solid #eeeae0;
+      background: #fffdf8;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td { background: #fcfbf3; }
+    tbody tr:hover td { background: #fff8df; }
+    tbody tr.is-planned td { background: #f7f9eb; }
+
+    th:first-child, td:first-child {
+      position: sticky;
+      z-index: 5;
+      left: 0;
+      text-align: center;
+      box-shadow: 1px 0 0 #dedfd4;
+    }
+
+    thead th:first-child { z-index: 9; background: #e7ecdc; }
+    tbody tr:nth-child(even) td:first-child { background: #f7f8ed; }
+    tbody tr:hover td:first-child { background: #fff2c9; }
+    tbody tr.is-planned td:first-child { background: #edf3df; }
+
+    .mechanic-id {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 9px;
+      color: white;
+      background: var(--green-dark);
+      font: 700 14px/1 Georgia, serif;
+    }
+
+    .group-name {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .06em;
+    }
+
+    .mechanic-name { color: var(--green-dark); font-size: 15px; font-weight: 850; line-height: 1.35; }
+
+    .source-links { margin-top: 8px; font-size: 11px; }
+    .source-links a { display: inline-block; margin: 0 7px 3px 0; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .implemented { border-color: #a9c8ae; color: #2d6c45; background: #e5f2e5; }
+    .partial { border-color: #d9c27b; color: #8a671e; background: #fff3cd; }
+    .missing { border-color: #d8aaa1; color: #984638; background: #fbe5df; }
+    .support { border-color: #abc5d3; color: #456e89; background: #e5f1f7; }
+
+    .cell-list { margin: 0; padding-left: 17px; }
+    .cell-list li + li { margin-top: 5px; }
+    .muted { color: var(--muted); }
+
+    .edit-area {
+      display: block;
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      padding: 10px;
+      border: 1px solid #cdd4c7;
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fffffb;
+      line-height: 1.55;
+      outline: none;
+    }
+
+    .edit-area::placeholder { color: #92988f; }
+    .row-controls { display: grid; gap: 8px; }
+
+    .check-label {
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+      padding: 8px;
+      border: 1px solid #d7dbcf;
+      border-radius: 9px;
+      background: #fbfcf6;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .check-label input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--green); }
+    .empty-row td { padding: 40px; color: var(--muted); text-align: center; }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .info-card {
+      padding: 20px;
+      border: 1px solid rgba(73, 93, 69, .18);
+      border-radius: 16px;
+      background: rgba(255, 253, 248, .9);
+    }
+
+    .info-card h2 { margin: 0 0 8px; color: var(--green-dark); font: 700 18px/1.3 Georgia, "Songti SC", serif; }
+    .info-card p, .info-card ul { margin: 7px 0 0; }
+    .info-card ul { padding-left: 19px; }
+    .legend-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+
+    dialog {
+      width: min(620px, calc(100% - 30px));
+      border: 1px solid #bfc8b7;
+      border-radius: 16px;
+      color: var(--ink);
+      background: var(--paper-strong);
+      box-shadow: 0 24px 90px rgba(24, 35, 27, .3);
+    }
+
+    dialog::backdrop { background: rgba(25, 36, 28, .48); backdrop-filter: blur(3px); }
+    dialog h2 { margin: 0 0 8px; color: var(--green-dark); }
+    dialog p { color: var(--muted); }
+    dialog .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+    .toast {
+      position: fixed;
+      z-index: 50;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(420px, calc(100% - 40px));
+      padding: 11px 15px;
+      border-radius: 11px;
+      color: white;
+      background: var(--green-dark);
+      box-shadow: 0 12px 30px rgba(24, 35, 27, .25);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: .2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1120px) {
+      .summary-grid { grid-template-columns: repeat(3, 1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .button-row { justify-content: flex-start; grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 680px) {
+      .page-shell { width: min(100% - 18px, 1800px); padding-top: 10px; }
+      .hero { padding: 24px 20px; border-radius: 18px; }
+      .hero::after { display: none; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { position: static; grid-template-columns: 1fr; }
+      .button-row { grid-column: auto; }
+      .legend { grid-template-columns: 1fr; }
+      .table-heading { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media print {
+      body { background: white; font-size: 10px; }
+      .page-shell { width: 100%; padding: 0; }
+      .hero { padding: 16px; box-shadow: none; }
+      .toolbar, .button-row, .toast, dialog { display: none !important; }
+      .summary-grid { grid-template-columns: repeat(5, 1fr); }
+      .table-card { overflow: visible; box-shadow: none; }
+      .table-scroll { overflow: visible; max-height: none; }
+      table { min-width: 0; table-layout: auto; }
+      thead th, th:first-child, td:first-child { position: static; }
+      .edit-area { min-height: 70px; border-color: #aaa; }
+      col.current, col.gap, col.suggestion, col.opinion { width: auto; }
+      col.acceptance, col.action { width: 12%; }
+      .legend { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">Mechanics audit · 2026-10-22</p>
+      <h1>现有机制全量盘点与改动意见表</h1>
+      <p class="hero-copy">按当前 Godot 代码、配置和自动测试重新核对 17 项正式机制。表内明确区分已经实装的行为、尚缺的环节和可讨论的调整方向；右侧填写区可直接记录下一轮要改什么、为什么改以及怎样算完成。</p>
+      <span class="hero-note">以代码为准 · 本地自动保存 · 不会改动游戏</span>
+    </section>
+
+    <section class="summary-grid" aria-label="机制统计">
+      <article class="summary-card"><span>机制总数</span><strong id="totalCount">17</strong></article>
+      <article class="summary-card"><span>已实装原型</span><strong id="implementedCount">0</strong></article>
+      <article class="summary-card"><span>部分实装</span><strong id="partialCount">0</strong></article>
+      <article class="summary-card"><span>未实装</span><strong id="missingCount">0</strong></article>
+      <article class="summary-card"><span>已填写意见</span><strong id="reviewedCount">0 / 17</strong></article>
+    </section>
+
+    <section class="toolbar" aria-label="筛选与导出">
+      <input class="field" id="searchInput" type="search" placeholder="搜索机制、现状、缺口或建议…" aria-label="搜索机制">
+      <select class="select-field" id="statusFilter" aria-label="按实现状态筛选">
+        <option value="全部">全部实现状态</option>
+        <option value="已实装原型">已实装原型</option>
+        <option value="部分实装">部分实装</option>
+        <option value="未实装">未实装</option>
+        <option value="工程支撑">工程支撑</option>
+      </select>
+      <select class="select-field" id="planFilter" aria-label="按评审状态筛选">
+        <option value="全部">全部评审状态</option>
+        <option value="待填写">待填写意见</option>
+        <option value="已填写">已填写意见</option>
+        <option value="已纳入">已纳入下一轮</option>
+      </select>
+      <div class="button-row">
+        <button class="btn primary" id="exportMarkdownBtn" type="button">导出 Markdown</button>
+        <button class="btn" id="exportJsonBtn" type="button">导出 JSON</button>
+        <button class="btn" id="copyBtn" type="button">复制已选意见</button>
+        <button class="btn" id="printBtn" type="button">打印</button>
+        <button class="btn danger" id="resetBtn" type="button">清空填写</button>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-heading">
+        <p><strong id="visibleCount">17</strong> 项可见；横向滚动可查看和填写完整意见。点击源码依据可回到对应实现。</p>
+        <span class="save-state" id="saveState" role="status" aria-live="polite">浏览器本地自动保存</span>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="机制评审表格，可横向滚动">
+        <table>
+          <colgroup>
+            <col class="id"><col class="mechanic"><col class="status"><col class="current"><col class="gap"><col class="suggestion"><col class="opinion"><col class="acceptance"><col class="action">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>机制</th>
+              <th>实现状态</th>
+              <th>当前代码中的实际机制</th>
+              <th>现有缺口 / 风险</th>
+              <th>建议优先讨论的方向</th>
+              <th>我的更改意见</th>
+              <th>期望结果 / 验收方式</th>
+              <th>处理决定</th>
+            </tr>
+          </thead>
+          <tbody id="mechanicsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="legend">
+      <article class="info-card">
+        <h2>如何使用这张表</h2>
+        <ul>
+          <li>先在“我的更改意见”写清要保留、删除或修改的规则。</li>
+          <li>在“期望结果”写可试玩或可测试的完成标准，减少实施歧义。</li>
+          <li>勾选“纳入下一轮”并设置优先级；“复制已选意见”只汇总这些条目。</li>
+          <li>所有填写保存在当前浏览器；换电脑或清除浏览器数据前请导出 JSON。</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h2>状态口径</h2>
+        <p>状态来自 2026-10-22 的仓库代码审计，不把仅存在于设计稿中的规则算作已完成。</p>
+        <div class="legend-tags">
+          <span class="tag implemented">已实装原型</span>
+          <span class="tag partial">部分实装</span>
+          <span class="tag missing">未实装</span>
+          <span class="tag support">工程支撑</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="resetDialog">
+    <h2>清空全部填写内容？</h2>
+    <p>这会删除 17 项机制中的自定义意见、验收标准、优先级与“纳入下一轮”选择。机制盘点原文不会改变。</p>
+    <div class="dialog-actions">
+      <button class="btn" id="cancelResetBtn" type="button">取消</button>
+      <button class="btn danger" id="confirmResetBtn" type="button">确认清空</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "flying_garden_current_mechanics_review_v1";
+    const AUDIT_DATE = "2026-10-22";
+
+    const mechanics = [
+      {
+        id: "01", group: "A · 核心操控", name: "浮岛移动与镜头", status: "已实装原型",
+        current: [
+          "WASD / 方向键持续施加推力；加速度按推力 ÷ 有效质量计算，地块越多越笨重。",
+          "线性阻力与 0.9 倍被动制动力共同减速；初始岛 0→80% 极速约 7–12 秒，松键约 3.5–5.5 秒停下。",
+          "上帝视角带 0.3 秒速度前瞻；聚焦视角锁定岛屿，可中键拖拽、边缘滚动、滚轮缩放。",
+          "M 打开天空地图，点击设目的地、Enter 启航；自动驾驶会巡航、提前制动、避障/等待，到达后停车，WASD 或 Esc 可接管。",
+          "世界无硬边界；离出生点横向或纵向超过 75 格后显示云海并把限速降至 50%。"
+        ],
+        gaps: [
+          "键鼠以外的手柄、触屏操作尚未接入。",
+          "视觉地块为 80×64 px，但移动参数的 1 tile=32 px，距离口径容易混淆。",
+          "引擎等级与惯性阻尼变量已留接口，但没有玩家可操作的升级流程。"
+        ],
+        suggestion: [
+          "先试玩确认“笨重但可预测”的目标手感，再决定加速、松键制动和软边界是否保留。",
+          "统一“逻辑格 / 视觉地块”的距离定义，并让 HUD 使用同一口径。",
+          "补一轮大岛（约 50/100/200 格）操控基准测试。"
+        ],
+        sources: [["移动参数", "../../game/data/movement_settings.tres"], ["移动/镜头实现", "../../game/scripts/main.gd"]]
+      },
+      {
+        id: "02", group: "A · 核心操控", name: "能源系统", status: "已实装原型",
+        current: [
+          "基础上限 150 E，能源不会自然恢复；移动 2 E/s、推进额外 3 E/s、自动驾驶额外 4 E/s，均乘质量系数。",
+          "急停消耗 25 E×质量系数；抓钩发射 8 E×质量系数，负载回收持续耗能。",
+          "R 键优先消耗能源作物恢复 35 E，否则消耗水稻恢复 15 E。",
+          "能源为 0 时移动、抓钩和自动驾驶停用，但播种、成长与收获仍可进行。"
+        ],
+        gaps: [
+          "能源为 0 且无种子/作物时缺少明确的防软锁救济。",
+          "移动持续耗能采用“剩多少扣多少”，与一次性动作的整笔门禁规则不完全一致。",
+          "HUD 只显示余额，缺少预计续航、当前耗能来源和行动成本预览。"
+        ],
+        suggestion: [
+          "确认能源要制造路线抉择还是主要限制频繁操作，并据此调整消耗结构。",
+          "增加一次低效率应急产能或无资源兜底任务，避免极端死局。",
+          "在操作前展示抓钩、急停与自动驾驶的预估成本。"
+        ],
+        sources: [["能源参数", "../../game/data/movement_settings.tres"], ["能源结算", "../../game/scripts/main.gd"]]
+      },
+      {
+        id: "03", group: "A · 核心操控", name: "抓钩采集", status: "已实装原型",
+        current: [
+          "1/Q 选抓钩，鼠标左键朝光标方向发射，右键提前收回；基础射程 10 逻辑格。",
+          "状态链完整：待机→伸出→落空下垂/命中→回收→结算；落空净消耗 5 E。",
+          "命中负载后，回收速度按负重下降，持续消耗 4 E/s + 0.15 E/s×负载质量，再乘主岛质量系数。",
+          "普通物资包含金币箱/旧齿轮/漂流桶，价值 28/20/16 金币、重量不同，回收后约 7 秒原地重生。"
+        ],
+        gaps: [
+          "没有瞄准预览、命中候选高亮或绳索张力反馈，远距离判断偏弱。",
+          "普通物资快速原地重生会弱化探索价值，也可能被定点刷取。",
+          "抓钩科技等级尚未接入，音效仅为简单合成提示音。"
+        ],
+        suggestion: [
+          "优先确定“纯技巧无辅助”还是“轻度辅助瞄准”，再做命中反馈。",
+          "把普通物资改成航区持久消耗或更长、可见的刷新机制。",
+          "增加绳索颜色/抖动来表达负重与能耗风险。"
+        ],
+        sources: [["抓钩状态机", "../../game/scripts/main.gd"], ["抓钩参数", "../../game/data/movement_settings.tres"], ["物资生成", "../../game/scripts/world_layout.gd"]]
+      },
+      {
+        id: "04", group: "B · 经营循环", name: "农田与作物", status: "已实装原型",
+        current: [
+          "主岛中央固定 3×3 农田，共 9 格；水稻与番茄按格子交替预设。",
+          "2/F 选种植工具；空地点击消耗 1 种子，作物基础 12 秒成熟，并显示 5 阶段贴图。",
+          "成熟后点击获得 18 金币、返还 1 种子，并存入 1 份对应可产能作物。",
+          "生长不耗能；天气倍率会实时改变成长速度。"
+        ],
+        gaps: [
+          "玩家不能选择作物；水稻和番茄除产能值外几乎没有种植差异。",
+          "种子收获时全额返还，使种子不构成长期经营成本。",
+          "农田数组与中心 9 格写死，扩岛后不能新增、移动或改造农田。"
+        ],
+        suggestion: [
+          "先确定作物选择方式与两种作物的角色差异（口粮/能源/售价/天气偏好）。",
+          "把农田绑定到地块数据，支持扩岛带来的可建造农田。",
+          "把 12 秒成熟保留为测试节奏，正式数值交给数据配置。"
+        ],
+        sources: [["播种/收获", "../../game/scripts/main.gd"], ["作物贴图", "../../game/assets/original/flying_garden_v1/rice_growth_5stage.png"]]
+      },
+      {
+        id: "05", group: "B · 经营循环", name: "环境区域", status: "已实装原型",
+        current: [
+          "世界确定性生成移动天气区：阳光、雨水、风暴；每个区域有半径、颜色、移动速度和生长倍率。",
+          "阳光 ×1.35、雨水 ×2.0、风暴 ×0.55；浮岛中心进入区域后立即生效。",
+          "主视图以半透明色圈显示；天空地图显示天气范围，预警系统开启时绘制未来 60 秒移动线。"
+        ],
+        gaps: [
+          "环境区目前只改作物速度，风暴没有碰撞、损坏或资源收益等风险回报。",
+          "多个天气重叠时由数组中最后命中的区域生效，没有组合或优先级规则。",
+          "缺少天气持续时间、消散/生成提示和路线预测的精确信息。"
+        ],
+        suggestion: [
+          "为每种天气增加一个清晰收益和一个可规避风险，避免只是倍率色圈。",
+          "明确重叠规则，并在观察卡中显示进入/离开的预计时间。",
+          "用可读图标与边缘动画替代单纯色罩，兼顾色觉无障碍。"
+        ],
+        sources: [["天气生成", "../../game/scripts/world_layout.gd"], ["天气更新/绘制", "../../game/scripts/main.gd"]]
+      },
+      {
+        id: "06", group: "B · 经营循环", name: "碰撞、耐久与损失", status: "部分实装",
+        current: [
+          "速度达到 35 px/s 后与荒岛重叠会触发碰撞；2 秒内不会重复结算。",
+          "固定损失 18 E 和 8 金币，主岛位移 45 px、速度反向并保留 35%，荒岛被推开 65 px。",
+          "4 逻辑格内有屏幕边缘方向箭头与距离越近越频繁的 1 kHz 提示音；自动驾驶会绕行或等待。",
+          "碰撞会立即中断自动驾驶。",
+          "空格急停按质量消耗约 25 E，以 10 倍制动力刹车，并触发 0.3 秒控制僵直、8 秒工人减速、屏震和最多 8 份未收获作物损失。"
+        ],
+        gaps: [
+          "没有耐久、地块损坏、维修流程；损失与撞击速度、质量和方向无关。",
+          "直接扣能源没有发出 energy_changed 信号，系统接口存在不一致。",
+          "碰撞缺少专属屏震、闪烁、音色与受损位置反馈。"
+        ],
+        suggestion: [
+          "先决定“轻惩罚”还是“可损坏地块”的长期风险，再设计维修闭环。",
+          "损失至少按相对速度分档，并为低速擦碰设置无损或小损阈值。",
+          "统一通过能源接口结算，补自动测试覆盖高速、低速与冷却期。"
+        ],
+        sources: [["碰撞与预警", "../../game/scripts/main.gd"], ["移动参数", "../../game/data/movement_settings.tres"]]
+      },
+      {
+        id: "07", group: "C · 岛屿扩张", name: "岛屿合并", status: "已实装原型",
+        current: [
+          "林地、矿石、沙地、草甸小岛由 3–4 个独立地块组成，可被抓钩命中和拖回。",
+          "世界以 640 px 航区确定性生成，并保持周边 11×11 航区活跃；远航仍持续出现小岛、物资与稀疏天气。",
+          "距离主岛边缘 ≤1.5 逻辑格时进入 2 秒工人固定阶段；急停混乱期间固定速度减半。",
+          "系统寻找不重叠且保持边连接、最接近拖入方向的网格位置并自动拼接。",
+          "原地形与设施保留，地块数、质量、岛屿边界和聚焦平移范围随之更新；已合并小岛不再重生。"
+        ],
+        gaps: [
+          "玩家不能预览、旋转、改选落点或取消已经进入固定阶段的合并。",
+          "自动选位可能造成难以修正的岛形；没有拆除、移动地块或撤销机制。",
+          "新增地形只有质量和视觉意义，树木/矿石尚无生产用途。"
+        ],
+        suggestion: [
+          "加入半透明网格预览与确认步骤，提供旋转和 2–3 个候选位置。",
+          "决定是否允许一次免费撤销，避免扩张决策因误操作永久污染岛形。",
+          "把树木、矿石地块接入资源系统后再调整各岛型稀有度。"
+        ],
+        sources: [["拼接算法", "../../game/scripts/main.gd"], ["地块数据", "../../game/scripts/island_tiles.gd"], ["岛屿测试", "../../game/tests/island_test.gd"]]
+      },
+      {
+        id: "08", group: "C · 岛屿扩张", name: "产业协同", status: "未实装",
+        current: [
+          "当前没有相邻地块、作物、设施或岛型之间的产量/速度/售价加成。",
+          "设施和地形已经以每格 kind/facility 数据保存，可作为后续邻接判断的基础。"
+        ],
+        gaps: [
+          "缺少协同定义、可视化、叠加上限、重算时机和数值配置。",
+          "在生产链和资源用途未定之前直接做协同，容易形成没有决策意义的百分比堆叠。"
+        ],
+        suggestion: [
+          "后于生产链落地；先做 3 个可一眼看懂的组合，例如水源邻接农田、动力邻接加工、同类地形成片。",
+          "预览合并位置时同步显示将新增/失去的协同，强化空间规划。"
+        ],
+        sources: [["地块数据基础", "../../game/scripts/island_tiles.gd"], ["机制目录", "../../docs/mechanics/README.md"]]
+      },
+      {
+        id: "09", group: "D · 经济系统", name: "商品生产链", status: "未实装",
+        current: [
+          "作物收获后直接获得 18 金币，同时进入水稻/能源作物库存；普通漂流物直接兑换金币。",
+          "没有加工设施、配方、加工时间、成品库存、订单或主动销售操作。"
+        ],
+        gaps: [
+          "直接收获即变现，使库存与设施难以形成经营决策。",
+          "现有三座小屋主要是视觉和功能入口，尚未形成输入—加工—输出链。"
+        ],
+        suggestion: [
+          "从一条最短链开始：作物→设施加工→成品→交付订单，先验证等待、库存和售价是否有趣。",
+          "把直接售卖设为低价兜底，加工提供更高毛利但占用时间/能源。"
+        ],
+        sources: [["当前收获结算", "../../game/scripts/main.gd"], ["机制目录", "../../docs/mechanics/README.md"]]
+      },
+      {
+        id: "10", group: "D · 经济系统", name: "经济与理财规则", status: "部分实装",
+        current: [
+          "开局 78 金币；每次收获 +18，普通物资 +16/+20/+28，碰撞维修费 -8。",
+          "目标要求金币达到 200；金币当前没有商店、升级或其他支出入口。",
+          "水稻同时可做口粮概念与能源，但现版只有能源用途。"
+        ],
+        gaps: [
+          "没有稳定的成本结构、购买决策、价格波动、现金流、利息或失败保护。",
+          "金币只增不减（除碰撞）且缺少消费价值，200 金目标主要是重复操作计数。"
+        ],
+        suggestion: [
+          "先定义金币的 3 个核心去向：扩张/效率/风险保护，再平衡收入。",
+          "用每局收支流水展示“赚了多少、为什么亏、投入多久回本”，再决定是否加入利息等高级概念。",
+          "不要在生产链确定前引入复杂动态市场。"
+        ],
+        sources: [["经济结算", "../../game/scripts/main.gd"], ["物资价值", "../../game/scripts/world_layout.gd"]]
+      },
+      {
+        id: "11", group: "D · 经济系统", name: "理财提示与复盘", status: "未实装",
+        current: [
+          "已有上下文观察卡、短时操作提示和目标完成提示。",
+          "没有机会成本、风险、现金流、复利等概念提示，也没有单局结算/复盘页面。"
+        ],
+        gaps: [
+          "当前提示只解释“怎么操作”，不解释“这个决定造成了什么结果”。",
+          "缺少可供复盘使用的决策与收支事件日志。"
+        ],
+        suggestion: [
+          "先记录关键事件：播种成本、能源消耗、碰撞损失、加工收益、升级投入。",
+          "提示采用事后轻量卡片，不暂停操作；局末只展示 3 个最有影响的决策。",
+          "把专业术语放在玩家已经经历对应结果之后再解释。"
+        ],
+        sources: [["当前提示 UI", "../../game/scripts/main.gd"], ["机制目录", "../../docs/mechanics/README.md"]]
+      },
+      {
+        id: "12", group: "E · 体验表达", name: "UI 与交互", status: "已实装原型",
+        current: [
+          "固定 1152×648 画布；顶部显示金币/能源/种子/作物库存/时间/天气/目标。",
+          "左侧导航卡显示地块、质量、速度、视角、驾驶状态与坐标；右侧观察卡随鼠标目标变化。",
+          "底部工具栏切换抓钩/种植；天空地图、低能源遮罩、方向预警、通知和试玩引导均已实现。",
+          "键盘与按钮可完成主要操作，界面采用原创像素农场视觉资产。"
+        ],
+        gaps: [
+          "主要布局使用固定坐标和尺寸，小窗口、超宽屏、高 DPI 与移动端适配未完成。",
+          "缺少手柄焦点、键位提示切换、字幕/音量、色觉模式和字号设置。",
+          "提示信息共用单一 notice 区域，连续事件可能互相覆盖。"
+        ],
+        suggestion: [
+          "先锁定 Windows 键鼠首发分辨率，再做锚点化和最小窗口回归测试。",
+          "把提示拆成即时反馈、持续状态和历史记录三层，减少信息被覆盖。",
+          "为能源、天气、预警同时提供文字/形状，不只依赖颜色。"
+        ],
+        sources: [["HUD/交互", "../../game/scripts/main.gd"], ["输入映射", "../../game/project.godot"]]
+      },
+      {
+        id: "13", group: "E · 体验表达", name: "任务、升级与解锁", status: "部分实装",
+        current: [
+          "Demo 复合目标为：金币达到 200、收获 2 次、回收 3 件物资；三项同时完成后提示通关。",
+          "引擎等级、惯性阻尼等级与自动驾驶/预警解锁变量已存在。",
+          "当前自动驾驶与预警默认解锁；没有购买、任务奖励、等级、科技树或阶段内容门控。"
+        ],
+        gaps: [
+          "目标只是试玩检查表，没有阶段奖励和后续目标。",
+          "升级变量没有 UI、成本、数据配置与存档，无法形成成长。"
+        ],
+        suggestion: [
+          "把首次循环拆成 3–4 个短任务：播种→产能→抓取→合岛，每步解锁一个工具或功能。",
+          "先实现引擎、储能、抓钩三条短升级线，再评估自动驾驶等功能型科技。",
+          "所有升级必须在 HUD 中显示前后数值变化。"
+        ],
+        sources: [["目标/解锁变量", "../../game/scripts/main.gd"], ["机制目录", "../../docs/mechanics/README.md"]]
+      },
+      {
+        id: "14", group: "F · 工程支撑", name: "数据配置", status: "部分实装",
+        current: [
+          "移动、能源、镜头、自动驾驶、预警与抓钩的主要数值已迁移到 MovementSettings Resource。",
+          "世界航区、天气、物资和地块质量分别集中在 world_layout.gd / island_tiles.gd。",
+          "作物收益、碰撞损失、任务目标、刷新时间等仍写死在 main.gd。"
+        ],
+        gaps: [
+          "配置分散在 .tres 与多个脚本常量中，无法整体做平衡表或版本对比。",
+          "缺少数值约束、版本号、迁移策略和配置级自动校验。"
+        ],
+        suggestion: [
+          "按系统拆 Resource：作物、物资、天气、经济、任务；main.gd 只读取和执行。",
+          "为每份配置增加 id、显示名、默认值范围与校验测试。",
+          "数据化不必等所有设计结束，可优先迁移反复调参的数值。"
+        ],
+        sources: [["移动 Resource", "../../game/scripts/movement_settings.gd"], ["配置实例", "../../game/data/movement_settings.tres"], ["主逻辑", "../../game/scripts/main.gd"]]
+      },
+      {
+        id: "15", group: "F · 工程支撑", name: "存档与设置", status: "未实装",
+        current: [
+          "当前游戏进度只存在于运行时内存；关闭后从头开始。",
+          "没有自动/手动存档、版本迁移、音量、语言、窗口模式、键位与辅助功能设置。"
+        ],
+        gaps: [
+          "世界分区与已合并岛屿虽能在单次运行内保持，但没有序列化格式。",
+          "越晚确定稳定 ID 和存档结构，后续地块/任务/升级迁移成本越高。"
+        ],
+        suggestion: [
+          "先做一个开发存档：玩家资源、岛屿地块、航区变化、作物、任务与设置分区保存。",
+          "存档带 schema_version，并保留最近一次可恢复备份。",
+          "设置与进度分文件，允许重开游戏但保留用户偏好。"
+        ],
+        sources: [["工程配置", "../../game/project.godot"], ["运行时状态", "../../game/scripts/main.gd"]]
+      },
+      {
+        id: "16", group: "E · 体验表达", name: "音效、动画与打磨", status: "部分实装",
+        current: [
+          "抓钩、自动驾驶启动、预警、急停和视角切换会实时合成简短单音提示。",
+          "急停有 0.3 秒屏震；抓岛有 3 名工人、2 秒固定进度动画；抓钩、云层和作物阶段均有程序绘制/贴图反馈。",
+          "低能源文字遮罩、预警箭头和天气色圈提供基础视觉反馈。"
+        ],
+        gaps: [
+          "没有背景音乐、环境循环、混音总线、音量设置、字幕策略或完整事件音效。",
+          "合成音色相近，难以形成事件识别；缺少粒子、受击和收获动效。",
+          "worker_slow_time 只影响合岛固定速度，没有表现工人效率下降的其他行为。"
+        ],
+        suggestion: [
+          "先建立事件—反馈清单和 SFX/UI/环境三条总线，再替换临时单音。",
+          "优先打磨高频循环：播种、成熟、收获、发射、命中、结算、碰撞。",
+          "保留程序合成方向，但用不同包络/噪声/音高轮廓区分事件。"
+        ],
+        sources: [["音效/绘制", "../../game/scripts/main.gd"], ["美术说明", "../../game/THIRD_PARTY_NOTICES.md"]]
+      },
+      {
+        id: "17", group: "F · 工程支撑", name: "测试与导出", status: "工程支撑",
+        current: [
+          "已有 smoke_test.gd：覆盖资源加载、农田、作物、抓钩、移动、能源、质量惯性、制动、软边界、视角、自动驾驶、急停与零能源门禁。",
+          "已有 island_test.gd：覆盖 25 格初始岛、生成密度、可达小岛、完整合岛、质量/连通/不重叠、跨航区引用与合并持久性。",
+          "仓库保存多张实机预览和测试日志；项目目标为 Godot 4.7。"
+        ],
+        gaps: [
+          "未见正式 export_presets.cfg 或可分发构建产物。",
+          "天气重叠、碰撞分支、地图交互、UI 自适应、存档和长时间稳定性尚无自动覆盖。",
+          "测试主要直接调用内部函数，对真实输入与渲染回归覆盖有限。"
+        ],
+        suggestion: [
+          "先确定 Windows 首发还是 Windows+Web，再建立可重复导出流程。",
+          "每完成一项机制，同时补一个回归用例和一张关键画面预览。",
+          "增加 10 分钟模拟运行、航区往返和大岛性能基准。"
+        ],
+        sources: [["冒烟测试", "../../game/tests/smoke_test.gd"], ["地块测试", "../../game/tests/island_test.gd"], ["运行说明", "../../game/README.md"]]
+      }
+    ];
+
+    const state = loadState();
+    const elements = {
+      body: document.getElementById("mechanicsBody"),
+      search: document.getElementById("searchInput"),
+      status: document.getElementById("statusFilter"),
+      plan: document.getElementById("planFilter"),
+      reviewed: document.getElementById("reviewedCount"),
+      visible: document.getElementById("visibleCount"),
+      save: document.getElementById("saveState"),
+      toast: document.getElementById("toast"),
+      resetDialog: document.getElementById("resetDialog")
+    };
+
+    function emptyReview() {
+      return { opinion: "", acceptance: "", priority: "P1", decision: "待讨论", planned: false };
+    }
+
+    function loadState() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return { reviews: stored.reviews && typeof stored.reviews === "object" ? stored.reviews : {} };
+      } catch (_error) {
+        return { reviews: {} };
+      }
+    }
+
+    function getReview(id) {
+      return { ...emptyReview(), ...(state.reviews[id] || {}) };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ auditDate: AUDIT_DATE, reviews: state.reviews }));
+      elements.save.textContent = "已保存 · " + new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+      updateSummary();
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>'"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+    }
+
+    function listHtml(items) {
+      return `<ul class="cell-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+    }
+
+    function statusClass(status) {
+      return ({ "已实装原型": "implemented", "部分实装": "partial", "未实装": "missing", "工程支撑": "support" })[status] || "support";
+    }
+
+    function sourceHtml(sources) {
+      return `<div class="source-links"><span class="muted">源码依据：</span>${sources.map(([label, href]) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join("")}</div>`;
+    }
+
+    function isReviewed(review) {
+      return Boolean(review.opinion.trim() || review.acceptance.trim() || review.planned || review.decision !== "待讨论" || review.priority !== "P1");
+    }
+
+    function matchesFilters(item) {
+      const review = getReview(item.id);
+      const query = elements.search.value.trim().toLocaleLowerCase("zh-CN");
+      const haystack = [item.id, item.group, item.name, item.status, ...item.current, ...item.gaps, ...item.suggestion, review.opinion, review.acceptance].join(" ").toLocaleLowerCase("zh-CN");
+      const searchMatch = !query || haystack.includes(query);
+      const statusMatch = elements.status.value === "全部" || item.status === elements.status.value;
+      let planMatch = true;
+      if (elements.plan.value === "待填写") planMatch = !isReviewed(review);
+      if (elements.plan.value === "已填写") planMatch = isReviewed(review);
+      if (elements.plan.value === "已纳入") planMatch = review.planned;
+      return searchMatch && statusMatch && planMatch;
+    }
+
+    function renderTable() {
+      const visibleItems = mechanics.filter(matchesFilters);
+      elements.visible.textContent = visibleItems.length;
+      if (!visibleItems.length) {
+        elements.body.innerHTML = `<tr class="empty-row"><td colspan="9">没有符合当前筛选条件的机制。</td></tr>`;
+        return;
+      }
+      elements.body.innerHTML = visibleItems.map(item => {
+        const review = getReview(item.id);
+        return `
+          <tr data-row-id="${item.id}" class="${review.planned ? "is-planned" : ""}">
+            <td><span class="mechanic-id">${item.id}</span></td>
+            <td>
+              <span class="group-name">${escapeHtml(item.group)}</span>
+              <div class="mechanic-name">${escapeHtml(item.name)}</div>
+              ${sourceHtml(item.sources)}
+            </td>
+            <td><span class="tag ${statusClass(item.status)}">${escapeHtml(item.status)}</span></td>
+            <td>${listHtml(item.current)}</td>
+            <td>${listHtml(item.gaps)}</td>
+            <td>${listHtml(item.suggestion)}</td>
+            <td><textarea class="edit-area" data-field="opinion" data-id="${item.id}" placeholder="例如：保留当前惯性；把松键停止时间缩短到 3 秒；增加手柄输入……">${escapeHtml(review.opinion)}</textarea></td>
+            <td><textarea class="edit-area" data-field="acceptance" data-id="${item.id}" placeholder="例如：初始岛松键后 2.5–3.5 秒完全停止；50 格岛仍可稳定转向……">${escapeHtml(review.acceptance)}</textarea></td>
+            <td>
+              <div class="row-controls">
+                <label class="check-label"><input type="checkbox" data-field="planned" data-id="${item.id}" ${review.planned ? "checked" : ""}> 纳入下一轮</label>
+                <select class="select-field" data-field="priority" data-id="${item.id}" aria-label="${escapeHtml(item.name)}优先级">
+                  ${["P0", "P1", "P2", "暂缓"].map(value => `<option ${review.priority === value ? "selected" : ""}>${value}</option>`).join("")}
+                </select>
+                <select class="select-field" data-field="decision" data-id="${item.id}" aria-label="${escapeHtml(item.name)}处理决定">
+                  ${["待讨论", "保留现状", "需要修改", "重新设计", "暂不处理"].map(value => `<option ${review.decision === value ? "selected" : ""}>${value}</option>`).join("")}
+                </select>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+      bindRowEditors();
+    }
+
+    function bindRowEditors() {
+      elements.body.querySelectorAll("[data-field]").forEach(control => {
+        const eventName = control.matches("textarea") ? "input" : "change";
+        control.addEventListener(eventName, () => {
+          const id = control.dataset.id;
+          const review = getReview(id);
+          review[control.dataset.field] = control.type === "checkbox" ? control.checked : control.value;
+          state.reviews[id] = review;
+          const row = control.closest("tr");
+          if (row) row.classList.toggle("is-planned", review.planned);
+          saveState();
+        });
+      });
+    }
+
+    function updateSummary() {
+      const statusCounts = mechanics.reduce((acc, item) => ((acc[item.status] = (acc[item.status] || 0) + 1), acc), {});
+      document.getElementById("totalCount").textContent = mechanics.length;
+      document.getElementById("implementedCount").textContent = statusCounts["已实装原型"] || 0;
+      document.getElementById("partialCount").textContent = statusCounts["部分实装"] || 0;
+      document.getElementById("missingCount").textContent = statusCounts["未实装"] || 0;
+      const reviewed = mechanics.filter(item => isReviewed(getReview(item.id))).length;
+      elements.reviewed.textContent = `${reviewed} / ${mechanics.length}`;
+    }
+
+    function buildMarkdown(selectedOnly = false) {
+      const chosen = mechanics.filter(item => !selectedOnly || getReview(item.id).planned);
+      const lines = [
+        "# flying_garden 机制更改意见",
+        "",
+        `- 机制审计日期：${AUDIT_DATE}`,
+        `- 导出时间：${new Date().toLocaleString("zh-CN")}`,
+        `- 范围：${selectedOnly ? "仅纳入下一轮的机制" : "全部 17 项机制"}`,
+        ""
+      ];
+      if (!chosen.length) return "";
+      for (const item of chosen) {
+        const review = getReview(item.id);
+        lines.push(
+          `## ${item.id} · ${item.name}`,
+          "",
+          `- 实现状态：${item.status}`,
+          `- 处理决定：${review.decision}`,
+          `- 优先级：${review.priority}`,
+          `- 纳入下一轮：${review.planned ? "是" : "否"}`,
+          "",
+          "### 我的更改意见",
+          "",
+          review.opinion.trim() || "（未填写）",
+          "",
+          "### 期望结果 / 验收方式",
+          "",
+          review.acceptance.trim() || "（未填写）",
+          ""
+        );
+      }
+      return lines.join("\n");
+    }
+
+    function exportJson() {
+      const payload = {
+        project: "flying_garden",
+        auditDate: AUDIT_DATE,
+        exportedAt: new Date().toISOString(),
+        mechanics: mechanics.map(item => ({
+          id: item.id,
+          name: item.name,
+          group: item.group,
+          implementationStatus: item.status,
+          current: item.current,
+          gaps: item.gaps,
+          baselineSuggestions: item.suggestion,
+          review: getReview(item.id)
+        }))
+      };
+      download(`flying_garden-机制更改意见-${dateStamp()}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+      showToast("JSON 已导出，包含全部盘点与填写内容。");
+    }
+
+    function download(name, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function dateStamp() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    async function copySelected() {
+      const content = buildMarkdown(true);
+      if (!content) {
+        showToast("还没有勾选“纳入下一轮”的机制。");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(content);
+      } catch (_error) {
+        const fallback = document.createElement("textarea");
+        fallback.value = content;
+        document.body.appendChild(fallback);
+        fallback.select();
+        document.execCommand("copy");
+        fallback.remove();
+      }
+      showToast("已复制纳入下一轮的机制意见。");
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      elements.toast.textContent = message;
+      elements.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => elements.toast.classList.remove("show"), 2600);
+    }
+
+    function resetReviews() {
+      state.reviews = {};
+      localStorage.removeItem(STORAGE_KEY);
+      elements.resetDialog.close();
+      renderTable();
+      updateSummary();
+      elements.save.textContent = "填写内容已清空";
+      showToast("已清空自定义填写；机制盘点未改变。");
+    }
+
+    elements.search.addEventListener("input", renderTable);
+    elements.status.addEventListener("change", renderTable);
+    elements.plan.addEventListener("change", renderTable);
+    document.getElementById("exportMarkdownBtn").addEventListener("click", () => {
+      download(`flying_garden-机制更改意见-${dateStamp()}.md`, buildMarkdown(false), "text/markdown;charset=utf-8");
+      showToast("Markdown 已导出。");
+    });
+    document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
+    document.getElementById("copyBtn").addEventListener("click", copySelected);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("resetBtn").addEventListener("click", () => elements.resetDialog.showModal());
+    document.getElementById("cancelResetBtn").addEventListener("click", () => elements.resetDialog.close());
+    document.getElementById("confirmResetBtn").addEventListener("click", resetReviews);
+    elements.resetDialog.addEventListener("click", event => {
+      if (event.target === elements.resetDialog) elements.resetDialog.close();
+    });
+
+    window.__mechanicsReview = { mechanics, getReview, buildMarkdown };
+    updateSummary();
+    renderTable();
+  </script>
+</body>
+</html>

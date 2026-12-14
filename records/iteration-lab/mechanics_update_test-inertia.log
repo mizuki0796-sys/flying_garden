@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ERROR: Ship completes outbound, mining, return and unloading
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_ship (res://tests/mechanics_update_test.gd:172)
+       [2] run (res://tests/mechanics_update_test.gd:39)
+ERROR: Delivered cargo is cleared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_ship (res://tests/mechanics_update_test.gd:174)
+       [2] run (res://tests/mechanics_update_test.gd:39)
+ERROR: Second mission starts for in-flight save test
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_ship (res://tests/mechanics_update_test.gd:178)
+       [2] run (res://tests/mechanics_update_test.gd:39)
+ERROR: Restore in-flight position and task
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_saves (res://tests/mechanics_update_test.gd:194)
+       [2] run (res://tests/mechanics_update_test.gd:40)
+ERROR: Restore in-flight position and task
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_saves (res://tests/mechanics_update_test.gd:194)
+       [2] run (res://tests/mechanics_update_test.gd:40)
+ERROR: Restore in-flight position and task
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_saves (res://tests/mechanics_update_test.gd:194)
+       [2] run (res://tests/mechanics_update_test.gd:40)
+ERROR: Restore in-flight position and task
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_saves (res://tests/mechanics_update_test.gd:194)
+       [2] run (res://tests/mechanics_update_test.gd:40)
+ERROR: Restore in-flight position and task
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_saves (res://tests/mechanics_update_test.gd:194)
+       [2] run (res://tests/mechanics_update_test.gd:40)
+400-tile lookup / 10000 calls: indexed 6.07 ms, linear 268.01 ms; pooled tiles created=1495 reused=1935; journal=1
+MECHANICS UPDATE TEST: 142 checks, 8 failures

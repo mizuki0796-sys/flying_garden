@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>flying_garden · 现有机制修改表 · __AUDIT_DATE__</title>
+<style>
+:root{--ink:#233e34;--muted:#63756b;--green:#295d47;--line:#d9e2d7;--paper:#fffef9;--wash:#eef4ea;--accent:#b48232;--blue:#e4eef2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1f4ed;color:var(--ink);font:14px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}a{color:var(--green);text-underline-offset:3px}button{padding:9px 13px;border:1px solid #b9cab9;border-radius:8px;background:var(--paper);font-weight:600}button:hover{background:#e7eee3}button.primary{background:var(--green);color:#fff;border-color:var(--green)}button.primary:hover{background:#1a4733}input,select,textarea{border:1px solid #bdcdbd;border-radius:7px;background:white;padding:8px 10px}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8fae8f;outline-offset:2px}main{max-width:1740px;margin:auto;padding:26px 26px 60px}.hero{border-top:5px solid var(--green);padding:28px 34px 24px;background:var(--paper);border-radius:6px 6px 20px 20px;box-shadow:0 9px 30px #2b503709}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--green);font-weight:750}h1{font:600 clamp(28px,3.2vw,43px)/1.25 Georgia,"Songti SC",serif;margin:8px 0 12px}.intro{color:var(--muted);max-width:1040px;margin:6px 0}.intro strong{color:var(--green)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}.chip{background:var(--wash);border:1px solid var(--line);padding:4px 10px;border-radius:20px;font-size:12px}.hint{font-size:12px;color:#7b6238;border-left:3px solid #ceb172;padding-left:11px;margin-top:15px}.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;background:#fafff8f5;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:11px;margin:18px 0 12px;box-shadow:0 5px 18px #1a3c2810}.toolbar input{flex:1 1 240px;min-width:180px}.toolbar select{max-width:220px}.subbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 2px 14px}.save-status{color:var(--green)}.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.nav button{font-size:12px;padding:5px 9px;border-color:var(--line);font-weight:400}.nav button.active{color:#fff;background:var(--green)}.table-wrap{border:1px solid var(--line);border-radius:12px;overflow:clip;background:var(--paper)}table{width:100%;border-collapse:collapse;table-layout:fixed}col.identity{width:175px}col.rule{width:51%}thead th{padding:12px 18px;background:#e1ebdc;font-size:13px;text-align:left}tbody th,tbody td{border-top:1px solid var(--line);padding:18px;vertical-align:top;text-align:left}tbody th{font-weight:400}tbody tr:nth-child(even){background:#f9fbf4}tbody tr.filled{background:#f2f8e9}tbody tr.filled th{box-shadow:inset 4px 0 #64875c}.rule-id{display:block;color:#79936e;font:700 23px/1.1 Georgia,serif;margin-bottom:7px}.group{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.name{display:block;font-weight:750;font-size:16px;line-height:1.5}.badge{display:inline-block;font-size:10px;line-height:1.5;padding:3px 7px;border-radius:5px;background:#e8f0e0;color:#466742;margin-top:10px}.badge.future{background:#fff0ce;color:#85652b}td p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.numbers{padding:8px 10px;background:#edf3e7;border-left:3px solid #9ab286;border-radius:0 5px 5px 0;font-weight:600;font-size:13px}.limit{font-size:12px;color:#78745d}.sources{font-size:11px;color:var(--muted);margin-top:10px}.sources summary{font-size:11px}.sources a{display:block;overflow-wrap:anywhere;margin-top:5px}.editor label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.editor textarea{display:block;width:100%;resize:vertical;min-height:86px;font-size:13px;line-height:1.6}.row-options{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.row-options select{font-size:12px;padding:5px 8px}.acceptance{margin-top:9px;color:var(--muted);font-size:11px}.acceptance textarea{margin-top:7px;min-height:70px;color:var(--ink)}.print-review{display:none}.empty{padding:40px;text-align:center;color:var(--muted)}.extra{padding:21px 24px;margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.extra label{display:block;font-size:16px;font-weight:700;margin-bottom:5px}.extra p{font-size:12px;color:var(--muted);margin:0 0 12px}.extra textarea{display:block;width:100%;resize:vertical;min-height:100px}.footnote{font-size:12px;color:var(--muted);margin:17px 3px 0}.back-top{display:block;text-align:right;margin:12px 0;font-size:12px}noscript{display:block;padding:18px;background:#fff0ce}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}#toast{position:fixed;bottom:24px;right:24px;z-index:50;background:#234d39;color:#fff;max-width:min(500px,calc(100vw - 40px));padding:12px 18px;border-radius:9px;box-shadow:0 8px 28px #122d2830}.extra-print{display:none}
+@media(max-width:1150px){main{padding:18px 14px 40px}.toolbar{position:static}col.identity{width:140px}col.rule{width:47%}tbody th,tbody td{padding:14px 12px}.hero{padding:24px}}
+@media(max-width:760px){main{padding:10px 8px 32px}.hero{padding:20px}.toolbar button{flex:1 1 auto}.toolbar select{flex:1 1 150px;max-width:none}.table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td,.table-wrap tbody th{display:block}.table-wrap colgroup,.table-wrap thead{display:none}.table-wrap tr{border-top:2px solid var(--line)}tbody th,tbody td{border:0;padding:12px 16px}tbody th{padding-bottom:0}.rule-id{display:inline-block;margin:0 10px 5px 0}.group{display:inline-block}.name{display:block}.badge{margin-top:5px}.editor{padding-top:4px!important}.editor textarea{min-height:85px}.nav{gap:5px}.nav button{font-size:11px}.extra{padding:18px}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white;color:#111;font-size:10px}main{max-width:none;padding:0}.hero{padding:10px;border:0;box-shadow:none}h1{font-size:22px}.intro,.chip{font-size:10px}.toolbar,.nav,.sources,.row-options,.editor>label,.editor>textarea,.editor>.acceptance,.back-top,#toast,.hint,.footnote,button,noscript{display:none!important}.table-wrap{overflow:visible;border-radius:0}table{table-layout:fixed}col.identity{width:110px}col.rule{width:52%}thead th,tbody th,tbody td{font-size:10px;padding:8px}tr{break-inside:avoid}.rule-id{font-size:15px}.name{font-size:12px}.group,.limit,.numbers{font-size:10px}.print-review,.extra-print{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.extra textarea{display:none}.extra{padding:10px}.hero .chips{margin-top:7px}.subbar{font-size:10px}}
+</style>
+</head>
+<body>
+<main id="top">
+<header class="hero">
+<div class="eyebrow">FLYING GARDEN / MECHANICS WORKSHEET / __AUDIT_DATE__</div>
+<h1>现有机制 · 修改工作表</h1>
+<p class="intro">按当前游戏代码整理，包含 <strong>__GROUP_COUNT__ 个分类、__ROW_COUNT__ 条规则</strong>。每行一项机制，保留现行数值、触发条件与限制，在右侧填写你希望改成的内容。</p>
+<p class="intro">填写后点击 <strong>保存已填写 HTML</strong>，把下载的文件发回即可继续修改游戏。也可导出修改清单或 JSON 备份。</p>
+<div class="chips"><span class="chip">代码快照 __AUDIT_DATE__</span><span class="chip">16 项科技 · 全部分级费用</span><span class="chip">逐条可修改 · 离线使用</span><span class="chip" id="filledChip">0 条已填写</span></div>
+<p class="hint">本页填写的是修改方案，不会直接改变游戏。浏览器草稿只保存在当前浏览器；下载 HTML 才会把填写内容带到文件中。未实现与设计预留内容已单独标记。</p>
+</header>
+<noscript>当前规则表可直接阅读。启用 JavaScript 后可保存、搜索和筛选修改意见。</noscript>
+<section class="toolbar" aria-label="搜索筛选与保存">
+<input id="search" type="search" aria-label="搜索机制" placeholder="搜索名称、编号、数值或修改意见…">
+<select id="category" aria-label="按分类筛选"><option value="">全部分类</option></select>
+<select id="filter" aria-label="按状态筛选"><option value="all">全部条目</option><option value="implemented">现有实现</option><option value="future">未实现 / 设计预留</option><option value="filled">已填写</option><option value="change">要修改 / 删除</option><option value="priority">优先处理</option></select>
+<button type="button" class="primary" id="saveHtml">保存已填写 HTML</button>
+<button type="button" id="saveMd">导出修改清单</button>
+<button type="button" id="saveJson">导出 JSON</button>
+<button type="button" id="importJson">导入 JSON</button>
+<button type="button" id="print">打印当前筛选</button>
+<input hidden type="file" id="jsonFile" accept=".json,application/json">
+</section>
+<div class="subbar"><span id="counts">共 __ROW_COUNT__ 条规则</span><span id="saveStatus" class="save-status" role="status">填写后自动保存浏览器草稿</span></div>
+<nav id="navigation" class="nav" aria-label="机制分类"></nav>
+<div class="table-wrap"><table aria-label="现有机制及逐条修改方案"><colgroup><col class="identity"><col class="rule"><col></colgroup><thead><tr><th scope="col">机制 / 编号</th><th scope="col">当前规则与数值</th><th scope="col">我的修改方案</th></tr></thead><tbody id="rows">
+__ROWS__
+</tbody></table><div id="empty" class="empty" hidden>没有匹配的条目。<button type="button" id="clearFilters">清除筛选</button></div></div>
+<section class="extra"><label for="general">新增机制 / 跨系统修改</label><p>如果你要增加一项当前没有的机制，或一次修改多个系统，可以写在这里。保存与导出时会一并保留。</p><textarea id="general" rows="4" placeholder="例如：新增一类作物；重新设计前期解锁顺序；调整整体经济节奏……"></textarea><div id="generalPrint" class="extra-print"></div></section>
+<p class="footnote">核对范围：当前工作区中的 main、development_rules、island_development、island_tiles、movement_settings、world_layout、weather_system、merchant_market、tile_action_menu、scale_rules，以及现行 README 与后续需求。文档与代码不一致处以实际调用链为准。本次核对与表格验证不代表游戏完整回归测试。</p>
+<a class="back-top" href="#top">回到顶部 ↑</a>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="application/json" id="catalog">__DATA__</script>
+<script type="application/json" id="embeddedDraft">{"schema":1,"auditDate":"__AUDIT_DATE__","documentId":"base-2026-10-26","reviews":{},"general":""}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const catalog=JSON.parse($('catalog').textContent), DATA=catalog.rows;
+const embedded=JSON.parse($('embeddedDraft').textContent);
+const validIds=new Set(DATA.map(r=>r.id));
+const decisionValues=['未决定','修改','保留','删除'], priorityValues=['普通','优先','以后再说'];
+const STORAGE_KEY='flying_garden_mechanics_2026_10_26_'+embedded.documentId;
+let storageAvailable=true, toastTimer, searchTimer;
+function cleanReviews(input){
+  const result=Object.create(null);
+  if(!input || typeof input!=='object' || Array.isArray(input)) return result;
+  for(const id of validIds){
+    if(!Object.hasOwn(input,id))continue;
+    const v=input[id];if(!v || typeof v!=='object' || Array.isArray(v))continue;
+    result[id]={request:typeof v.request==='string'?v.request:'',acceptance:typeof v.acceptance==='string'?v.acceptance:'',decision:decisionValues.includes(v.decision)?v.decision:'未决定',priority:priorityValues.includes(v.priority)?v.priority:'普通'};
+  }
+  return result;
+}
+let reviews=cleanReviews(embedded.reviews),general=typeof embedded.general==='string'?embedded.general:'';
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const saved=JSON.parse(raw);if(saved.schema===1&&saved.auditDate===catalog.auditDate&&saved.documentId===embedded.documentId){reviews=cleanReviews(saved.reviews);general=typeof saved.general==='string'?saved.general:general;}}}catch{storageAvailable=false;}
+const blank=()=>({request:'',acceptance:'',decision:'未决定',priority:'普通'});
+const review=id=>reviews[id]||blank();
+const filled=v=>Boolean(v.request.trim()||v.acceptance.trim()||v.decision!=='未决定'||v.priority!=='普通');
+function snapshot(){return {schema:1,auditDate:catalog.auditDate,documentId:embedded.documentId,savedAt:new Date().toISOString(),reviews:cleanReviews(reviews),general};}
+function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,5000);}
+function persist(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));storageAvailable=true;$('saveStatus').textContent='草稿已保存 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false});}
+  catch{storageAvailable=false;$('saveStatus').textContent='浏览器存储不可用，请点击“保存已填写 HTML”备份';}
+}
+const rowElements=new Map([...$('rows').querySelectorAll('tr[data-id]')].map(el=>[el.dataset.id,el]));
+const searchText=new Map(DATA.map(r=>[r.id,[r.id,r.group,r.name,r.status,r.rule,r.values,r.limit,...r.sources.map(s=>s.path)].join(' ').toLocaleLowerCase('zh-CN')]));
+function paintRow(id){const el=rowElements.get(id),v=review(id);el.classList.toggle('filled',filled(v));el.querySelector('.print-review').textContent=`${v.decision} · ${v.priority}\n${v.request||'（未填写方案）'}${v.acceptance?'\n验收：'+v.acceptance:''}`;}
+function syncFields(){for(const [id,el] of rowElements){const v=review(id);el.querySelectorAll('[data-field]').forEach(field=>field.value=v[field.dataset.field]);paintRow(id);}$('general').value=general;$('generalPrint').textContent=general;}
+function counters(visible){const n=DATA.filter(r=>filled(review(r.id))).length;$('filledChip').textContent=n+' 条已填写';$('counts').textContent=`显示 ${visible??[...rowElements.values()].filter(r=>!r.hidden).length} / ${DATA.length} 条 · 已填写 ${n} 条 · 保存与导出始终包含全部填写内容`;$('empty').hidden=(visible??1)>0;}
+function applyFilters(){
+  const query=$('search').value.trim().toLocaleLowerCase('zh-CN'),group=$('category').value,filter=$('filter').value;let visible=0;
+  for(const r of DATA){const v=review(r.id),isFuture=['未实现','设计预留'].includes(r.status);const text=searchText.get(r.id)+' '+[v.request,v.acceptance,v.decision,v.priority].join(' ').toLocaleLowerCase('zh-CN');
+    const match=(!query||text.includes(query))&&(!group||r.group===group)&&(filter==='all'||filter==='implemented'&&!isFuture||filter==='future'&&isFuture||filter==='filled'&&filled(v)||filter==='change'&&(v.decision==='修改'||v.decision==='删除'||Boolean(v.request.trim()))||filter==='priority'&&v.priority==='优先');
+    rowElements.get(r.id).hidden=!match;if(match)visible++;
+  }
+  $('navigation').querySelectorAll('button').forEach(b=>{const active=b.dataset.group===group;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  counters(visible);
+}
+for(const group of [...new Set(DATA.map(r=>r.group))]){const opt=document.createElement('option');opt.value=group;opt.textContent=group;$('category').append(opt);}
+for(const group of ['',...new Set(DATA.map(r=>r.group))]){const b=document.createElement('button');b.type='button';b.dataset.group=group;b.textContent=group?`${group} · ${DATA.filter(r=>r.group===group).length}`:'全部';b.addEventListener('click',()=>{$('category').value=group;applyFilters();});$('navigation').append(b);}
+function captureField(event){const field=event.target.closest('[data-field]');if(!field)return;const tr=field.closest('tr[data-id]');const id=tr.dataset.id;reviews[id]={...review(id),[field.dataset.field]:field.value};paintRow(id);persist();counters();}
+$('rows').addEventListener('input',captureField);
+$('rows').addEventListener('change',event=>{if(event.target.matches('select'))captureField(event);});
+$('general').addEventListener('input',()=>{general=$('general').value;$('generalPrint').textContent=general;persist();});
+$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(applyFilters,100);});
+$('category').addEventListener('change',applyFilters);$('filter').addEventListener('change',applyFilters);
+$('clearFilters').addEventListener('click',()=>{$('search').value='';$('category').value='';$('filter').value='all';applyFilters();});
+function fileStamp(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function makeHtml(){
+  const clone=document.documentElement.cloneNode(true),packet=snapshot();
+  packet.documentId='saved-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));
+  clone.querySelector('#embeddedDraft').textContent=JSON.stringify(packet).replace(/</g,'\\u003c');
+  clone.querySelector('#search').value='';clone.querySelector('#search').setAttribute('value','');
+  for(const id of ['category','filter']){const select=clone.querySelector('#'+id);[...select.options].forEach((o,i)=>{o.selected=i===0;o.toggleAttribute('selected',i===0);});}
+  clone.querySelectorAll('tr[data-id]').forEach(tr=>{tr.hidden=false;const v=review(tr.dataset.id);tr.querySelectorAll('textarea[data-field]').forEach(t=>t.textContent=v[t.dataset.field]);tr.querySelectorAll('select[data-field]').forEach(s=>[...s.options].forEach(o=>o.toggleAttribute('selected',o.value===v[s.dataset.field])));});
+  clone.querySelector('#general').textContent=general;
+  clone.querySelector('#toast').hidden=true;clone.querySelector('#empty').hidden=true;
+  clone.querySelector('#saveStatus').textContent='文件已内嵌填写内容 · 可继续编辑';
+  return '<!doctype html>\n'+clone.outerHTML;
+}
+function markdown(){const chosen=DATA.filter(r=>filled(review(r.id)));const lines=['# flying_garden 机制修改清单','',`代码快照：${catalog.auditDate}；填写条目：${chosen.length} / ${DATA.length}`,''];
+  for(const r of chosen){const v=review(r.id);lines.push(`## ${r.id} ${r.name}`,`分类：${r.group}；状态：${r.status}；处理：${v.decision}；优先级：${v.priority}`,'','当前规则：'+r.rule,r.values?'数值：'+r.values:'',r.limit?'限制：'+r.limit:'','', '修改方案：',v.request||'（未填写）','', '验收 / 补充：',v.acceptance||'（未填写）','', '代码依据：'+r.sources.map(s=>s.path+':'+s.line).join('；'),'');}
+  if(general.trim())lines.push('## 新增机制 / 跨系统修改','',general,'');
+  if(!chosen.length&&!general.trim())lines.push('尚未填写修改方案。');
+  return lines.join('\n');
+}
+$('saveHtml').addEventListener('click',()=>{persist();download(`flying_garden-机制修改-${fileStamp()}.html`,makeHtml(),'text/html;charset=utf-8');notify('已生成包含全部填写内容的 HTML；请使用下载的文件继续或发回。');});
+$('saveMd').addEventListener('click',()=>{download(`flying_garden-修改清单-${fileStamp()}.md`,markdown(),'text/markdown;charset=utf-8');notify('已导出全部已填写条目及新增机制。');});
+$('saveJson').addEventListener('click',()=>{download(`flying_garden-机制修改-${fileStamp()}.json`,JSON.stringify({...snapshot(),catalog},null,2),'application/json;charset=utf-8');notify('已导出包含规则快照与填写内容的 JSON。');});
+function importPacket(packet){
+  if(!packet||packet.schema!==1||packet.auditDate!==catalog.auditDate||!packet.reviews||typeof packet.reviews!=='object'||Array.isArray(packet.reviews))throw Error('请使用本版（'+catalog.auditDate+'）工作表导出的 JSON。');
+  const incoming=cleanReviews(packet.reviews);let imported=0,conflicts=0;
+  for(const [id,v] of Object.entries(incoming)){if(!filled(v))continue;const current=review(id);if(filled(current)&&JSON.stringify(current)!==JSON.stringify(v)){conflicts++;continue;}reviews[id]=v;imported++;}
+  if(typeof packet.general==='string'&&packet.general.trim()){if(general.trim()&&general!==packet.general)conflicts++;else general=packet.general;}
+  persist();syncFields();applyFilters();return {imported,conflicts};
+}
+$('importJson').addEventListener('click',()=>$('jsonFile').click());
+$('jsonFile').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{if(file.size>10*1024*1024)throw Error('文件大于 10 MB，请选择本表导出的 JSON。');const result=importPacket(JSON.parse(await file.text()));notify(`已导入 ${result.imported} 条；${result.conflicts?'有 '+result.conflicts+' 处冲突，已保留当前填写。':'当前填写已保留。'}`);}catch(error){notify('导入失败：'+error.message);}finally{event.target.value='';}});
+$('print').addEventListener('click',()=>window.print());
+document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){event.preventDefault();$('saveHtml').click();}});
+window.__mechanics={data:DATA,review,snapshot,makeHtml,markdown,importPacket,storageKey:STORAGE_KEY};
+syncFields();applyFilters();
+if(!storageAvailable)$('saveStatus').textContent='浏览器存储不可用，请保存已填写 HTML 备份';
+else if(DATA.some(r=>filled(review(r.id)))||general.trim())$('saveStatus').textContent='已恢复填写内容 · 可以继续编辑';
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Generated reply reached the visible dialogue
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/elder_offline_test.gd:13)
+       [1] ask (res://tests/elder_offline_test.gd:23)
+CHAT 4782ms 爷爷，我的岛有电，可以开了吗？ -> 这回没接上话。再问一次，或挑个现成的话题吧。
+ERROR: No-engine answer explains propulsion
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/elder_offline_test.gd:13)
+       [1] run (res://tests/elder_offline_test.gd:41)
+       [2] ask (res://tests/elder_offline_test.gd:25)
+ERROR: Generated reply reached the visible dialogue
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/elder_offline_test.gd:13)
+       [1] ask (res://tests/elder_offline_test.gd:23)
+CHAT 2887ms 爷爷，我的岛有电，可以开了吗？ -> 这回没接上话。再问一次，或挑个现成的话题吧。
+ERROR: Different island state receives a fresh answer
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/elder_offline_test.gd:13)
+       [1] run (res://tests/elder_offline_test.gd:47)
+       [2] ask (res://tests/elder_offline_test.gd:25)
+OFFLINE ELDER: 4 failures

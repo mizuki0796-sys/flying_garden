@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key 'tethered' on a base object of type 'Dictionary'.
+   at: _check_collisions (res://scripts/main.gd:1106)
+   GDScript backtrace (most recent call first):
+       [0] _check_collisions (res://scripts/main.gd:1106)
+       [1] run (res://tests/interaction_fixes_test.gd:91)
+ERROR: Player and wild islands resolve as one chain
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/interaction_fixes_test.gd:10)
+       [1] run (res://tests/interaction_fixes_test.gd:93)
+INTERACTION FIXES: 981 checks, 1 failures
+SCRIPT ERROR: Invalid access to property or key 'biome' on a base object of type 'Dictionary'.
+   at: _draw_hazard (res://scripts/main.gd:2226)
+   GDScript backtrace (most recent call first):
+       [0] _draw_hazard (res://scripts/main.gd:2226)
+       [1] _draw_islands (res://scripts/main.gd:2213)
+       [2] _draw (res://scripts/main.gd:2127)
+SCRIPT ERROR: Invalid access to property or key 'biome' on a base object of type 'Dictionary'.
+   at: _draw_hazard (res://scripts/main.gd:2226)
+   GDScript backtrace (most recent call first):
+       [0] _draw_hazard (res://scripts/main.gd:2226)
+       [1] _draw_islands (res://scripts/main.gd:2213)
+       [2] _draw (res://scripts/main.gd:2127)

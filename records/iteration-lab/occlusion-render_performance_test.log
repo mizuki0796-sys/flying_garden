@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 592.00 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+PIXEL DELTA bounds [P: (0, 0), S: (0, 0)] max channel 0 examples []
+VISUAL wind 0.00: 0 changed pixels
+PIXEL DELTA bounds [P: (420, 235), S: (131, 263)] max channel 62 examples [[(454, 235), 17], [(424, 443), 3], [(420, 444), 1], [(512, 466), 62], [(508, 467), 1]]
+VISUAL wind 0.34: 6 changed pixels
+PIXEL DELTA bounds [P: (475, 395), S: (56, 53)] max channel 17 examples [[(530, 395), 1], [(494, 427), 1], [(491, 428), 17], [(475, 447), 1]]
+VISUAL wind 1.60: 4 changed pixels
+PIXEL DELTA bounds [P: (461, 229), S: (5, 241)] max channel 2 examples [[(461, 229), 2], [(465, 469), 2]]
+VISUAL stage 0: 2 changed pixels
+PIXEL DELTA bounds [P: (457, 297), S: (101, 212)] max channel 27 examples [[(534, 297), 2], [(557, 297), 1], [(553, 300), 1], [(546, 327), 1], [(466, 338), 1]]
+VISUAL stage 1: 8 changed pixels
+PIXEL DELTA bounds [P: (417, 230), S: (136, 305)] max channel 7 examples [[(552, 230), 1], [(547, 231), 1], [(539, 339), 1], [(539, 340), 1], [(417, 371), 1]]
+VISUAL stage 2: 15 changed pixels
+PIXEL DELTA bounds [P: (406, 230), S: (154, 305)] max channel 105 examples [[(418, 230), 1], [(423, 231), 105], [(557, 237), 10], [(558, 238), 1], [(418, 262), 1]]
+VISUAL stage 3: 19 changed pixels
+PIXEL DELTA bounds [P: (464, 216), S: (94, 320)] max channel 71 examples [[(548, 216), 60], [(548, 217), 71], [(507, 247), 1], [(507, 248), 1], [(506, 249), 2]]
+VISUAL stage 4: 21 changed pixels
+PIXEL DELTA bounds [P: (490, 160), S: (78, 50)] max channel 2 examples [[(514, 160), 1], [(567, 201), 2], [(490, 209), 1]]
+PIXEL DELTA bounds [P: (254, 164), S: (528, 383)] max channel 43 examples [[(254, 164), 3], [(779, 258), 3], [(747, 259), 1], [(764, 260), 1], [(781, 261), 2]]
+PIXEL DELTA bounds [P: (0, 0), S: (0, 0)] max channel 0 examples []
+VISUAL protected non-crops: 0 changed pixels
+PIXEL DELTA bounds [P: (0, 0), S: (0, 0)] max channel 0 examples []
+PIXEL DELTA bounds [P: (0, 0), S: (0, 0)] max channel 0 examples []
+PIXEL DELTA bounds [P: (0, 0), S: (0, 0)] max channel 0 examples []
+PIXEL DELTA bounds [P: (0, 0), S: (0, 0)] max channel 0 examples []
+RENDER OPTIMIZATION: 0 failures; F:/the FIRST/flying_garden/game/../artifacts/game/render-optimization/

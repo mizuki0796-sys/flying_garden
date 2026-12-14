@@ -1,0 +1,77 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "engine": "4.7.2-stable (official)",
+  "failures": [],
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "resolution": [
+    1152,
+    648
+  ],
+  "results": [
+    {
+      "changed_pixels": 0,
+      "test": "visual",
+      "wind": 0.0
+    },
+    {
+      "changed_pixels": 6,
+      "test": "visual",
+      "wind": 0.34
+    },
+    {
+      "changed_pixels": 8,
+      "test": "visual",
+      "wind": 1.6
+    },
+    {
+      "changed_pixels": 2,
+      "stage": 0,
+      "test": "growth_stage"
+    },
+    {
+      "changed_pixels": 8,
+      "stage": 1,
+      "test": "growth_stage"
+    },
+    {
+      "changed_pixels": 12,
+      "stage": 2,
+      "test": "growth_stage"
+    },
+    {
+      "changed_pixels": 13,
+      "stage": 3,
+      "test": "growth_stage"
+    },
+    {
+      "changed_pixels": 15,
+      "stage": 4,
+      "test": "growth_stage"
+    },
+    {
+      "changed_pixels": 5,
+      "test": "zoom_hover_culling",
+      "zoom": 1.4
+    },
+    {
+      "changed_pixels": 11,
+      "test": "zoom_hover_culling",
+      "zoom": 2.0
+    },
+    {
+      "changed_pixels": 0,
+      "test": "protected_scenery"
+    },
+    {
+      "changed_pixels": 0,
+      "test": "protected_zoom_culling",
+      "zoom": 1.4
+    },
+    {
+      "changed_pixels": 0,
+      "test": "protected_zoom_culling",
+      "zoom": 2.0
+    }
+  ],
+  "vsync": "disabled"
+}

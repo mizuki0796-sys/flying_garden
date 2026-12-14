@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Field restoration protects unharvested crops without charging
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/revision_test.gd:98)
+ERROR: Damaged empty farmland can be restored cheaply
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/revision_test.gd:98)
+ERROR: Restored field removes its crop slot and stale selection
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/revision_test.gd:98)
+ERROR: Restored land can be tilled again
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/revision_test.gd:98)
+REVISION TEST: 123 checks, 4 failures

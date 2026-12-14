@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+PASS: UI icon atlas loads
+PASS: rice and tomato atlases load
+PASS: modular floating-island terrain initializes
+PASS: three reusable hut textures load
+PASS: movement tuning resource loads
+PASS: base energy capacity follows movement design
+PASS: 3x3 farm grid is initialized
+PASS: rice and tomato plots alternate
+PASS: opening phase starts without propulsion or grapple
+PASS: hook targets are initialized
+PASS: receding hazards do not trigger collision warnings
+PASS: an actual closing trajectory triggers a collision warning
+PASS: stationary islands do not show collision warnings
+PASS: planting rice consumes only a rice seed
+PASS: planted crop enters growing state
+PASS: clicking a farm tile keeps its local UI selected
+PASS: farm tile card exposes crop and plot state
+PASS: crop matures through growth update
+PASS: mature crop can be harvested
+PASS: harvest pays the configured coin reward
+PASS: harvest stores a crop that can be converted to energy
+PASS: each plant only grants a small direct coin reward
+PASS: crop buttons directly choose what an empty field plants
+PASS: engine research and construction unlock propulsion
+PASS: hook research and construction unlock island capture
+PASS: leaving the seed tool dismisses the pinned farm tile UI
+PASS: hook returns to ready state
+PASS: hooked island adds its resource tiles
+PASS: movement input moves the floating island
+PASS: movement consumes energy
+PASS: idle island does not regenerate energy
+PASS: crop conversion requires an energy factory
+PASS: level-one crop energy converts rice at the researched rate
+PASS: mass reduces acceleration according to thrust over mass
+PASS: first engine reaches cruise speed gradually
+PASS: passive braking stops the initial island in 3.5-5.5 seconds
+PASS: movement has no hard world boundary
+PASS: soft-boundary slowdown activates outside 150x150 tiles
+PASS: manual driving remains in the regular view
+PASS: map marker never starts autopilot
+PASS: marker alone neither moves nor consumes energy
+PASS: emergency stop consumes the configured 25 energy
+PASS: emergency stop loses 30 percent crops and disrupts workers
+PASS: hook launch is rejected at zero energy
+SMOKE TEST PASSED: farming, hook, movement, energy, and UI initialization

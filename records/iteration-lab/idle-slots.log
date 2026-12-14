@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+slot 0 initial (575.0, 350.0) velocity (0.0, 0.0) nearest (1025.0, 250.0) hook 0 engine 0.0 modal false
+tick 1 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 480.083333333333
+tick 60 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 484.999999999999
+tick 300 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 504.999999999994
+tick 600 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 530.000000000001
+slot 1 initial (-19630.9, 5138.567) velocity (0.07172, -4.491484) nearest (-19040.92, 5251.989) hook 0 engine 3420.0 modal false
+tick 1 island delta (0.001953, -0.066406) v (0.06384, -3.998032) neighbor delta (0.0, 0.0) mins 775.749999989161
+tick 60 island delta (0.001953, -0.306152) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 780.66666665583
+tick 300 island delta (0.001953, -0.306152) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 800.666666655839
+tick 600 island delta (0.001953, -0.306152) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 825.666666655851
+slot 2 initial (-21269.86, 5799.591) velocity (0.0, 0.0) nearest (-20467.58, 6036.822) hook 0 engine 3420.0 modal false
+tick 1 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1148.24999998916
+tick 60 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1153.16666665582
+tick 300 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1173.16666665581
+tick 600 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1198.16666665578
+slot 3 initial (30605.14, 2050.057) velocity (0.0, 0.0) nearest (31066.27, 2581.761) hook 0 engine 3420.0 modal false
+tick 1 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1081.74999999729
+tick 60 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1086.66666666395
+tick 300 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1106.66666666394
+tick 600 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1131.66666666391
+slot 4 initial (3854.947, 3486.397) velocity (0.0, 0.0) nearest (4833.375, 3305.066) hook 0 engine 1536.0 modal false
+tick 1 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 721.999999998359
+tick 60 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 726.916666665028
+tick 300 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 746.916666665037
+tick 600 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 771.916666665048
+slot 5 initial (665.985, 663.1173) velocity (0.0, 0.0) nearest (1419.219, 1207.002) hook 0 engine 312.0 modal false
+tick 1 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1129.41666666603
+tick 60 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1134.33333333269
+tick 300 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1154.33333333267
+tick 600 island delta (0.0, 0.0) v (0.0, 0.0) neighbor delta (0.0, 0.0) mins 1179.33333333265

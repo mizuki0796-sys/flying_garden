@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: 1000 tiles are generated exactly
+PASS: 1000 tiles form one edge-connected island
+PASS: 1000-tile bounds remain valid
+PASS: 1000-tile mass remains finite
+PASS: 1000 tiles can be assigned as the player island
+PASS: 1000-tile overview zoom remains calculable
+PASS: 1000-tile last-cell lookup succeeds
+PASS: 1000-tile dictionary index preserves every tile
+PASS: 1000-tile overview image is saved
+LARGE MAP 1000: 34x30 cells, world 2720x1920 px, build 2.92 ms, refresh 4.72 ms, last lookup 0.03 ms, index 0.63 ms, max speed 21.657 px/s, thrust energy 103.4 E/s, zoom 0.21154, memory delta 0.93 MiB
+PASS: 10000 tiles are generated exactly
+PASS: 10000 tiles form one edge-connected island
+PASS: 10000-tile bounds remain valid
+PASS: 10000-tile mass remains finite
+PASS: 10000 tiles can be assigned as the player island
+PASS: 10000-tile overview zoom remains calculable
+PASS: 10000-tile last-cell lookup succeeds
+PASS: 10000-tile dictionary index preserves every tile
+PASS: 10000-tile overview image is saved
+LARGE MAP 10000: 106x95 cells, world 8480x6080 px, build 23.06 ms, refresh 87.59 ms, last lookup 0.01 ms, index 8.88 ms, max speed 2.157 px/s, thrust energy 1038.1 E/s, zoom 0.07051, memory delta 8.80 MiB
+PASS: 100000 tiles are generated exactly
+PASS: 100000 tiles form one edge-connected island
+PASS: 100000-tile bounds remain valid
+PASS: 100000-tile mass remains finite
+PASS: 100000 tiles can be assigned as the player island
+PASS: 100000-tile overview zoom remains calculable
+PASS: 100000-tile last-cell lookup succeeds
+PASS: 100000-tile dictionary index preserves every tile
+PASS: 100000-tile overview image is saved
+LARGE MAP 100000: 335x299 cells, world 26800x19136 px, build 185.95 ms, refresh 745.12 ms, last lookup 0.01 ms, index 50.38 ms, max speed 0.215 px/s, thrust energy 10399.6 E/s, zoom 0.02280, memory delta 86.68 MiB
+LARGE MAP TEST PASSED: exact counts, connectivity, player-island assignment, bounds, mass, lookup, indexing, and previews

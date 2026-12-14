@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Recycling removes a valid edge tile
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_land (res://tests/mechanics_update_test.gd:101)
+       [2] run (res://tests/mechanics_update_test.gd:37)
+ERROR: Refund is paid once and the land is removed
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/mechanics_update_test.gd:13)
+       [1] test_land (res://tests/mechanics_update_test.gd:102)
+       [2] run (res://tests/mechanics_update_test.gd:37)
+400-tile lookup / 10000 calls: indexed 6.33 ms, linear 296.15 ms; pooled tiles created=1438 reused=1733; journal=1
+MECHANICS UPDATE TEST: 142 checks, 2 failures

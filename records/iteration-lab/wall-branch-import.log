@@ -1,0 +1,286 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Safe save failed. This may be a permissions problem, but also may happen because you are running a paranoid antivirus. If this is the case, please switch to Windows Defender or disable the 'safe save' option in editor settings. This makes it work, but increases the risk of file corruption in a crash.
+   at: _close (drivers/windows/file_access_windows.cpp:277)
+[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)
+[   0% ] first_scan_filesystem | 正在扫描文件结构……
+[  16% ] first_scan_filesystem | 正在加载全局类名……
+[  33% ] first_scan_filesystem | 正在校验 GDExtension……
+[  50% ] first_scan_filesystem | 正在创建自动加载脚本……
+[  66% ] first_scan_filesystem | 正在初始化插件……
+[  83% ] first_scan_filesystem | 正在启动文件扫描……
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started 正在注册全局类…… (80 steps)
+[   0% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | MovementSettings
+[  29% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started 正在扫描动作…… (54 steps)
+[   0% ] _update_scan_actions | floating_island_base.png
+[   1% ] _update_scan_actions | grapple_hut.png
+[   3% ] _update_scan_actions | power_hut.png
+[   5% ] _update_scan_actions | rice_growth_5stage.png
+[   7% ] _update_scan_actions | tomato_growth_5stage.png
+[   9% ] _update_scan_actions | water_grain_hut.png
+[  10% ] _update_scan_actions | world_scale_reference_v1.png
+[  12% ] _update_scan_actions | rice_growth_5stage_v2.png
+[  14% ] _update_scan_actions | tomato_growth_5stage_v2.png
+[  16% ] _update_scan_actions | body.png
+[  18% ] _update_scan_actions | flywheel.png
+[  20% ] _update_scan_actions | energy_conversion_room_warm_v1.png
+[  21% ] _update_scan_actions | energy_storage_room_v2.png
+[  23% ] _update_scan_actions | engine_room_v2.png
+[  25% ] _update_scan_actions | farm_management_hut_rice_v1.png
+[  27% ] _update_scan_actions | farm_management_hut_tomato_v1.png
+[  29% ] _update_scan_actions | grapple_workshop_v2.png
+[  30% ] _update_scan_actions | harbor_directions_v3.png
+[  32% ] _update_scan_actions | harbor_overlay.png
+[  34% ] _update_scan_actions | harbor_single_tile.png
+[  36% ] _update_scan_actions | harbor_special_tile.png
+[  38% ] _update_scan_actions | farm_tile_concept_v1.png
+[  40% ] _update_scan_actions | gold_tile_concept_v1.png
+[  41% ] _update_scan_actions | grass_tile_concept_v1.png
+[  43% ] _update_scan_actions | lava_tile_concept_v1.png
+[  45% ] _update_scan_actions | rock_tile_concept_v1.png
+[  47% ] _update_scan_actions | sand_tile_concept_v1.png
+[  49% ] _update_scan_actions | tree_tile_concept_v2_large.png
+[  50% ] _update_scan_actions | collector_box.png
+[  52% ] _update_scan_actions | collector_box_depth.png
+[  54% ] _update_scan_actions | collector_cargo_empty.png
+[  56% ] _update_scan_actions | collector_cargo_partial.png
+[  58% ] _update_scan_actions | collector_single_tile.png
+[  60% ] _update_scan_actions | collector_thrusters.png
+[  61% ] _update_scan_actions | collector_v2.png
+[  63% ] _update_scan_actions | alloy1.png
+[  65% ] _update_scan_actions | alloy2.png
+[  67% ] _update_scan_actions | alloy3.png
+[  69% ] _update_scan_actions | alloy4.png
+[  70% ] _update_scan_actions | alloy5.png
+[  72% ] _update_scan_actions | alloy6.png
+[  74% ] _update_scan_actions | brick.png
+[  76% ] _update_scan_actions | concrete.png
+[  78% ] _update_scan_actions | exposed.png
+[  80% ] _update_scan_actions | rubble.png
+[  81% ] _update_scan_actions | wood.png
+[  83% ] _update_scan_actions | energy_conversion_drip_atlas.png
+[  85% ] _update_scan_actions | energy_conversion_room_orange.png
+[  87% ] _update_scan_actions | layout-grid.svg
+[  89% ] _update_scan_actions | pickaxe.svg
+[  90% ] _update_scan_actions | save.svg
+[  92% ] _update_scan_actions | farm_ui_icons.png
+[  94% ] _update_scan_actions | hud_icons.svg
+[  96% ] _update_scan_actions | pixel_hud_icons.svg
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (54 steps)
+[   0% ] reimport | 正在准备重新导入文件……
+[   1% ] reimport | 正在准备重新导入文件……
+[   3% ] reimport | 正在准备重新导入文件……
+[   5% ] reimport | 正在准备重新导入文件……
+[   7% ] reimport | 正在准备重新导入文件……
+[   9% ] reimport | 正在准备重新导入文件……
+[  10% ] reimport | 正在准备重新导入文件……
+[  12% ] reimport | 正在准备重新导入文件……
+[  14% ] reimport | 正在准备重新导入文件……
+[  16% ] reimport | 正在准备重新导入文件……
+[  18% ] reimport | 正在准备重新导入文件……
+[  20% ] reimport | 正在准备重新导入文件……
+[  21% ] reimport | 正在准备重新导入文件……
+[  23% ] reimport | 正在准备重新导入文件……
+[  25% ] reimport | 正在准备重新导入文件……
+[  27% ] reimport | 正在准备重新导入文件……
+[  29% ] reimport | 正在准备重新导入文件……
+[  30% ] reimport | 正在准备重新导入文件……
+[  32% ] reimport | 正在准备重新导入文件……
+[  34% ] reimport | 正在准备重新导入文件……
+[  36% ] reimport | 正在准备重新导入文件……
+[  38% ] reimport | 正在准备重新导入文件……
+[  40% ] reimport | 正在准备重新导入文件……
+[  41% ] reimport | 正在准备重新导入文件……
+[  43% ] reimport | 正在准备重新导入文件……
+[  45% ] reimport | 正在准备重新导入文件……
+[  47% ] reimport | 正在准备重新导入文件……
+[  49% ] reimport | 正在准备重新导入文件……
+[  50% ] reimport | 正在准备重新导入文件……
+[  52% ] reimport | 正在准备重新导入文件……
+[  54% ] reimport | 正在准备重新导入文件……
+[  56% ] reimport | 正在准备重新导入文件……
+[  58% ] reimport | 正在准备重新导入文件……
+[  60% ] reimport | 正在准备重新导入文件……
+[  61% ] reimport | 正在准备重新导入文件……
+[  63% ] reimport | 正在准备重新导入文件……
+[  65% ] reimport | 正在准备重新导入文件……
+[  67% ] reimport | 正在准备重新导入文件……
+[  69% ] reimport | 正在准备重新导入文件……
+[  70% ] reimport | 正在准备重新导入文件……
+[  72% ] reimport | 正在准备重新导入文件……
+[  74% ] reimport | 正在准备重新导入文件……
+[  76% ] reimport | 正在准备重新导入文件……
+[  78% ] reimport | 正在准备重新导入文件……
+[  80% ] reimport | 正在准备重新导入文件……
+[  81% ] reimport | 正在准备重新导入文件……
+[  83% ] reimport | 正在准备重新导入文件……
+[  85% ] reimport | 正在准备重新导入文件……
+[  87% ] reimport | 正在准备重新导入文件……
+[  89% ] reimport | 正在准备重新导入文件……
+[  90% ] reimport | 正在准备重新导入文件……
+[  92% ] reimport | 正在准备重新导入文件……
+[  94% ] reimport | 正在准备重新导入文件……
+[  96% ] reimport | 正在准备重新导入文件……
+[   0% ] reimport | 正在执行重新导入的前置操作……
+[   0% ] reimport | tree_tile_concept_v2_large.png
+[   1% ] reimport | collector_box.png
+[   1% ] reimport | collector_box.png
+[   3% ] reimport | collector_box_depth.png
+[   5% ] reimport | collector_cargo_empty.png
+[   7% ] reimport | collector_cargo_partial.png
+[   9% ] reimport | collector_single_tile.png
+[  10% ] reimport | collector_thrusters.png
+[  12% ] reimport | collector_v2.png
+[  14% ] reimport | alloy1.png
+[  16% ] reimport | alloy2.png
+[  18% ] reimport | alloy3.png
+[  20% ] reimport | alloy4.png
+[  21% ] reimport | alloy5.png
+[  23% ] reimport | alloy6.png
+[  25% ] reimport | brick.png
+[  27% ] reimport | concrete.png
+[  29% ] reimport | exposed.png
+[  30% ] reimport | rubble.png
+[  32% ] reimport | wood.png
+[  34% ] reimport | energy_conversion_drip_atlas.png
+[  36% ] reimport | energy_conversion_room_orange.png
+[  38% ] reimport | layout-grid.svg
+[  40% ] reimport | pickaxe.svg
+[  41% ] reimport | save.svg
+[  43% ] reimport | farm_ui_icons.png
+[  45% ] reimport | hud_icons.svg
+[  47% ] reimport | pixel_hud_icons.svg
+[  49% ] reimport | floating_island_base.png
+[  50% ] reimport | grapple_hut.png
+[  52% ] reimport | power_hut.png
+[  54% ] reimport | rice_growth_5stage.png
+[  56% ] reimport | tomato_growth_5stage.png
+[  58% ] reimport | water_grain_hut.png
+[  60% ] reimport | world_scale_reference_v1.png
+[  61% ] reimport | rice_growth_5stage_v2.png
+[  63% ] reimport | tomato_growth_5stage_v2.png
+[  65% ] reimport | body.png
+[  67% ] reimport | flywheel.png
+[  69% ] reimport | energy_conversion_room_warm_v1.png
+[  70% ] reimport | energy_storage_room_v2.png
+[  72% ] reimport | engine_room_v2.png
+[  74% ] reimport | farm_management_hut_rice_v1.png
+[  76% ] reimport | farm_management_hut_tomato_v1.png
+[  78% ] reimport | grapple_workshop_v2.png
+[  80% ] reimport | harbor_directions_v3.png
+[  81% ] reimport | harbor_overlay.png
+[  83% ] reimport | harbor_single_tile.png
+[  85% ] reimport | harbor_special_tile.png
+[  87% ] reimport | farm_tile_concept_v1.png
+[  89% ] reimport | gold_tile_concept_v1.png
+[  90% ] reimport | grass_tile_concept_v1.png
+[  92% ] reimport | lava_tile_concept_v1.png
+[  94% ] reimport | rock_tile_concept_v1.png
+[  96% ] reimport | sand_tile_concept_v1.png
+[  98% ] reimport | 正在结束资产导入……
+[ DONE ] reimport
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (54 steps)
+[   0% ] reimport | 正在执行重新导入的后置操作……
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started 正在加载编辑器 (5 steps)
+[   0% ] loading_editor_layout | 正在加载编辑器布局……
+[  16% ] loading_editor_layout | 正在加载停靠面板……
+[ DONE ] loading_editor_layout
+
+SCRIPT ERROR: Parse Error: Cannot find member "decor_painter_order" in base "res://scripts/island_tiles.gd".
+   at: GDScript::reload (res://scripts/island_layout_board.gd:85)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/island_layout.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/island_development.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/main.gd:0)
+ERROR: Failed to load script "res://scripts/main.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
