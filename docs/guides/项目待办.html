@@ -73,18 +73,16 @@
 
     <section>
       <h2>已发现的问题</h2>
+      <details id="远处资源岛密度">
+        <summary><span class="status check">待核对</span><strong>远处资源岛密度测试取到了厚墙外的区域</strong></summary>
+        <p>12 月 14 日用 Godot 4.7.2 无窗口复测。同步前的 6900028 和本次的 750f2b8 都在偏移 (4500, -2500) 的区域测到 0 座资源岛，旧测试预期 1 至 6 座。仅在临时副本关闭厚墙后，同一位置测到 2 座。厚墙专项 54 项通过。</p>
+        <p>待核对是否应在墙内远处测密度，并另测墙外空域。保留现有玩法和测试。</p>
+        <p><a href="../../game/tests/island_test.gd">测试脚本</a> · <a href="../../artifacts/game/工程验证-20261214/island_test-6900028.log">同步前</a> · <a href="../../artifacts/game/工程验证-20261214/island_test.log">本次</a> · <a href="../../artifacts/game/工程验证-20261214/thick_wall_test.log">厚墙专项</a></p>
+      </details>
       <details>
         <summary><span class="status">暂缓</span><strong>统一飞船货舱的满级说明</strong></summary>
         <p>12 月 10 日讨论后，货舱沿用现有容量，基础 240 份、三级 1000 份、十级 10000 份。游戏说明中仍有一处写着“最高 1000 份”，暂缓修订。</p>
         <p><a href="../../game/README.md">游戏说明</a> · <a href="mechanics/SHIP_DOCKING.md">货舱容量表</a></p>
-      </details>
-    </section>
-
-    <section>
-      <h2>进行中</h2>
-      <details id="工程同步">
-        <summary><span class="status check">同步中</span><strong>将游戏工程与迭代资料分开保存到 GitHub</strong></summary>
-        <p>12 月 14 日，作者选定同仓库分目录的方案。主分支用 game/ 存放游戏，工具与记录另放。大体积资料分批上传到 codex/iteration-archive，完成后核对两条分支的提交。</p>
       </details>
     </section>
 
@@ -98,6 +96,12 @@
     </section>
     <section>
       <h2>已结束事项</h2>
+      <details id="工程同步">
+        <summary><span class="status">已完成</span><strong>将游戏工程与迭代资料分开保存到 GitHub</strong></summary>
+        <p>12 月 14 日，主分支的游戏工程保留在 game/，文档、工具、打包和验收资料分目录保存。资料分支收录 28,773 个文件，另附说明和逐文件 SHA-256 清单。已核对远端提交和清单。</p>
+        <p>从主分支导出后用 Godot 4.7.2 无窗口运行 11 组检查，10 组通过。远处资源岛密度检查在同步前后都未通过，已单独记录。</p>
+        <p><a href="https://github.com/mizuki0796-sys/flying_garden/tree/main">工程主分支</a> · <a href="https://github.com/mizuki0796-sys/flying_garden/tree/codex/iteration-archive">资料分支</a> · <a href="../../artifacts/game/工程验证-20261214/">验证记录</a> · <a href="#远处资源岛密度">未通过项</a></p>
+      </details>
       <details>
         <summary><span class="status">已完成</span><strong>按项目查看搭建流程树</strong></summary>
         <p>12 月 13 日从项目总览细化到单项查询。按名称、操作或脚本搜索，查看前置条件、实现步骤和验收依据。未接入的主线设计单列。</p>
