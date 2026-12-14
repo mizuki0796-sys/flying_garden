@@ -1,0 +1,25 @@
+{
+	"bottom_center": [
+		240,
+		552
+	],
+	"canvas": [
+		480,
+		600
+	],
+	"duration_seconds": 4.0,
+	"fps": 20,
+	"frames": 80,
+	"game_width": 92,
+	"new_generated_artwork": false,
+	"opaque_frames": "preview/frame-%03d.png",
+	"paid_generation_calls": 0,
+	"preview_scale": 3,
+	"renderer": "game/scripts/main.gd::_draw_building",
+	"rgba_frames": "frames/frame-%03d.png",
+	"seamless_loop": false,
+	"smoke_cycle_seconds": 4.0,
+	"source": "game/assets/pixel_v2/facilities/engine_room_v2.png",
+	"wheel_speed_radians_per_second": 2.8,
+	"wind_strength": 0.15
+}
