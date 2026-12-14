@@ -1,0 +1,21 @@
+{
+  "rows": 66,
+  "confirmed": 16,
+  "proposed": 26,
+  "open": 24,
+  "passed": [
+    "filters",
+    "local draft reload",
+    "HTML export/reopen",
+    "no duplicate navigation",
+    "JSON import validation",
+    "Markdown notes",
+    "actual HTML download",
+    "mobile width"
+  ],
+  "screenshots": [
+    "desktop.png",
+    "mobile.png",
+    "artillery.png"
+  ]
+}

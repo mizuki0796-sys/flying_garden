@@ -1,0 +1,19 @@
+{
+  "canvas_size_in_game": [
+    56,
+    56
+  ],
+  "changed_frames": 44,
+  "duration": 1.6,
+  "fps": 30,
+  "frames": 48,
+  "loop": "PASS",
+  "max_size": [
+    72,
+    56
+  ],
+  "period": 0.8,
+  "pixel_scope": "PASS",
+  "protected_hub_pixels_per_frame": 6084,
+  "protected_pixels_per_frame": 368400
+}

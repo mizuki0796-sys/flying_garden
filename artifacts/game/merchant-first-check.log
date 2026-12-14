@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://scripts/merchant_territory.gd".
+   at: GDScript::reload (res://scripts/island_development.gd:5)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:16)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/merchant_territory.gd".
+   at: GDScript::reload (res://scripts/island_development.gd:5)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:16)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/main.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:16)
+ERROR: Failed to load script "res://scripts/main.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:16)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _ready (res://scripts/main.gd:196)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://scripts/main.gd:196)
+       [1] _run (res://tests/development_test.gd:17)
+SCRIPT ERROR: Invalid access to property or key 'market_ui' on a base object of type 'Nil'.
+   at: _draw_island (res://scripts/main.gd:1973)
+   GDScript backtrace (most recent call first):
+       [0] _draw_island (res://scripts/main.gd:1973)
+       [1] _draw (res://scripts/main.gd:1894)
+SCRIPT ERROR: Cannot call method 'hide' on a null value.
+   at: _start_demo (res://scripts/main.gd:1477)
+   GDScript backtrace (most recent call first):
+       [0] _start_demo (res://scripts/main.gd:1477)
+       [1] _run (res://tests/development_test.gd:21)
+SCRIPT ERROR: Invalid call. Nonexistent function 'research' in base 'Nil'.
+   at: _run (res://tests/development_test.gd:24)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/development_test.gd:24)
