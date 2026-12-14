@@ -304,7 +304,7 @@ const CHAPTERS := {
 		"title": "等一艘船回家",
 		"opening": {
 			"default": "你开岛去找矿，我见识过。哪一天你能坐在家里，看见矿自己回来了？",
-			"stranded": "你的飞船在外头没电了。按 B 点「飞船」，就能看到紧急救援的报价。",
+			"stranded": "飞船剩 %d 点电就能求救了。按 B 点「飞船」，就能看到紧急救援的报价。" % Rules.SHIP_RESCUE_CHARGE,
 			"towing": "抓钩已经挂住你的飞船了。这趟收绳用的是主岛的电。",
 		},
 		"turns": [

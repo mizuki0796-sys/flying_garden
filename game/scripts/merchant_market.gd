@@ -13,7 +13,6 @@ var mode := "buy"
 var badge: Button
 var chat_button: Button
 var greeting: ArrivalGreeting
-var local_chat := preload("res://scripts/elder_local_chat.gd").new()
 var status_label: Label
 var wallet_label: Label
 var offers: Array = []
@@ -52,10 +51,6 @@ func create_badge(root: Control) -> void:
 	badge.tooltip_text = "商人已到访，点击购买物资或出售库存"
 	greeting = ArrivalGreeting.new()
 	root.add_child(greeting)
-	greeting.choices.get_parent().add_child(local_chat)
-	local_chat.setup(game)
-	local_chat.hide()
-	local_chat.spoken.connect(func(words: String): greeting.respond("remind", words))
 	greeting.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	greeting.z_index = 5
 	chat_button = game._make_small_button("聊聊")
@@ -98,7 +93,6 @@ func _chat_topics() -> void:
 
 func _reply(index: int) -> void:
 	if not chat_button.button_pressed or not game.merchant_available or story.chapter.is_empty() or story.finished(): return
-	local_chat.cancel()
 	var title: String = Story.CHAPTERS[story.chapter].title
 	var words := story.answer(index)
 	greeting.respond("shy" if story.chapter == "soil" and index == 2 else "remind", words)
@@ -119,7 +113,6 @@ func _toggle_shop() -> void:
 
 func _toggle_chat(open: bool) -> void:
 	chat_button.text = "收起对话" if open else "聊聊"
-	local_chat.visible = open
 	greeting.set_chat(open)
 	if open:
 		story.begin(game)

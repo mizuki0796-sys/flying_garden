@@ -64,6 +64,7 @@ func _run() -> void:
 	check(game.merchant_guiding and game.merchant_built.size() == 2 and game.merchant_stay_left > 5, "Research alone never ends the guided stay")
 	dev.market_ui.chat_button.button_pressed = true
 	check(dev.market_ui.story.chapter == "soil", "First guided chat opens the soil chapter even after early construction")
+	check(greeting.bubble.find_children("*", "LineEdit", true, false).is_empty() and greeting.bubble.find_children("*", "Button", true, false).size() == 3, "Dialogue offers only three topic buttons and no text input")
 	if DisplayServer.get_name() != "headless":
 		await _save_frame(game, "merchant-first-chapter-preview.png")
 		check(dev.market_ui.badge.visible and Rect2(Vector2.ZERO, game.VIEW_SIZE).encloses(greeting.bubble.get_global_rect()), "First chapter fits on screen with shop access")
@@ -227,6 +228,8 @@ func _run() -> void:
 	if DisplayServer.get_name() != "headless": await _capture(game)
 	game.queue_free()
 	await process_frame
+	# Let the audio thread release the last shop sounds after the capture.
+	if DisplayServer.get_name() != "headless": await create_timer(0.2).timeout
 	for failure in failures: push_error(failure)
 	print("MERCHANT TEST: %d checks, %d failures" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)
@@ -263,14 +266,20 @@ func _check_chapters(ui, game) -> void:
 	ui.story.clear_turn()
 	game.explorer.built = true
 	game.explorer.state = "manual"
+	game.explorer.charge = 10.01
 	ui.chat_button.button_pressed = true
-	check(ui.story.chapter == "ship" and ui.greeting.line.text.contains("救援的报价"), "Opening chat with a stranded ship points to its rescue quote")
+	check(not ui.greeting.line.text.contains("救援的报价"), "No rescue offer above 10 E")
+	ui.chat_button.button_pressed = false
+	game.explorer.charge = 10.0
+	ui.chat_button.button_pressed = true
+	check(ui.story.chapter == "ship" and ui.greeting.line.text.contains("10 点") and ui.greeting.line.text.contains("救援的报价"), "At 10 E grandpa explains where to find the quote")
 	ui.chat_button.button_pressed = false
 	game.explorer.towed = true
 	ui.chat_button.button_pressed = true
 	check(ui.greeting.line.text.contains("抓钩已经挂住"), "Opening chat during a tow acknowledges the active rescue")
 	ui.chat_button.button_pressed = false
 	game.explorer.towed = false
+	game.explorer.charge = 0.0
 	game.explorer.state = "docked"
 	game.explorer.built = false
 	game.wall.rumors = 1

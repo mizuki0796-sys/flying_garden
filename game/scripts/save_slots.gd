@@ -121,8 +121,8 @@ func validate(data: Variant) -> bool:
 	var dock_offset: Variant = ship.get("dock_offset", Vector2.ZERO)
 	if not dock_offset is Vector2 or not dock_offset.is_finite(): return false
 	if not ship.get("towed", false) is bool: return false
-	if ship.get("towed", false) and (not ship.built or ship.state != "returning" or ship.get("charge") != 0.0 or not data.hooked.is_empty()): return false
 	if not ship.get("charge") is float or not is_finite(ship.charge) or ship.charge < 0 or ship.charge > 500: return false
+	if ship.get("towed", false) and (not ship.built or ship.state != "returning" or ship.charge > Rules.SHIP_RESCUE_CHARGE or not data.hooked.is_empty()): return false
 	if not ship.get("position") is Vector2 or not ship.position.is_finite() or not ship.get("cargo") is Dictionary: return false
 	var cargo_total := 0
 	for key in ship.cargo:

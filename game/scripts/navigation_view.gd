@@ -56,7 +56,6 @@ func clear_hover() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not game.demo_started or game.saves.is_open(): return
-	if game.development.market_ui.local_chat.question.has_focus(): return
 	if event.is_action_pressed("toggle_map"):
 		toggle_map()
 	elif paused():

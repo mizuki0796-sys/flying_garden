@@ -42,6 +42,7 @@ const REINFORCE_COST := {"coins": 2, "stone": 1}
 const RECYCLE_RATIOS := [0.0, 0.25, 0.45, 0.65]
 const TREE_GROW_SECONDS := CROP_GROW_SECONDS * 4.0
 const SHIP_BUILD_COST := {"coins": 25000, "wood": 1200, "stone": 800, "ore": 600, "magma": 100}
+const SHIP_RESCUE_CHARGE := 10.0
 const TECH_COST_GROWTH := 3
 const PRODUCTION_MULTIPLIERS := [1, 2, 3, 5, 8, 12, 18, 27, 40, 60, 90]
 const PRODUCTION_COINS := [10, 30, 90, 300, 1000, 3500, 12000, 45000, 160000, 600000]

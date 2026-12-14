@@ -38,6 +38,11 @@ func catch_ship() -> void:
 		if game.explorer.towed: break
 	check(game.explorer.towed, "Actual hook projectile catches stranded ship")
 
+func enabled_button(prefix: String) -> Button:
+	for child in game.development.content.get_children():
+		if child is Button and not child.disabled and child.text.begins_with(prefix): return child
+	return null
+
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	root.size = Vector2i(1152, 648)
@@ -62,14 +67,32 @@ func run() -> void:
 	check(dev.build(Vector2i(2, 0), "harbor") and ship.construct(), "Construct ship at real harbor")
 	check(dev.build(Vector2i(2, -1), "grapple"), "Construct real hook facility")
 	game.hook_max_distance = 1000.0
+	check(not ship.stranded() and not ship.rescue_reason().is_empty(), "Docked ship cannot request rescue even with no charge")
 	strand()
 	var stranded_position: Vector2 = ship.position
 	ship.update(10.0)
-	check(ship.position == stranded_position and ship.stranded(), "No free movement without energy")
+	check(ship.position == stranded_position and ship.stranded() and ship.rescue_reason().is_empty(), "No free movement without energy, but rescue is available")
 	ship.charge = 0.1
 	ship.update(10.0)
-	check(ship.position.distance_to(stranded_position) <= 7.51 and ship.charge == 0.0, "Travel capped by remaining battery")
+	check(ship.position.distance_to(stranded_position) <= 0.1 * ship.speed() / 2.0 + 0.001 and is_zero_approx(ship.charge) and ship.stranded(), "Battery-limited travel with a rounding remainder still allows rescue")
 	strand()
+	ship.charge = 10.01
+	var balance: int = game.coins
+	check(not ship.stranded() and not ship.emergency_rescue(ship.rescue_cost()) and game.coins == balance, "Above 10 E rescue is unavailable and free of charges")
+	ship.open_menu()
+	check(enabled_button("紧急救援") == null and ship.charge_text() != "10", "Charge above the threshold neither displays 10 nor offers rescue")
+	dev.close_menu()
+	ship.charge = 10.0
+	check(ship.stranded() and ship.rescue_reason().is_empty() and ship.status_text().contains("可求救"), "Exactly 10 E offers rescue without claiming the battery is empty")
+	ship.velocity = Vector2.ZERO
+	ship.update(0.1)
+	check(ship.position.distance_to(ship.dock_position()) < 160.0 and ship.charge > 0.0 and ship.charge < 10.0 and ship.stranded(), "Low charge still powers the return trip")
+	var previous_position: Vector2 = ship.position
+	ship.manual_move(0.1, Vector2.UP)
+	check(ship.position.y < previous_position.y and ship.state == "manual" and ship.stranded(), "Rescue eligibility does not block manual flight")
+	strand()
+	ship.velocity = Vector2.ZERO
+	ship.charge = 10.0
 	game.ship_view_button.pressed.emit()
 	game._update_camera(1.0)
 	check(game.follow_ship and game.camera_world == ship.position, "Toolbar follows ship")
@@ -88,11 +111,17 @@ func run() -> void:
 	click.position = ship.radar_rect().get_center()
 	game.navigation_view._input(click)
 	check(dev.explorer_open and not game.sky_map_open, "Radar click opens ship management")
-	ship.rescue_quote = ship.rescue_cost()
-	dev.render_menu()
+	var rescue := enabled_button("紧急救援")
+	check(enabled_button("召回飞船") != null and rescue != null, "Recall and paid rescue are both available at 10 E")
+	if rescue: rescue.pressed.emit()
+	check(ship.rescue_quote == ship.rescue_cost() and game.coins == balance, "Opening the quote never spends coins")
 	await capture("03-rescue-confirmation")
+	var cancel := enabled_button("取消付费救援")
+	if cancel: cancel.pressed.emit()
+	check(cancel != null and ship.rescue_quote == -1 and game.coins == balance and ship.charge == 10.0, "Cancel preserves coins and charge")
 	dev.close_menu()
 	strand()
+	ship.charge = 10.0
 	check(ship.rescue_cost() == 5200, "Price reduced to one tenth: 5000 plus 100 per 80px")
 	var before: int = game.coins
 	var port: Dictionary = ship.harbor()
@@ -107,9 +136,10 @@ func run() -> void:
 	game.coins = before
 	check(not ship.emergency_rescue(5100) and game.coins == before, "Stale quote cannot charge")
 	check(ship.emergency_rescue(5200) and game.coins == before - 5200, "Paid rescue charges exactly once")
-	check(ship.position == ship.dock_position() and ship.charge == 0.0 and ship.load_weight() == 12, "Paid rescue preserves cargo, requires charging, lands only at harbor")
+	check(ship.position == ship.dock_position() and ship.charge == 10.0 and ship.load_weight() == 12, "Paid rescue preserves cargo and remaining energy at the harbor")
 	check(not ship.emergency_rescue(5200) and game.coins == before - 5200, "Double click cannot charge twice")
 	strand()
+	ship.charge = 10.0
 	catch_ship()
 	var start: Vector2 = ship.position
 	game.energy = 0.0
@@ -122,15 +152,18 @@ func run() -> void:
 	game.camera_zoom = 1.5
 	await capture("04-hook-rescue")
 	game.saves.directory = "res://../.codex_tmp/ship-rescue-saves"
+	var invalid_tow: Dictionary = game.saves.snapshot()
+	invalid_tow.ship.charge = 10.01
+	check(not game.saves.validate(invalid_tow), "Reject a tow saved above the rescue threshold")
 	check(game.saves.save_slot(1), "Save actual active ship tow")
 	ship.release_tow()
-	check(game.saves.load_slot(1) and ship.towed and game.hooked_target == -1, "Restore ship tow without island target")
+	check(game.saves.load_slot(1) and ship.towed and ship.charge == 10.0 and game.hooked_target == -1, "Restore ship tow with its remaining energy")
 	var count: int = game.island_tiles.size()
 	for step in range(300): game._update_hook(1.0 / 60.0)
-	check(ship.state == "docked" and ship.position == ship.dock_position() and not ship.towed, "Hook docks at harbor, not workshop")
+	check(ship.state == "docked" and ship.position == ship.dock_position() and not ship.towed and ship.charge == 10.0, "Hook docks at harbor without consuming ship charge")
 	check(game.island_tiles.size() == count and ship.load_weight() == 12, "No added tiles or lost cargo during tow")
 	ship.update(0.1)
-	check(ship.cargo.is_empty() and ship.charge > 0, "Harbor unloads and charges normally")
+	check(ship.cargo.is_empty() and ship.charge > 10.0, "Harbor unloads and charges normally")
 	strand()
 	catch_ship()
 	port = ship.harbor()
@@ -146,5 +179,7 @@ func run() -> void:
 	check(not game.saves.validate(old_save), "Reject invalid tow field")
 	game.queue_free()
 	await process_frame
+	# Let the audio thread release the last button and winch sounds.
+	if DisplayServer.get_name() != "headless": await create_timer(0.2).timeout
 	print("SHIP RESCUE: %d checks, %d failures" % [checks, failures])
 	quit(0 if failures == 0 else 1)

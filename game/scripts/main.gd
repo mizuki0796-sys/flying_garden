@@ -418,7 +418,7 @@ func _physics_process(delta: float) -> void:
 	warning_ping_cooldown = maxf(0.0, warning_ping_cooldown - delta)
 
 	var manual_direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if control_stun_time > 0.0 or development.market_ui.local_chat.question.has_focus():
+	if control_stun_time > 0.0:
 		manual_direction = Vector2.ZERO
 
 	_update_world_stream()
@@ -2918,7 +2918,10 @@ func _draw_sky_map_content() -> void:
 		var ship_rect: Rect2 = explorer.radar_rect()
 		map_ink.draw_texture_rect(explorer.visual.texture, ship_rect, false)
 		map_ink.draw_rect(ship_rect.grow(2), Color("#ffb56b") if explorer.stranded() else Color("#dff5ed"), false, 1.0)
-		map_ink.draw_string(ThemeDB.fallback_font, ship_rect.position + Vector2(0, -7), "小飞船 · " + ("待救援" if explorer.stranded() else "%d E" % explorer.charge), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+		var ship_label: String = explorer.charge_text() + " E"
+		if explorer.towed: ship_label = "拖带中"
+		elif explorer.stranded(): ship_label += " · 可求救"
+		map_ink.draw_string(ThemeDB.fallback_font, ship_rect.position + Vector2(0, -7), "小飞船 · " + ship_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
 	if map_destination_set:
 		var destination_screen := _world_to_map(map_destination)
 		_draw_dashed_line(island_map_position, destination_screen, Color("#ffe47a"), 10.0, 5.0, 2.0, map_ink)

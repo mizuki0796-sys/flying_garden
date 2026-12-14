@@ -111,7 +111,14 @@ func cargo_state() -> int:
 	return 0 if weight == 0 else (2 if weight >= capacity() else 1)
 
 func stranded() -> bool:
-	return built and state != "docked" and charge <= 0.0
+	# Rescue is optional while the ship still has power.
+	return built and state != "docked" and charge <= Rules.SHIP_RESCUE_CHARGE
+
+func charge_text() -> String:
+	# Avoid displaying exactly 10 when the charge is still above the rescue threshold.
+	if charge > Rules.SHIP_RESCUE_CHARGE and int(charge) == Rules.SHIP_RESCUE_CHARGE:
+		return ">%d" % Rules.SHIP_RESCUE_CHARGE
+	return "%d" % charge
 
 func port_ready() -> bool:
 	var port := harbor()
@@ -121,7 +128,7 @@ func rescue_cost() -> int:
 	return 5000 + ceili(position.distance_to(dock_position()) / 80.0) * 100
 
 func rescue_reason() -> String:
-	if not stranded(): return "仅能源耗尽的飞船需要紧急救援"
+	if not stranded(): return "飞船离港且电量不超过 %d 点时可求救" % Rules.SHIP_RESCUE_CHARGE
 	if not port_ready(): return "需要完好的港口，不能对接普通地块"
 	if game.hook_state != game.HOOK_READY and not towed: return "请先结束当前抓钩作业"
 	if game.coins < rescue_cost(): return "金币不足"
@@ -507,7 +514,6 @@ func update(delta: float) -> void:
 	if not built: return
 	if game.follow_ship:
 		var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-		if game.development.market_ui.local_chat.question.has_focus(): direction = Vector2.ZERO
 		if not towed and (state in ["manual", "outbound", "returning"] or (not direction.is_zero_approx() and charge > 0.0)):
 			manual_move(delta, direction)
 			return
@@ -623,8 +629,9 @@ func mine_once(allow_overflow := false) -> bool:
 func status_text() -> String:
 	if not built: return "探索船已毁坏 · 货物损失，可重新建造" if hp <= 0.0 else "唯一探索飞船 · 尚未建造"
 	var names := {"manual": "手动驾驶 / WASD", "docked": "停泊 / 自动充能", "outbound": "前往矿岛 / 自动减速", "contact": "接触岛屿 / 等待手动对接", "mining": "已对接 / 正在采矿", "overflow": "空间不足 / 等待确认是否丢弃超出资源", "returning": "返航"}
-	if stranded(): names[state] = "抓钩救援中" if towed else "能源耗尽 · 等待救援"
-	return "%s　耐久 %.0f / 100\n能源 %d / 500 E　货舱 %d / %d（%s）　飞行速度 %.0f px/s\n探索 Lv.%d：可采集%s岛\n%s" % [names[state], hp, charge, load_weight(), capacity(), ["空载", "未满", "满载"][cargo_state()], velocity.length(), game.development.tech.exploration, ["尚未解锁", "普通", "普通、大型", "普通、大型、超级"][int(game.development.tech.exploration)], "空货舱" if cargo.is_empty() else Rules.cost_text(cargo)]
+	if towed: names[state] = "抓钩救援中"
+	elif stranded(): names[state] = "能源耗尽 · 等待救援" if charge <= 0.0 else names[state] + " · 可求救"
+	return "%s　耐久 %.0f / 100\n能源 %s / 500 E　货舱 %d / %d（%s）　飞行速度 %.0f px/s\n探索 Lv.%d：可采集%s岛\n%s" % [names[state], hp, charge_text(), load_weight(), capacity(), ["空载", "未满", "满载"][cargo_state()], velocity.length(), game.development.tech.exploration, ["尚未解锁", "普通", "普通、大型", "普通、大型、超级"][int(game.development.tech.exploration)], "空货舱" if cargo.is_empty() else Rules.cost_text(cargo)]
 
 func open_menu() -> void:
 	rescue_quote = -1
@@ -650,14 +657,14 @@ func render(content: VBoxContainer) -> void:
 	dev.text_row("返港只停靠锚标港口；靠近外岛边缘24像素内并减速后，点击船旁按钮采矿。\n高速碰撞损失耐久，归零毁坏；每趟最多%d份，货满或缺电返航。" % capacity(), 15)
 	dev.button_row("飞船已建造（唯一）" if built else "建造飞船 · " + Rules.cost_text(Rules.SHIP_BUILD_COST), func() -> void: construct(); dev.render_menu(), built or int(dev.tech.exploration) == 0 or harbor().is_empty() or not dev.can_pay(Rules.SHIP_BUILD_COST))
 	dev.button_row("派遣采矿" if launch_reason() == "" else "派遣采矿 · " + launch_reason(), func() -> void: launch(); dev.close_menu(), launch_reason() != "")
-	dev.button_row("召回飞船", func() -> void: recall(); dev.close_menu(), not built or state == "docked" or stranded())
+	dev.button_row("召回飞船", func() -> void: recall(); dev.close_menu(), not built or state == "docked" or towed or charge <= 0.0)
 	if state == "overflow":
 		dev.text_row("继续采集将永久丢弃：" + Rules.cost_text(next_batch().get("discarded", {})), 15)
 		dev.button_row("继续采集并丢弃超出部分", func() -> void: confirm_overflow(); dev.close_menu())
 	if built and hp < MAX_HP:
 		dev.button_row("港口修理 · " + Rules.cost_text(repair_cost()), func() -> void: repair(); dev.render_menu(), state != "docked" or not port_ready() or not dev.can_pay(repair_cost()))
 	if stranded():
-		dev.text_row("能源耗尽：用抓钩拖至港口，或付费紧急救援。货物保留，救回后正常充能。", 15)
+		dev.text_row("电量不超过 %d 点，可用抓钩拖回港口，或付费救援。货物和余电保留。" % Rules.SHIP_RESCUE_CHARGE, 15)
 		if rescue_quote < 0:
 			dev.button_row("紧急救援 · %d 金币" % rescue_cost(), func() -> void: rescue_quote = rescue_cost(); dev.render_menu(), not rescue_reason().is_empty())
 		else:
@@ -716,7 +723,7 @@ func draw_status() -> void:
 		game.draw_rect(Rect2(position + Vector2(-40, -70), Vector2(80, 35)), Color("#493e38"))
 		game.draw_string(ThemeDB.fallback_font, position + Vector2(-38, -59), "血量 %.0f / %.0f" % [hp, MAX_HP], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#fff5dc"))
 		game.draw_rect(Rect2(position + Vector2(-39, -55), Vector2(78 * hp / MAX_HP, 3)), Color("#92b568") if hp > 30.0 else Color("#c15c47"))
-		game.draw_string(ThemeDB.fallback_font, position + Vector2(-38, -43), "能量 %.0f / %.0f" % [charge, BATTERY], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#fff5dc"))
+		game.draw_string(ThemeDB.fallback_font, position + Vector2(-38, -43), "能量 %s / %.0f" % [charge_text(), BATTERY], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#fff5dc"))
 		game.draw_rect(Rect2(position + Vector2(-39, -39), Vector2(78 * charge / BATTERY, 3)), Color("#6cc9db"))
 
 func radar_rect() -> Rect2:
