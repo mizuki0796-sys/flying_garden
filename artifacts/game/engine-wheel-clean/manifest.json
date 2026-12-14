@@ -1,0 +1,23 @@
+{
+  "renderer": "game/scripts/main.gd::_draw_building",
+  "frames": 80,
+  "fps": 20,
+  "duration_seconds": 4,
+  "seamless_loop": false,
+  "speed_radians_per_second": 2.8,
+  "new_artwork": false,
+  "spoke_grid_source_pixels": 18,
+  "cached_phases": 128,
+  "fixed_foreground": "complete connecting rod, copper bearing, silver axle cap",
+  "fixed_rim": true,
+  "smoke_changed": false,
+  "reproduce": "game/art_templates/complex_ui/preview_clean_wheel.ps1",
+  "sha256": {
+    "game/assets/pixel_v2/facilities/engine_room_v2.png": "7c9d2499ee2e6796260c1bd5177f71bc952474186e7abd2fc897e9fc5cd99903",
+    "game/assets/pixel_v2/facilities/engine_room_layers_v1/flywheel.png": "f3d7dc72ace1c106f4d5e289738b5412184438dc0647371eb0c0e0b56324b75b",
+    "game/scripts/engine_room_animation.gd": "bec2f3db5142cd7773e384bd174558badc18c3e12388b48b4c04b8d827697279",
+    "game/tests/engine_wheel_clean_preview.gd": "66823737db9d2d3c5aed47fdd2425eca400bce8218aae19242d7e2cc479be433",
+    "game/tests/engine_wheel_preview_canvas.gd": "05fca7f755ba38eb575703588ad7c4fe913d75800af5a17be16e85e534c6c211",
+    "game/scripts/main.gd": "08e3a8ef46bb16521338947f6113709007ab528b2de2e5467b06290fd8dca99a"
+  }
+}

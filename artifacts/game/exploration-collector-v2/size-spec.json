@@ -1,0 +1,8 @@
+{
+  "reference_tile_size": [80, 64],
+  "maximum_visible_ship_size": [72, 56],
+  "units": "game logical pixels",
+  "includes": ["hull", "collection bucket", "both propellers", "all attachments"],
+  "fit": "preserve aspect ratio; fit visible bounds after transparent-margin removal",
+  "status": "design constraint; not yet applied or verified in game"
+}

@@ -1,0 +1,10 @@
+{
+  "frames": 80,
+  "outside_wheel_changed_pixels": 0,
+  "smoke_changed_pixels": 0,
+  "wheel_changed_frames": 80,
+  "wheel_animates": true,
+  "original_png_hash_unchanged": true,
+  "connector_changed_pixels": 0,
+  "sampled_wall_changed_pixels": 0
+}

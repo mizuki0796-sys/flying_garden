@@ -1,0 +1,1 @@
+ImageGen built-in; side-berth concept. Dimensions: 1402x1122. Alpha pixels: transparent=1145580, partial=426197, opaque=1267. Concept only; logical pixel grid, flat palette and runtime placement remain unverified.

@@ -1,0 +1,1 @@
+Built-in ImageGen; size=1145x1374; pixel_format=Format32bppArgb; corner_alpha=0. Visual concept: collection scoop, open ore hopper, rear cabin, two side lift fans. Runtime pixel grid, material palette, alpha edges and docking scale not validated.

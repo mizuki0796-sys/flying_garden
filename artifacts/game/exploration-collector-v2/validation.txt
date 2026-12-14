@@ -1,0 +1,1 @@
+Built-in ImageGen. Size=1254x1254; format=Format32bppArgb; corner_alpha=0. Visual review: broad boxy timber hull, green iron straps, ore hold, collection bucket, small wooden propellers and helm shelter. Runtime scale, strict pixel grid and alpha edges remain unverified; no game changes.

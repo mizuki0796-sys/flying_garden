@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 592.00 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+COLLECTOR PROPELLERS: {"canvas_size_in_game":[80,64],"changed_frames":76,"consecutive_changes_per_side":[79,79],"duration":1.6,"fps":50,"frames":80,"loop":"PASS","max_size":[80,64],"period":0.8,"pixel_scope":"PASS","protected_hub_pixels_per_frame":6895,"protected_pixels_per_frame":361286,"solid_blades_and_swept_bounds":"PASS"}
